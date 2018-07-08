@@ -2,7 +2,7 @@ package model.physics.particle;
 
 import org.apache.commons.math3.geometry.euclidean.twod.Vector2D;
 
-import model.physics.environment.Environment;
+import model.physics.particle.environment.Environment;
 import model.physics.particle.shape.ParticleShape;
 
 /**
@@ -55,6 +55,14 @@ public interface Particle {
      * @return current acceleration, in metres per second squared
      */
     Vector2D getAcceleration();
+
+    /**
+     *
+     * Returns if the particle is stationary.
+     *
+     * @return true if the particle is stationary, false otherwise
+     */
+    boolean isStationary();
 
     /**
      *
