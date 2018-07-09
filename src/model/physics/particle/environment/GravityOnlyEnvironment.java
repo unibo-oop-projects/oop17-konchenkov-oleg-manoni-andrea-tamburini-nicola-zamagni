@@ -23,7 +23,7 @@ public class GravityOnlyEnvironment implements Environment {
      * @param gravitationalAcceleration
      *            gravitational acceleration, in metres per second squared
      */
-    public GravityOnlyEnvironment(final Vector2D gravitationalAcceleration) {
+    protected GravityOnlyEnvironment(final Vector2D gravitationalAcceleration) {
         this.gravitationalAcceleration = gravitationalAcceleration;
     }
 
@@ -36,7 +36,7 @@ public class GravityOnlyEnvironment implements Environment {
      * @throws IllegalArgumentException
      *             fluid density must be positive
      */
-    public GravityOnlyEnvironment(final BasicBuilder builder) {
+    protected GravityOnlyEnvironment(final BasicBuilder builder) {
         this(builder.gA);
     }
 
