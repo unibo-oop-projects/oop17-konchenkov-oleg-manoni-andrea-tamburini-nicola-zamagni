@@ -30,12 +30,12 @@ public class QuadraticDragEnvironment extends GravityOnlyEnvironment implements 
      * @throws IllegalArgumentException
      *             fluid density must be positive
      */
-    public QuadraticDragEnvironment(final Vector2D gravitationalAcceleration, final double fluidDensity,
+    protected QuadraticDragEnvironment(final Vector2D gravitationalAcceleration, final double fluidDensity,
             final Vector2D fluidVelocity) throws IllegalArgumentException {
         super(gravitationalAcceleration);
         this.fluidDensity = fluidDensity;
         this.fluidVelocity = fluidVelocity;
-        if (this.fluidDensity <= 0) {
+        if (this.fluidDensity <= 0.0) {
             throw new IllegalArgumentException();
         }
     }
@@ -49,7 +49,7 @@ public class QuadraticDragEnvironment extends GravityOnlyEnvironment implements 
      * @throws IllegalArgumentException
      *             fluid density must be positive
      */
-    public QuadraticDragEnvironment(final BasicBuilder builder) throws IllegalArgumentException {
+    protected QuadraticDragEnvironment(final BasicBuilder builder) throws IllegalArgumentException {
         this(builder.gA, builder.fD, builder.fV);
     }
 
