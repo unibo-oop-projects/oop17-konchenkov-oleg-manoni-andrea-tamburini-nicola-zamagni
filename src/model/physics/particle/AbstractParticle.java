@@ -2,6 +2,7 @@ package model.physics.particle;
 
 import org.apache.commons.math3.geometry.euclidean.twod.Vector2D;
 
+import model.physics.collider.Polycollider2D;
 import model.physics.particle.environment.Environment;
 import model.physics.particle.shape.ParticleShape;
 
@@ -13,6 +14,9 @@ import model.physics.particle.shape.ParticleShape;
  *
  */
 public abstract class AbstractParticle implements Particle {
+
+    private static final double EPSILON = 10.0 * Double.MIN_VALUE;
+    private static final double TIME_TOLERANCE = 1.0e-12; /* second */
 
     private Vector2D position;
     private Vector2D velocity;
@@ -180,6 +184,90 @@ public abstract class AbstractParticle implements Particle {
     @Override
     public final ParticleShape getShape() {
         return shape;
+    }
+
+    /* Function to minimize */
+    private double getDistanceFromCollider(final Polycollider2D polycollider2D, final double time) {
+        /* create a copy of the particle back in time of a timeStep */
+        final Particle p = new BasicParticleCreator().createParticle(getPreviousPosition(), getPreviousVelocity(),
+                getEnvironment(), getMass(), getShape());
+        /* take the particle forward in time */
+        p.update(time);
+        /* return the distance of the particle from the polycollider */
+        return polycollider2D.getDistanceFromPoint(p.getPosition(), p.getVelocity());
+    }
+
+    /* Golden-section search */
+    private double getCollisionTime(final Polycollider2D polycollider2D, final double ta, final double tb) {
+        double a = Math.min(ta, tb);
+        double b = Math.max(ta, tb);
+
+        final double r = (Math.sqrt(5.0) - 1.0) / 2.0;
+        final int iterationLimit = (int) Math.ceil(Math.log(TIME_TOLERANCE / (b - a)) / Math.log(r));
+        double x1 = r * (a - b) + b;
+        double x2 = r * (b - a) + a;
+        double f1 = Math.abs(getDistanceFromCollider(polycollider2D, x1));
+        double f2 = Math.abs(getDistanceFromCollider(polycollider2D, x2));
+
+        for (int i = 0; b - a >= TIME_TOLERANCE && i <= iterationLimit; i++) {
+            if (f1 < f2) {
+                b = x2;
+                x2 = x1;
+                f2 = f1;
+                x1 = r * (a - b) + b;
+                f1 = Math.abs(getDistanceFromCollider(polycollider2D, x1));
+            } else {
+                a = x1;
+                x1 = x2;
+                f1 = f2;
+                x2 = r * (b - a) + a;
+                f2 = Math.abs(getDistanceFromCollider(polycollider2D, x2));
+            }
+        }
+
+        return getDistanceFromCollider(polycollider2D, Math.min(a, b)) >= 0 ? Math.min(a, b) : Math.min(ta, tb);
+    }
+
+    /* Fix cinematic quantities after collision */
+    private void collisionFix(final Polycollider2D polycollider2D, final double timeStep,
+            final double coefficientOfRestitution) {
+        /* find collision time */
+        final double tc = getCollisionTime(polycollider2D, 0.0, timeStep);
+        /* create a copy of the particle back in time of a timeStep */
+        final Particle p = new BasicParticleCreator().createParticle(getPreviousPosition(), getPreviousVelocity(),
+                getEnvironment(), getMass(), getShape());
+        /* take the particle forward in time to the time of collision */
+        p.update(tc);
+        /* find the normal to the polycollider */
+        final Vector2D normal = polycollider2D.getNormal(p.getPosition(), getPosition(), p.getVelocity(),
+                getVelocity());
+        /* reflect velocity vector */
+        final Vector2D reflectedVelocity = normal.scalarMultiply(2.0 * normal.dotProduct(p.getVelocity().negate()))
+                .add(p.getVelocity()).scalarMultiply(coefficientOfRestitution);
+        /* fix cinematic quantities after collision */
+        setPosition(p.getPosition());
+        setVelocity(reflectedVelocity);
+    }
+
+    @Override
+    public final void collide(final Polycollider2D polycollider2D, final double timeStep,
+            final double coefficientOfRestitution) throws IllegalArgumentException {
+        if (coefficientOfRestitution < 0.0 || coefficientOfRestitution > 1.0) {
+            throw new IllegalArgumentException();
+        }
+        /* perfectly inelastic collision */
+        if (Math.abs(coefficientOfRestitution) < EPSILON || Math.abs(getVelocity().getNorm()) < EPSILON) {
+            collisionFix(polycollider2D, timeStep, coefficientOfRestitution);
+            setStationary(true);
+            /* other types of collision */
+        } else {
+            collisionFix(polycollider2D, timeStep, coefficientOfRestitution);
+        }
+    }
+
+    @Override
+    public final double getKineticEnergy() {
+        return 0.5 * mass * Math.pow(getVelocity().getNorm(), 2);
     }
 
 }
