@@ -2,7 +2,8 @@ package model.physics.particle;
 
 import org.apache.commons.math3.geometry.euclidean.twod.Vector2D;
 
-import model.physics.environment.Environment;
+import model.physics.collider.Polycollider2D;
+import model.physics.particle.environment.Environment;
 import model.physics.particle.shape.ParticleShape;
 
 /**
@@ -58,6 +59,14 @@ public interface Particle {
 
     /**
      *
+     * Returns if the particle is stationary.
+     *
+     * @return true if the particle is stationary, false otherwise
+     */
+    boolean isStationary();
+
+    /**
+     *
      * Returns the mass of the particle.
      *
      * @return mass, in kilogram
@@ -91,5 +100,31 @@ public interface Particle {
      *             time step must be nonnegative
      */
     void update(double timeStep) throws IllegalArgumentException;
+
+    /**
+     *
+     * Calculates the time of collision and recalculates new velocities at the time of
+     * collision of the particle, after a collision with a polycollider.
+     *
+     * @param polycollider2D
+     *            polycollider2D
+     * @param timeStep
+     *            the time step when the collision occur, in second (nonnegative)
+     * @param coefficientOfRestitution
+     *            coefficient of restitution in the range [0.0, 1.0]
+     * @throws IllegalArgumentException
+     *             time step must be nonnegative and the coefficient of restitution
+     *             in the range [0.0, 1.0]
+     */
+    void collide(Polycollider2D polycollider2D, double timeStep, double coefficientOfRestitution)
+            throws IllegalArgumentException;
+
+    /**
+     *
+     * Returns the kinetic energy of the particle.
+     *
+     * @return kinetic energy, in joule
+     */
+    double getKineticEnergy();
 
 }

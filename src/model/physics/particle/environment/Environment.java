@@ -1,4 +1,4 @@
-package model.physics.environment;
+package model.physics.particle.environment;
 
 /**
 *
