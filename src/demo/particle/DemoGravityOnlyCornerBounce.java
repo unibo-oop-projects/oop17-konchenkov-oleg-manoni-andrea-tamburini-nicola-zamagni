@@ -60,7 +60,7 @@ public final class DemoGravityOnlyCornerBounce extends Application {
 
         /* environment build */
         final double g = 0.0;
-        final Environment e = new GravityOnlyEnvironment.BasicBuilder()
+        final Environment e = new GravityOnlyEnvironment.Builder()
                 .setGravitationalAcceleration(new Vector2D(0.0, g)).build();
         /* particle build */
         final Particle p = new BasicParticleCreator().createParticle(new Vector2D(0.0, 0.0), new Vector2D(-50.0, -50.0),

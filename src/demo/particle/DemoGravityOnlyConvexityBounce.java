@@ -62,7 +62,7 @@ public final class DemoGravityOnlyConvexityBounce extends Application {
 
         /* environment build */
         final double g = -9.8;
-        final Environment e = new GravityOnlyEnvironment.BasicBuilder()
+        final Environment e = new GravityOnlyEnvironment.Builder()
                 .setGravitationalAcceleration(new Vector2D(0.0, g)).build();
         /* particle build */
         final Particle p = new BasicParticleCreator().createParticle(new Vector2D(WIDTH / 2, HEIGHT / 2),

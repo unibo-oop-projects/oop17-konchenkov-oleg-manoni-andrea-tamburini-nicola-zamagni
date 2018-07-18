@@ -36,7 +36,7 @@ public class GravityOnlyEnvironment implements Environment {
      * @throws IllegalArgumentException
      *             fluid density must be positive
      */
-    protected GravityOnlyEnvironment(final BasicBuilder builder) {
+    protected GravityOnlyEnvironment(final Builder builder) {
         this(builder.gA);
     }
 
@@ -52,12 +52,12 @@ public class GravityOnlyEnvironment implements Environment {
 
     /**
      *
-     * A basic builder to build environment form numeric data.
+     * Environment builder.
      *
-     * @author Author
+     * @author Nicola Zamagni
      *
      */
-    public static class BasicBuilder {
+    public static class Builder {
 
         private Vector2D gA;
 
@@ -69,7 +69,7 @@ public class GravityOnlyEnvironment implements Environment {
          *            gravitational acceleration, in metres per second squared
          * @return basic builder
          */
-        public BasicBuilder setGravitationalAcceleration(final Vector2D gravitationalAcceleration) {
+        public Builder setGravitationalAcceleration(final Vector2D gravitationalAcceleration) {
             gA = gravitationalAcceleration;
             return this;
         }

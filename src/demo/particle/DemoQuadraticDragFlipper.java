@@ -64,7 +64,7 @@ public final class DemoQuadraticDragFlipper extends Application {
         final double g = -9.8;
         final double fD = 1.225;
         final double fV = -100.0;
-        final Environment e = new QuadraticDragEnvironment.BasicBuilder()
+        final Environment e = new QuadraticDragEnvironment.Builder()
                 .setGravitationalAcceleration(new Vector2D(0.0, g)).setFluidDensity(fD)
                 .setFluidVelocity(new Vector2D(fV, 0.0)).build();
         /* particle build */
