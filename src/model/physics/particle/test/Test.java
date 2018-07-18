@@ -47,8 +47,8 @@ public class Test {
 
         /* environment build */
         final double g = -9.8;
-        final Environment e = new GravityOnlyEnvironment.BasicBuilder()
-                .setGravitationalAcceleration(new Vector2D(0.0, g)).build();
+        final Environment e = new GravityOnlyEnvironment.Builder().setGravitationalAcceleration(new Vector2D(0.0, g))
+                .build();
         /* particle build */
         final double m = 20.0;
         final double r = 0.06;
@@ -77,9 +77,8 @@ public class Test {
         final double fD = 1.225;
         /* no horizontal fluid velocity in this case */
         final double fV = 0.0;
-        final Environment e = new QuadraticDragEnvironment.BasicBuilder()
-                .setGravitationalAcceleration(new Vector2D(0.0, g)).setFluidDensity(fD)
-                .setFluidVelocity(new Vector2D(fV, 0.0)).build();
+        final Environment e = new QuadraticDragEnvironment.Builder().setGravitationalAcceleration(new Vector2D(0.0, g))
+                .setFluidDensity(fD).setFluidVelocity(new Vector2D(fV, 0.0)).build();
         /* particle build */
         /* no horizontal velocity in this case */
         final double m = 20.0;
@@ -87,8 +86,8 @@ public class Test {
         final Particle p = new BasicParticleCreator().createParticle(Vector2D.ZERO, new Vector2D(0.0, 200.0), e, m, ps);
 
         /* smaller timeStep provide more accurate result */
-        System.setOut(new PrintStream(
-                new File(FILE_PATH + "Test_" + p.getClass().getSimpleName() + "VerticalMotion.log")));
+        System.setOut(
+                new PrintStream(new File(FILE_PATH + "Test_" + p.getClass().getSimpleName() + "VerticalMotion.log")));
         System.out.println(p.getClass().getSimpleName() + "\n");
         checkUpdate(p);
     }
@@ -110,9 +109,8 @@ public class Test {
         final double fD = 1.225;
         /* no vertical fluid velocity in this case */
         final double fV = -600.0;
-        final Environment e = new QuadraticDragEnvironment.BasicBuilder()
-                .setGravitationalAcceleration(new Vector2D(0.0, g)).setFluidDensity(fD)
-                .setFluidVelocity(new Vector2D(fV, 0.0)).build();
+        final Environment e = new QuadraticDragEnvironment.Builder().setGravitationalAcceleration(new Vector2D(0.0, g))
+                .setFluidDensity(fD).setFluidVelocity(new Vector2D(fV, 0.0)).build();
         /* particle build */
         /* no vertical velocity in this case */
         final double m = 20.0;
@@ -120,8 +118,8 @@ public class Test {
         final Particle p = new BasicParticleCreator().createParticle(Vector2D.ZERO, new Vector2D(200.0, 0.0), e, m, ps);
 
         /* smaller timeStep provide more accurate result */
-        System.setOut(new PrintStream(
-                new File(FILE_PATH + "Test_" + p.getClass().getSimpleName() + "HorizontalMotion.log")));
+        System.setOut(
+                new PrintStream(new File(FILE_PATH + "Test_" + p.getClass().getSimpleName() + "HorizontalMotion.log")));
         System.out.println(p.getClass().getSimpleName() + "\n");
         checkUpdate(p);
     }

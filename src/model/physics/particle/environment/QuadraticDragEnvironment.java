@@ -49,7 +49,7 @@ public class QuadraticDragEnvironment extends GravityOnlyEnvironment implements 
      * @throws IllegalArgumentException
      *             fluid density must be positive
      */
-    protected QuadraticDragEnvironment(final BasicBuilder builder) throws IllegalArgumentException {
+    protected QuadraticDragEnvironment(final Builder builder) throws IllegalArgumentException {
         this(builder.gA, builder.fD, builder.fV);
     }
 
@@ -75,12 +75,12 @@ public class QuadraticDragEnvironment extends GravityOnlyEnvironment implements 
 
     /**
      *
-     * A basic builder to build environment form numeric data.
+     * Environment builder.
      *
-     * @author Author
+     * @author Nicola Zamagni
      *
      */
-    public static class BasicBuilder {
+    public static class Builder {
 
         private Vector2D gA;
         private double fD;
@@ -94,7 +94,7 @@ public class QuadraticDragEnvironment extends GravityOnlyEnvironment implements 
          *            gravitational acceleration, in metres per second squared
          * @return basic builder
          */
-        public BasicBuilder setGravitationalAcceleration(final Vector2D gravitationalAcceleration) {
+        public Builder setGravitationalAcceleration(final Vector2D gravitationalAcceleration) {
             gA = gravitationalAcceleration;
             return this;
         }
@@ -107,7 +107,7 @@ public class QuadraticDragEnvironment extends GravityOnlyEnvironment implements 
          *            fluid density, in kilograms per cubic metre
          * @return basic builder
          */
-        public BasicBuilder setFluidDensity(final double fluidDensity) {
+        public Builder setFluidDensity(final double fluidDensity) {
             fD = fluidDensity;
             return this;
         }
@@ -120,7 +120,7 @@ public class QuadraticDragEnvironment extends GravityOnlyEnvironment implements 
          *            fluid velocity, in metres per second
          * @return basic builder
          */
-        public BasicBuilder setFluidVelocity(final Vector2D fluidVelocity) {
+        public Builder setFluidVelocity(final Vector2D fluidVelocity) {
             fV = fluidVelocity;
             return this;
         }
