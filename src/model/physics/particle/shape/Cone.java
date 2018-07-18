@@ -50,4 +50,9 @@ public final class Cone implements ParticleShape {
         return 1.0 / 3.0 * Math.PI * Math.pow(radius, 2) * height;
     }
 
+    @Override
+    public ParticleShape getShapeWithVolumeScaleFactor(final double volumeScaleFactor) {
+        return new Cone(Math.pow(volumeScaleFactor, 1.0 / 2.0) * radius, volumeScaleFactor * height);
+    }
+
 }

@@ -46,4 +46,9 @@ public final class HalfSphere implements ParticleShape {
         return 2.0 / 3.0 * Math.PI * Math.pow(radius, 3);
     }
 
+    @Override
+    public ParticleShape getShapeWithVolumeScaleFactor(final double volumeScaleFactor) {
+        return new HalfSphere(Math.pow(volumeScaleFactor, 1.0 / 3.0) * radius);
+    }
+
 }
