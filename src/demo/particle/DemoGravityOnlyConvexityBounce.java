@@ -64,7 +64,7 @@ public final class DemoGravityOnlyConvexityBounce extends Application {
         final double gravitationalAcceleration = -9.8;
         final Environment environment = new GravityOnlyEnvironment.Builder()
                 .setGravitationalAcceleration(new Vector2D(0.0, gravitationalAcceleration)).build();
-        
+
         /* particle build */
         final Vector2D position = new Vector2D(WIDTH / 2, HEIGHT / 2);
         final Vector2D velocity = new Vector2D(0.0, -50.0);
@@ -107,7 +107,8 @@ public final class DemoGravityOnlyConvexityBounce extends Application {
 
                 // COLLISION
                 particle.update(timeStep);
-                if (polycollider2D.isIntersected(particle.getPreviousPosition(), particle.getPosition(), particle.getVelocity())) {
+                if (polycollider2D.isIntersected(particle.getPreviousPosition(), particle.getPosition(),
+                        particle.getVelocity())) {
                     particle.collide(polycollider2D, timeStep, coefficientOfRestitution);
                 }
 
