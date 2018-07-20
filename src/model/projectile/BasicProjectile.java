@@ -40,7 +40,8 @@ public final class BasicProjectile extends AbstractProjectile {
      * @param fragmentationParameters
      *            fragmentation parameters
      * @throws IllegalArgumentException
-     *             blast radius must be positive
+     *             blast radius must be positive and the composition of the
+     *             projectile (metal + charge) must be consistent
      */
     public BasicProjectile(final Particle particle, final double blastRadius,
             final FragmentationParameters fragmentationParameters) throws IllegalArgumentException {
@@ -48,7 +49,10 @@ public final class BasicProjectile extends AbstractProjectile {
         particleList = new ArrayList<>(Arrays.asList(new BasicParticleCreator().createParticle(particle)));
         this.blastRadius = blastRadius;
         this.fragmentationParameters = fragmentationParameters;
-        if (this.blastRadius < 0.0) {
+        if (this.blastRadius < 0.0 || particle.getShape().getVolume()
+                - particle.getMass() * fragmentationParameters.getChargeToMetalMassRatio()
+                        / ((fragmentationParameters.getChargeToMetalMassRatio() + 1)
+                                * fragmentationParameters.getChargeDensity()) <= 0.0) {
             throw new IllegalArgumentException();
         }
     }
@@ -126,11 +130,25 @@ public final class BasicProjectile extends AbstractProjectile {
                 ? (numberOfFragment - 1.0) / numberOfFragment * fragmentationParameters.getExplosionCone()
                 : fragmentationParameters.getExplosionCone();
         final double fragmentAngle = p.getVelocity().equals(Vector2D.ZERO)
-                ? Math.PI - explosionCone / 2 + i * explosionCone / (numberOfFragment - 1)
-                : explosionCone / 2 - i * explosionCone / (numberOfFragment - 1);
+                ? Math.PI - explosionCone / 2.0 + i * explosionCone / (numberOfFragment - 1.0)
+                : explosionCone / 2.0 - i * explosionCone / (numberOfFragment - 1.0);
 
         return new Vector2D(Math.cos(fragmentAngle) * vx - Math.sin(fragmentAngle) * vy,
                 Math.sin(fragmentAngle) * vx + Math.cos(fragmentAngle) * vy);
+    }
+
+    private double getFragmentMass(final int numberOfFragment, final Particle p) {
+        final double massMetal = p.getMass() / (fragmentationParameters.getChargeToMetalMassRatio() + 1.0);
+        return massMetal / numberOfFragment;
+    }
+
+    private ParticleShape getFragmentShape(final int numberOfFragment, final Particle p) {
+        final double massCharge = p.getMass() * fragmentationParameters.getChargeToMetalMassRatio()
+                / (fragmentationParameters.getChargeToMetalMassRatio() + 1.0);
+        final double volumeCharge = massCharge / fragmentationParameters.getChargeDensity();
+        final double volumeMetal = p.getShape().getVolume() - volumeCharge;
+        final double volumeFragment = volumeMetal / numberOfFragment;
+        return p.getShape().getShapeWithVolumeScaleFactor(volumeFragment / p.getShape().getVolume());
     }
 
     /**
@@ -139,7 +157,7 @@ public final class BasicProjectile extends AbstractProjectile {
      * @param numberOfFragment
      *            number of fragments
      * @throws IllegalArgumentException
-     *             the number of fragments, must be at least 2
+     *             the number of fragments must be at least 2
      */
     @Override
     protected void fragment(final int numberOfFragment) throws IllegalArgumentException {
@@ -147,18 +165,15 @@ public final class BasicProjectile extends AbstractProjectile {
             throw new IllegalArgumentException();
         }
         if (!particleList.stream().filter(p -> !p.isStationary()).collect(Collectors.toList()).isEmpty()) {
-            final List<Particle> statioaryParticleList = particleList.stream().filter(p -> p.isStationary())
+            final List<Particle> stationaryParticleList = particleList.stream().filter(p -> p.isStationary())
                     .collect(Collectors.toList());
             particleList = particleList.stream().filter(p -> !p.isStationary()).map(p -> IntStream
                     .range(0, numberOfFragment)
                     .mapToObj(i -> new BasicParticleCreator().createParticle(p.getPosition(),
                             p.getVelocity().add(getInitialFragmentVelocity(i, numberOfFragment, p)), p.getEnvironment(),
-                            p.getMass() / (fragmentationParameters.getChargeToMetalMassRatio() + 1) / numberOfFragment,
-                            p.getShape().getShapeWithVolumeScaleFactor(
-                                    1 / ((fragmentationParameters.getChargeToMetalMassRatio() + 1) * numberOfFragment
-                                            * fragmentationParameters.getMetalDensity())))))
+                            getFragmentMass(numberOfFragment, p), getFragmentShape(numberOfFragment, p))))
                     .flatMap(Function.identity()).collect(Collectors.toList());
-            particleList.addAll(statioaryParticleList);
+            particleList.addAll(stationaryParticleList);
         }
     }
 

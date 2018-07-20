@@ -34,11 +34,11 @@ public interface FragmentationParameters {
 
     /**
      *
-     * Returns the metal density of the projectile.
+     * Returns the charge density of the projectile.
      *
-     * @return metal density, in kilogram per cubic metre
+     * @return charge density, in kilogram per cubic metre
      */
-    double getMetalDensity();
+    double getChargeDensity();
 
     /**
      *
