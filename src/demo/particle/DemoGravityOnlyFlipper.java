@@ -102,17 +102,16 @@ public final class DemoGravityOnlyFlipper extends Application {
 
             @Override
             public void handle(final long now) {
-                // UPDATE
-                final double timeStep = 1.0 / 6.0;
 
-                // COLLISION
+                final double timeStep = 1.0 / 6.0;
+                /* UPDATE */
                 particle.update(timeStep);
+                /* COLLISION */
                 if (polycollider2D.isIntersected(particle.getPreviousPosition(), particle.getPosition(),
                         particle.getVelocity())) {
                     particle.collide(polycollider2D, timeStep, coefficientOfRestitution);
                 }
-
-                // RENDER
+                /* RENDER */
                 circle.setCenterX(particle.getPosition().getX());
                 circle.setCenterY(HEIGHT - particle.getPosition().getY());
             }
