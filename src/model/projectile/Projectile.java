@@ -111,8 +111,8 @@ public interface Projectile {
 
     /**
      *
-     * Calculates the time of collision and recalculates new velocities at the time
-     * of collision of the projectile, after a collision with a polycollider.
+     * Updates position and velocity of the projectile right after a collision with
+     * a polycollider.
      *
      * @param polycollider2D
      *            polycollider2D

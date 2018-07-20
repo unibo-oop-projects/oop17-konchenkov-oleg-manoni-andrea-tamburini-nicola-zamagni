@@ -58,26 +58,29 @@ public final class DemoGravityOnlyConcavityBounce extends Application {
         final List<Vector2D> points = Arrays
                 .asList(new Vector2D[] { new Vector2D(WIDTH / 2, 0.0), new Vector2D(WIDTH, HEIGHT / 2),
                         new Vector2D(WIDTH / 2, HEIGHT), new Vector2D(0.0, HEIGHT / 2), new Vector2D(WIDTH / 2, 0.0) });
-        final Polycollider2D polycollyder2D = new Polycollider2DImpl(points);
+        final Polycollider2D polycollider2D = new Polycollider2DImpl(points);
 
         /* environment build */
-        final double g = -9.8;
-        final Environment e = new GravityOnlyEnvironment.Builder()
-                .setGravitationalAcceleration(new Vector2D(0.0, g)).build();
+        final double gravitationalAcceleration = -9.8;
+        final Environment environment = new GravityOnlyEnvironment.Builder()
+                .setGravitationalAcceleration(new Vector2D(0.0, gravitationalAcceleration)).build();
+
         /* particle build */
-        final Particle p = new BasicParticleCreator().createParticle(new Vector2D(WIDTH / 2, 0.0),
-                new Vector2D(0.0, -50.0), e, 20.0, new Sphere(0.06));
+        final Vector2D position = new Vector2D(WIDTH / 2, 0.0);
+        final Vector2D velocity = new Vector2D(0.0, -50.0);
+        final Particle particle = new BasicParticleCreator().createParticle(position, velocity, environment, 20.0,
+                new Sphere(0.06));
 
         /*
          * coefficient of restitution set 1.0 for purely elastic collision, set 0.0 for
          * purely inelastic collision
          */
-        final double cor = 1.0;
+        final double coefficientOfRestitution = 1.0;
 
         /* graphical representation of the particle */
         final Circle circle = new Circle();
-        circle.setCenterX(p.getPosition().getX());
-        circle.setCenterY(p.getPosition().getY());
+        circle.setCenterX(particle.getPosition().getX());
+        circle.setCenterY(particle.getPosition().getY());
         circle.setRadius(CIRCLE_RADIUS);
         circle.setFill(Color.RED);
         root.getChildren().add(circle);
@@ -99,18 +102,18 @@ public final class DemoGravityOnlyConcavityBounce extends Application {
 
             @Override
             public void handle(final long now) {
-                // UPDATE
+
                 final double timeStep = 1.0 / 6.0;
-
-                // COLLISION
-                p.update(timeStep);
-                if (polycollyder2D.isIntersected(p.getPreviousPosition(), p.getPosition(), p.getVelocity())) {
-                    p.collide(polycollyder2D, timeStep, cor);
+                /* UPDATE */
+                particle.update(timeStep);
+                /* COLLISION */
+                if (polycollider2D.isIntersected(particle.getPreviousPosition(), particle.getPosition(),
+                        particle.getVelocity())) {
+                    particle.collide(polycollider2D, timeStep, coefficientOfRestitution);
                 }
-
-                // RENDER
-                circle.setCenterX(p.getPosition().getX());
-                circle.setCenterY(HEIGHT - p.getPosition().getY());
+                /* RENDER */
+                circle.setCenterX(particle.getPosition().getX());
+                circle.setCenterY(HEIGHT - particle.getPosition().getY());
             }
         };
 

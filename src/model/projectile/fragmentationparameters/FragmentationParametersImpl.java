@@ -13,7 +13,7 @@ public final class FragmentationParametersImpl implements FragmentationParameter
     private final double heatOfExplosion;
     private final double fragmentationDeviceGeometricalConstant;
     private final double chargeToMetalMassRatio;
-    private final double metalDensity;
+    private final double chargeDensity;
     private final double explosionCone;
 
     /**
@@ -26,27 +26,27 @@ public final class FragmentationParametersImpl implements FragmentationParameter
      *            fragmentation device geometrical constant
      * @param chargeToMetalMassRatio
      *            charge to metal mass ratio
-     * @param metalDensity
-     *            metal density, in kilogram per cubic metre
+     * @param chargeDensity
+     *            charge density, in kilogram per cubic metre
      * @param explosionCone
      *            explosion cone, in radians
      * @throws IllegalArgumentException
      *             heat of explosion, fragmentation device geometrical constant,
-     *             charge to metal mass ratio, metal density must all be
+     *             charge to metal mass ratio, charge density must all be
      *             nonnegative. Explosion cone must be in the range [0.0, 2 *
      *             Math.Pi] radians.
      */
     protected FragmentationParametersImpl(final double heatOfExplosion,
             final double fragmentationDeviceGeometricalConstant, final double chargeToMetalMassRatio,
-            final double metalDensity, final double explosionCone) throws IllegalArgumentException {
+            final double chargeDensity, final double explosionCone) throws IllegalArgumentException {
         super();
         this.heatOfExplosion = heatOfExplosion;
         this.fragmentationDeviceGeometricalConstant = fragmentationDeviceGeometricalConstant;
         this.chargeToMetalMassRatio = chargeToMetalMassRatio;
-        this.metalDensity = metalDensity;
+        this.chargeDensity = chargeDensity;
         this.explosionCone = explosionCone;
         if (this.heatOfExplosion < 0 || this.fragmentationDeviceGeometricalConstant < 0
-                || this.chargeToMetalMassRatio < 0 || this.metalDensity < 0 || this.explosionCone < 0.0
+                || this.chargeToMetalMassRatio < 0 || this.chargeDensity < 0 || this.explosionCone < 0.0
                 || this.explosionCone > 2 * Math.PI) {
             throw new IllegalArgumentException();
         }
@@ -58,14 +58,10 @@ public final class FragmentationParametersImpl implements FragmentationParameter
      *
      * @param builder
      *            builder
-     * @throws IllegalArgumentException
-     *             heat of explosion, fragmentation device geometrical constant,
-     *             charge to metal mass ratio, metal density must all be
-     *             nonnegative. Explosion cone must be in the range [0.0, 2 *
-     *             Math.Pi] radians.
+     * 
      */
-    protected FragmentationParametersImpl(final Builder builder) throws IllegalArgumentException {
-        this(builder.hoe, builder.fdgc, builder.ctmmr, builder.md, builder.ec);
+    protected FragmentationParametersImpl(final Builder builder) {
+        this(builder.hoe, builder.fdgc, builder.ctmmr, builder.cd, builder.ec);
     }
 
     @Override
@@ -84,8 +80,8 @@ public final class FragmentationParametersImpl implements FragmentationParameter
     }
 
     @Override
-    public double getMetalDensity() {
-        return metalDensity;
+    public double getChargeDensity() {
+        return chargeDensity;
     }
 
     @Override
@@ -111,7 +107,7 @@ public final class FragmentationParametersImpl implements FragmentationParameter
         private double hoe;
         private double fdgc;
         private double ctmmr;
-        private double md;
+        private double cd;
         private double ec;
 
         /**
@@ -155,14 +151,14 @@ public final class FragmentationParametersImpl implements FragmentationParameter
 
         /**
          *
-         * Sets the metal density.
+         * Sets the charge density.
          *
-         * @param metalDensity
+         * @param chergeDensity
          *            metal density, in kilogram per cubic metre
          * @return builder
          */
-        public Builder setMetalDensity(final double metalDensity) {
-            md = metalDensity;
+        public Builder setChargeDensity(final double chergeDensity) {
+            cd = chergeDensity;
             return this;
         }
 
