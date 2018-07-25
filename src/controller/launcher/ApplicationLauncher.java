@@ -1,0 +1,43 @@
+package controller.launcher;
+
+import controller.maincontroller.Controller;
+import controller.maincontroller.ControllerImpl;
+import javafx.application.Application;
+import javafx.stage.Stage;
+import view.maincontroller.View;
+import view.maincontroller.ViewImpl;
+
+/**
+ * Launch application.
+ *
+ * @author Oleg
+ *
+ */
+public final class ApplicationLauncher extends Application {
+
+    private static final double WIDTH = 1024;
+    private static final double HEIGHT = 700;
+
+    @Override
+    public void start(final Stage primaryStage) throws Exception {
+        primaryStage.setTitle("Tank Fury");
+        primaryStage.setWidth(WIDTH);
+        primaryStage.setHeight(HEIGHT);
+        final View view = new ViewImpl();
+        final Controller controller = ControllerImpl.getIstanceOf();
+        controller.setView(view);
+        view.setController(controller);
+        view.startViewMainController(primaryStage);
+    }
+
+    /**
+     * Main.
+     *
+     * @param args
+     *            args
+     */
+    public static void main(final String... args) {
+        launch(args);
+    }
+
+}
