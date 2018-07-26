@@ -10,7 +10,7 @@ import view.maincontroller.ViewImpl;
 /**
  * Launch application.
  *
- * @author Oleg
+ * @author Oleg, Nicola Tamburini
  *
  */
 public final class ApplicationLauncher extends Application {
