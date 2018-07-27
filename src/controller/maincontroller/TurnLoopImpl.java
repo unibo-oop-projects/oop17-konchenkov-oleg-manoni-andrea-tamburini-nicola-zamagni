@@ -61,7 +61,7 @@ public final class TurnLoopImpl implements TurnLoop {
                                     new ExplosionImpl(tank.getPosition(), tank.getExplosionRadius(), EXPLOSION_TIME));
                         }
                     });
-                    /* check collision projectile vs terrain */
+                    /* check collision projectile vs terrain  */
                     if (battelfield.getFlyingProjectiles().get(PROJECTILE_INDEX)
                             .checkAnyFragmentCollision(battelfield.getTerrain().getPolycollider())) {
                         battelfield.getFlyingProjectiles().get(PROJECTILE_INDEX).collide(battelfield.getTerrain().getPolycollider(),
