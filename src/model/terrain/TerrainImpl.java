@@ -19,10 +19,10 @@ import model.physics.collider.Polycollider2DImpl;
  */
 public final class TerrainImpl implements Terrain {
 
-    private List<Vector2D> surface = new ArrayList<>();
-    private List<Vector2D> terrain = new ArrayList<>();
+    private List<Vector2D> surface;
+    private List<Vector2D> terrain;
 
-    private Polycollider2D poly = new Polycollider2DImpl(new ArrayList<Vector2D>());
+    private final Polycollider2D poly = new Polycollider2DImpl(new ArrayList<Vector2D>());
  
     private final long seed;
     private final double height;
@@ -34,7 +34,7 @@ public final class TerrainImpl implements Terrain {
         this.terrainWidth = terrainWidth;
         generateTerrain();
     }
-    
+
     private void generateTerrain() {
         surface = IntStream.rangeClosed(0, (int) terrainWidth)
                 .mapToObj(i -> new Vector2D(i, 100.0)).collect(Collectors.toList());
@@ -71,13 +71,11 @@ public final class TerrainImpl implements Terrain {
     }
 
     @Override
-    public void update(double timestep) {
-        // TODO Auto-generated method stub
-
+    public void update(final double timestep) {
     }
 
     @Override
-    public void explode(Vector2D collisionPoint, double blastRadius) {
+    public void explode(final Vector2D collisionPoint, final double blastRadius) {
         terrain = terrain.stream()
                 .filter(v -> !checkExplosionRadius(v, collisionPoint, blastRadius) || Double.compare(v.getY(), 0) == 0)
                 .collect(Collectors.toList());
