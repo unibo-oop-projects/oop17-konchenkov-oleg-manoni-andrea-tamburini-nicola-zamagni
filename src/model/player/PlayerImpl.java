@@ -7,6 +7,7 @@ import java.util.stream.Collectors;
 import javafx.scene.paint.Color;
 import javafx.util.Pair;
 import model.projectile.ProjectileType;
+import model.tank.Tank;
 
 /**
  *
@@ -23,20 +24,24 @@ public final class PlayerImpl implements Player {
     private boolean alive;
     private final Color color;
     private double lastShootPower;
+    private final Tank tank;
 
     /**
      *
      * @param name
      *            name
+     * @param tank
+     *            tank
      * @param inventory
      *            inventory
      * @param color
      *            color
      *
      */
-    public PlayerImpl(final String name, final List<Pair<ProjectileType, Integer>> inventory, final Color color) {
+    public PlayerImpl(final String name, final Tank tank, final List<Pair<ProjectileType, Integer>> inventory, final Color color) {
         super();
         this.name = name;
+        this.tank = tank; //TODO use copyconstructor
         kill = 0;
         score = 0;
         position = 0;
@@ -45,6 +50,10 @@ public final class PlayerImpl implements Player {
         alive = true;
 
         lastShootPower = new Random().nextInt(100);
+    }
+    @Override
+    public Tank getTank() {
+        return tank;
     }
 
     @Override
