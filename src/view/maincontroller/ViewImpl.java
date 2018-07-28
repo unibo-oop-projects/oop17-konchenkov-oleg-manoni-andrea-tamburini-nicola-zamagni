@@ -3,15 +3,18 @@ package view.maincontroller;
 import controller.maincontroller.Controller;
 import javafx.stage.Stage;
 import view.renderer.Renderer;
+
 /**
- * 
+ *
  * @author Oleg
  *
  */
 public final class ViewImpl implements View {
 
+    private ViewMainController viewMainController;
+
     @Override
-    public  Renderer getRenderer() {
+    public Renderer getRenderer() {
         // TODO Auto-generated method stub
         return null;
     }
@@ -24,8 +27,13 @@ public final class ViewImpl implements View {
 
     @Override
     public void startViewMainController(final Stage primaryStage) {
-        // TODO Auto-generated method stub
-
+        try {
+            viewMainController = new ViewMainController();
+            viewMainController.start(primaryStage);
+        } catch (final Exception e) {
+            // TODO Auto-generated catch block
+            e.printStackTrace();
+        }
     }
 
 }
