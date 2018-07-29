@@ -9,22 +9,24 @@
 <?import javafx.scene.effect.Light.Distant?>
 <?import javafx.scene.effect.Lighting?>
 <?import javafx.scene.effect.Shadow?>
+<?import javafx.scene.image.Image?>
 <?import javafx.scene.image.ImageView?>
 <?import javafx.scene.layout.AnchorPane?>
 <?import javafx.scene.layout.Pane?>
 <?import javafx.scene.shape.Rectangle?>
 <?import javafx.scene.text.Font?>
 
-<AnchorPane xmlns="http://javafx.com/javafx/9.0.1" xmlns:fx="http://javafx.com/fxml/1">
+<AnchorPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="768.0" minWidth="1024.0" prefHeight="768.0" prefWidth="1024.0" xmlns="http://javafx.com/javafx/9.0.1" xmlns:fx="http://javafx.com/fxml/1">
    <children>
       <ImageView fx:id="backgroundImage" fitHeight="768.0" fitWidth="1024.0" pickOnBounds="true">
          <viewport>
             <Rectangle2D />
          </viewport>
       </ImageView>
-      <Pane fx:id="paneTot" maxHeight="768.0" maxWidth="1024.0" minHeight="768.0" minWidth="1024.0" prefHeight="768.0" prefWidth="1024.0">
+      <Rectangle fx:id="screenBackGround" arcHeight="5.0" arcWidth="5.0" height="768.0" opacity="0.51" stroke="BLACK" strokeType="INSIDE" visible="false" width="1024.0" />
+      <Pane fx:id="paneTot" layoutY="6.0" maxHeight="768.0" maxWidth="1024.0" minHeight="768.0" minWidth="1024.0" prefHeight="768.0" prefWidth="1024.0">
          <children>
-            <Button fx:id="newGame" focusTraversable="false" layoutX="387.0" layoutY="435.0" mnemonicParsing="false" prefHeight="31.0" prefWidth="251.0" text="New Game" textAlignment="CENTER">
+            <Button fx:id="newGame" focusTraversable="false" layoutX="387.0" layoutY="435.0" mnemonicParsing="false" onAction="#sceneNewGame" prefHeight="31.0" prefWidth="251.0" text="New Game" textAlignment="CENTER">
                <effect>
                   <Lighting>
                      <bumpInput>
@@ -36,19 +38,7 @@
                   </Lighting>
                </effect>
             </Button>
-            <Button fx:id="Demo" focusTraversable="false" layoutX="387.0" layoutY="485.0" mnemonicParsing="false" prefHeight="31.0" prefWidth="251.0" text="Demo" textAlignment="CENTER">
-               <effect>
-                  <Lighting>
-                     <bumpInput>
-                        <Shadow />
-                     </bumpInput>
-                     <light>
-                        <Light.Distant />
-                     </light>
-                  </Lighting>
-               </effect>
-            </Button>
-            <Button fx:id="Options" focusTraversable="false" layoutX="387.0" layoutY="532.0" mnemonicParsing="false" prefHeight="31.0" prefWidth="251.0" text="Options" textAlignment="CENTER">
+            <Button fx:id="Options" focusTraversable="false" layoutX="387.0" layoutY="532.0" mnemonicParsing="false" onAction="#actionOption" prefHeight="31.0" prefWidth="251.0" text="Options" textAlignment="CENTER">
                <effect>
                   <Lighting>
                      <bumpInput>
@@ -72,6 +62,21 @@
                   </Lighting>
                </effect>
             </Button>
+            <ImageView fx:id="optionButton" fitHeight="35.0" fitWidth="251.0" layoutX="387.0" layoutY="532.0" mouseTransparent="true" pickOnBounds="true">
+               <image>
+                  <Image url="@../../../scorchalfa/res/buttons/menuoptionoff.png" />
+               </image>
+            </ImageView>
+            <ImageView fx:id="newGameButton" fitHeight="35.0" fitWidth="251.0" layoutX="387.0" layoutY="435.0" mouseTransparent="true" pickOnBounds="true">
+               <image>
+                  <Image url="@../../../scorchalfa/res/buttons/menunewgamenoff.png" />
+               </image>
+            </ImageView>
+            <ImageView fx:id="quitButton" fitHeight="35.0" fitWidth="251.0" layoutX="387.0" layoutY="633.0" mouseTransparent="true" pickOnBounds="true">
+               <image>
+                  <Image url="@../../../scorchalfa/res/buttons/menuquitoff.png" />
+               </image>
+            </ImageView>
             <Rectangle fx:id="cont1" arcHeight="5.0" arcWidth="5.0" fill="#000000d9" height="257.0" layoutX="658.0" layoutY="411.0" opacity="0.5" stroke="BLACK" strokeType="INSIDE" width="224.0" />
             <Rectangle fx:id="cont3" arcHeight="5.0" arcWidth="5.0" height="34.0" layoutX="672.0" layoutY="527.0" stroke="BLACK" strokeType="INSIDE" width="196.0" />
             <Rectangle fx:id="cont2" arcHeight="5.0" arcWidth="5.0" height="34.0" layoutX="672.0" layoutY="417.0" stroke="BLACK" strokeType="INSIDE" width="196.0" />
@@ -85,9 +90,9 @@
                   <Font size="14.0" />
                </font>
             </Label>
-            <ComboBox fx:id="optionCombo" layoutX="695.0" layoutY="457.0" prefWidth="150.0" style="-fx-background-color: #000000;" />
-            <Slider fx:id="audioSlider" layoutX="672.0" layoutY="570.0" minorTickCount="1" prefHeight="14.0" prefWidth="206.0" showTickLabels="true" showTickMarks="true" value="15.0" />
-            <Button fx:id="QuitOption" focusTraversable="false" layoutX="800.0" layoutY="610.0" mnemonicParsing="false" prefHeight="31.0" prefWidth="68.0" text="Quit" textAlignment="CENTER">
+            <ComboBox fx:id="optionCombo" layoutX="695.0" layoutY="457.0" prefWidth="150.0" style="-fx-background-color: #000000;" visible="false" />
+            <Slider fx:id="audioSlider" layoutX="672.0" layoutY="570.0" minorTickCount="1" onMouseClicked="#changedAudio" onMouseDragged="#changedAudio" prefHeight="14.0" prefWidth="206.0" showTickLabels="true" showTickMarks="true" value="75.0" />
+            <Button fx:id="QuitOption" focusTraversable="false" layoutX="800.0" layoutY="610.0" mnemonicParsing="false" onAction="#actionOptionQuit" prefHeight="31.0" prefWidth="68.0" text="Quit" textAlignment="CENTER">
                <effect>
                   <Lighting>
                      <bumpInput>
@@ -99,7 +104,7 @@
                   </Lighting>
                </effect>
             </Button>
-            <Button fx:id="SaveOption" focusTraversable="false" layoutX="675.0" layoutY="610.0" mnemonicParsing="false" prefHeight="31.0" prefWidth="68.0" text="Save" textAlignment="CENTER">
+            <Button fx:id="SaveOption" focusTraversable="false" layoutX="675.0" layoutY="610.0" mnemonicParsing="false" onAction="#actionOptionSave" prefHeight="31.0" prefWidth="68.0" text="Save" textAlignment="CENTER">
                <effect>
                   <Lighting>
                      <bumpInput>
@@ -111,12 +116,44 @@
                   </Lighting>
                </effect>
             </Button>
-            <Label fx:id="lblChangeAudio" layoutX="801.0" layoutY="527.0" prefHeight="34.0" prefWidth="68.0" text="15" textFill="WHITE">
+            <Label fx:id="lblChangeAudio" layoutX="801.0" layoutY="527.0" onMousePressed="#changedAudio" prefHeight="34.0" prefWidth="68.0" text="15" textFill="WHITE">
                <font>
                   <Font size="14.0" />
                </font>
             </Label>
+            <ImageView fx:id="saveOptionButton" fitHeight="33.0" fitWidth="68.0" layoutX="675.0" layoutY="610.0" mouseTransparent="true" pickOnBounds="true">
+               <image>
+                  <Image url="@../../../scorchalfa/res/buttons/menusaveoptionoff.png" />
+               </image>
+            </ImageView>
+            <ImageView fx:id="quitOptionButton" fitHeight="33.0" fitWidth="68.0" layoutX="800.0" layoutY="610.0" mouseTransparent="true" pickOnBounds="true">
+               <image>
+                  <Image url="@../../../scorchalfa/res/buttons/menuquitoptionoff.png" />
+               </image>
+            </ImageView>
+            <ImageView fx:id="arrowsKey" fitHeight="258.0" fitWidth="309.0" layoutX="78.0" layoutY="437.0" pickOnBounds="true" preserveRatio="true">
+               <image>
+                  <Image url="@../../../scorchalfa/res/images/freccette.png" />
+               </image>
+            </ImageView>
             <CheckBox fx:id="checkFull" focusTraversable="false" layoutX="722.0" layoutY="494.0" mnemonicParsing="false" text="Fullscreen" textFill="WHITE" />
+            <Button fx:id="Demo" focusTraversable="false" layoutX="387.0" layoutY="485.0" mnemonicParsing="false" onAction="#actionDemo" prefHeight="31.0" prefWidth="251.0" text="Demo" textAlignment="CENTER">
+               <effect>
+                  <Lighting>
+                     <bumpInput>
+                        <Shadow />
+                     </bumpInput>
+                     <light>
+                        <Light.Distant />
+                     </light>
+                  </Lighting>
+               </effect>
+            </Button>
+            <ImageView fx:id="demoButton" fitHeight="35.0" fitWidth="251.0" layoutX="387.0" layoutY="485.0" mouseTransparent="true" pickOnBounds="true">
+               <image>
+                  <Image url="@../../../scorchalfa/res/buttons/menudemooff.png" />
+               </image>
+            </ImageView>
          </children>
       </Pane>
    </children>
