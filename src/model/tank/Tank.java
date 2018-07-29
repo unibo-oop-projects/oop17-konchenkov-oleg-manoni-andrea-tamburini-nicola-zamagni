@@ -26,6 +26,14 @@ public interface Tank {
 
     /**
      *
+     * Returns the scale factor.
+     *
+     * @return the scale factor
+     */
+    double getScaleFactor();
+
+    /**
+     *
      * Returns the polycollider of the tank.
      *
      * @return polycollider of the tank
