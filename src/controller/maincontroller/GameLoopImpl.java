@@ -11,7 +11,7 @@ import view.maincontroller.View;
 
 /**
  *
- * @author Author
+ * @author Oleg
  *
  */
 public final class GameLoopImpl implements GameLoop {
