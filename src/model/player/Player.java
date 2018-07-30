@@ -5,6 +5,7 @@ import java.util.List;
 import javafx.scene.paint.Color;
 import javafx.util.Pair;
 import model.projectile.ProjectileType;
+import model.tank.Tank;
 
 /**
  *
@@ -12,7 +13,11 @@ import model.projectile.ProjectileType;
  *
  */
 public interface Player {
-    /*ADD TANK METHODS*/
+    /**
+    *
+    * @return tank
+    */
+    Tank getTank();
     /**
      *
      * @return name

@@ -59,4 +59,8 @@ public interface GameLoop {
      *            view
      */
     void setView(View view);
+    /**
+     * tanks fall at the beginning of a match
+     */
+    void tankFall();
 }
