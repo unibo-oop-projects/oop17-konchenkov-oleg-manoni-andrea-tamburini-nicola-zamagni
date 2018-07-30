@@ -77,19 +77,19 @@ public interface Player {
 
     /**
      *
-     * @param projectile
-     *            projectile
+     * @param projectileType
+     *            projectileType
      * @param numberOfProjectiles
-     *            number of projectile for the typeof projectyle
+     *            number of projectiles of a specified type
      */
-    void addToInventory(ProjectileType projectile, Integer numberOfProjectiles);
+    void addToInventory(ProjectileType projectileType, Integer numberOfProjectiles);
 
     /**
      *
-     * @param type
-     *            type of projectile
+     * @param projectileType
+     *            type of projectileType
      */
-    void decreseNumberOfaProjectile(ProjectileType type);
+    void decreseNumberOfaProjectile(ProjectileType projectileType);
 
     /**
      *
