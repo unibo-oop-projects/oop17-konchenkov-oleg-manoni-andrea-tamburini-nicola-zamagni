@@ -2,6 +2,8 @@ package view.renderer;
 
 import java.util.List;
 
+import org.apache.commons.math3.geometry.euclidean.twod.Vector2D;
+
 import model.explosion.Explosion;
 import model.projectile.Projectile;
 import model.tank.Tank;
@@ -25,6 +27,13 @@ public interface Renderer {
      *            projectile
      */
     void renderProjectile(Projectile projectile);
+
+    /**
+    *
+    * @param points
+    *            points
+    */
+   void renderPolyline(List<Vector2D> points);
 
     /**
      *

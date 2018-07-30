@@ -72,17 +72,17 @@ public interface ModelBattelfield {
     void addTankExplosion(Explosion explosion);
 
     /**
-     * removes alla the projectiles from the battelfield.
+     * removes all the projectiles from the battelfield.
      */
     void removeProjectilesFromWorld();
 
     /**
-     * removes alla the explosions from the battelfield.
+     * removes all the explosions from the battelfield.
      */
     void removeTankExplosions();
 
     /**
-     * removes alla the explosions from the battelfield.
+     * removes all the explosions from the battelfield.
      */
     void removeLandingExplosions();
 }
