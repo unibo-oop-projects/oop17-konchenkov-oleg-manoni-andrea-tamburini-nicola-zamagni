@@ -73,6 +73,11 @@ public final class TankImpl implements Tank {
     }
 
     @Override
+    public TankShape getTankShape() {
+        return this.tankShape;
+    }
+
+    @Override
     public double getScaleFactor() {
         return scaleFactor;
     }
@@ -98,6 +103,11 @@ public final class TankImpl implements Tank {
 
         return list.stream().map(p -> p.scalarMultiply(scaleFactor).add(particle.getPosition()))
                 .collect(Collectors.toList());
+    }
+
+    @Override
+    public Vector2D getTurretMuzzle() {
+        return getTurretPoints().get(1);
     }
 
     @Override
@@ -181,40 +191,25 @@ public final class TankImpl implements Tank {
         return MASS;
     };
 
-    /**
-     *
-     * Updates position, velocity and acceleration of the tank, after a specified
-     * time step.
-     *
-     * @param timeStep
-     *            time step, in second (nonnegative)
-     * @throws IllegalArgumentException
-     *             time step must be nonnegative
-     */
+    @Override
+    public Environment getEnvironment() {
+        return this.particle.getEnvironment();
+    }
+
     @Override
     public void update(final double timeStep) throws IllegalArgumentException {
         particle.update(timeStep);
     }
 
-    /**
-     *
-     * Updates the position (and in some cases also the velocity and acceleration)
-     * of the tank, after a collision with an immovable objects.
-     *
-     * @param polycollider2D
-     *            polycollider2D
-     * @param timeStep
-     *            the time step when the collision occur, in second (nonnegative)
-     * @param coefficientOfRestitution
-     *            coefficient of restitution [0.0, 1.0]
-     * @throws IllegalArgumentException
-     *             time step must be nonnegative and the coefficient of restitution
-     *             in the range [0.0, 1.0]
-     */
     @Override
     public void collide(final Polycollider2D polycollider2D, final double timeStep,
             final double coefficientOfRestitution) throws IllegalArgumentException {
         particle.collide(polycollider2D, timeStep, coefficientOfRestitution);
+    }
+
+    @Override
+    public double getKineticEnergy() {
+        return particle.getKineticEnergy();
     }
 
 }

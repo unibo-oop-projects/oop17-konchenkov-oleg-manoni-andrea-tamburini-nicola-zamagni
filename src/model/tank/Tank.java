@@ -6,6 +6,8 @@ import org.apache.commons.math3.geometry.euclidean.twod.Vector2D;
 
 import javafx.scene.paint.Color;
 import model.physics.collider.Polycollider2D;
+import model.physics.particle.environment.Environment;
+import model.tank.shape.TankShape;
 
 /**
  *
@@ -23,6 +25,14 @@ public interface Tank {
      * @return color of the tank
      */
     Color getColor();
+
+    /**
+     *
+     * Returns the tank shape.
+     *
+     * @return the tank shape
+     */
+    TankShape getTankShape();
 
     /**
      *
@@ -55,6 +65,14 @@ public interface Tank {
      * @return points of the turret
      */
     List<Vector2D> getTurretPoints();
+
+    /**
+     *
+     * Returns the projectile emission point of the turret.
+     *
+     * @return points of the turret
+     */
+    Vector2D getTurretMuzzle();
 
     /**
      *
@@ -188,6 +206,14 @@ public interface Tank {
 
     /**
      *
+     * Returns the environment where the physical phenomenon takes place.
+     *
+     * @return environment
+     */
+    Environment getEnvironment();
+
+    /**
+     *
      * Updates position, velocity and acceleration of the tank, after a specified
      * time step.
      *
@@ -215,5 +241,13 @@ public interface Tank {
      */
     void collide(Polycollider2D polycollider2D, double timeStep, double coefficientOfRestitution)
             throws IllegalArgumentException;
+
+    /**
+     *
+     * Returns the kinetic energy of the tank.
+     *
+     * @return kinetic energy, in joule
+     */
+    double getKineticEnergy();
 
 }
