@@ -1,7 +1,10 @@
 package view.renderer;
 
+import java.util.List;
+
 import model.explosion.Explosion;
 import model.projectile.Projectile;
+import model.tank.Tank;
 import model.terrain.Terrain;
 
 /**
@@ -36,6 +39,27 @@ public interface Renderer {
      *            explosion
      */
     void renderExplosion(Explosion explosion);
+
+    /**
+    *
+    * @param explosionList
+    *            explosion list
+    */
+   void renderExplosionList(List<Explosion> explosionList);
+
+    /**
+     *
+     * @param tank
+     *            tank
+     */
+    void renderTank(Tank tank);
+
+    /**
+     *
+     * @param tankList
+     *            list of tanks
+     */
+    void renderTankList(List<Tank> tankList);
 
 }
 
