@@ -3,6 +3,7 @@ package model.terrain;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
+import java.util.function.Predicate;
 import java.util.stream.Collectors;
 import java.util.stream.IntStream;
 
@@ -19,6 +20,9 @@ import model.physics.collider.Polycollider2DImpl;
  */
 public final class TerrainImpl implements Terrain {
 
+    private static final int SAMPLING = 5;
+    private final Predicate<Integer> predicate = i -> i % SAMPLING == 0;
+
     private List<Vector2D> surface;
     private List<Vector2D> terrain;
 
@@ -26,19 +30,20 @@ public final class TerrainImpl implements Terrain {
  
     private final long seed;
     private final double height;
-    private final double terrainWidth;
+    private final double waveLength;
 
-    public TerrainImpl(final long seed, final double height, final double terrainWidth) {
+    public TerrainImpl(final long seed, final double height, final double waveLength) {
         this.seed = seed;
         this.height = height;
-        this.terrainWidth = terrainWidth;
+        this.waveLength = waveLength;
         generateTerrain();
     }
 
     private void generateTerrain() {
-        surface = IntStream.rangeClosed(0, (int) terrainWidth)
-                .mapToObj(i -> new Vector2D(i, 100.0)).collect(Collectors.toList());
-
+        final Perlin1D perlin = new Perlin1DImpl(seed, height, waveLength);
+        surface = IntStream.rangeClosed(0, (int) waveLength).filter(i -> predicate.test(i) || i == waveLength)
+                .mapToObj(i -> new Vector2D(i, (int) perlin.noise(i))).collect(Collectors.toList());
+        
         terrain = new ArrayList<>();
         surface.forEach(v -> {
             terrain.addAll(getTerrainPointsFromPointToZero(v));
