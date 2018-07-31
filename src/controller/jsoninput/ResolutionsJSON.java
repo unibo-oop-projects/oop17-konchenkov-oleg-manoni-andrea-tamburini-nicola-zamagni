@@ -2,7 +2,7 @@ package controller.jsoninput;
 
 import java.util.List;
 
-import model.resolution.ResolutionImpl;
+import model.resolution.Resolution;
 
 /**
  * Interface for the class ResolutionsJSONImpl.
@@ -17,5 +17,5 @@ public interface ResolutionsJSON {
      *
      * @return locationList
      */
-    List<ResolutionImpl> getResolutionList();
+    List<Resolution> getResolutionList();
 }

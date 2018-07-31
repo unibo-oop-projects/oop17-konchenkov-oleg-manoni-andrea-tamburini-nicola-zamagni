@@ -220,6 +220,7 @@ public class MenuController extends AbstractController {
 
     @FXML
     private void sceneNewGame() {
+        mainController.sceneNewGame();
     }
 
     @FXML
@@ -228,14 +229,14 @@ public class MenuController extends AbstractController {
 
     @FXML
     private void actionOption() {
-        resList.add("1024x700");
+        mainController.getResolutionList().stream().forEach(r -> resList.add(r.getName()));
         visibleList.forEach(elem -> elem.setVisible(true));
         newGame.setDisable(true);
         options.setDisable(true);
         quit.setDisable(true);
         demo.setDisable(true);
         optionCombo.setItems(resList);
-        optionCombo.getSelectionModel().select(0);
+        optionCombo.getSelectionModel().select(mainController.getResolution().getName());
         ((Rectangle) getNode(mainController, "screenBackGround")).setVisible(true);
         ((CheckBox) getNodeNested(mainController, "checkFull", "paneTot")).setSelected(mainController.isFullScreen());
         lblChaAud.setText(String.valueOf(Double.valueOf(Math.floor(audioSlider.getValue()))));

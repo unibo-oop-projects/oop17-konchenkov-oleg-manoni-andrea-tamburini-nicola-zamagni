@@ -2,6 +2,7 @@ package controller.launcher;
 
 import controller.maincontroller.Controller;
 import controller.maincontroller.ControllerImpl;
+import controller.maincontroller.GameStatus;
 import javafx.application.Application;
 import javafx.stage.Stage;
 import view.maincontroller.View;
@@ -16,7 +17,7 @@ import view.maincontroller.ViewImpl;
 public final class ApplicationLauncher extends Application {
 
     private static final double WIDTH = 1024;
-    private static final double HEIGHT = 700;
+    private static final double HEIGHT = 720;
 
     @Override
     public void start(final Stage primaryStage) throws Exception {
@@ -26,6 +27,7 @@ public final class ApplicationLauncher extends Application {
         final View view = new ViewImpl();
         final Controller controller = ControllerImpl.getIstanceOf();
         controller.setView(view);
+        controller.update(GameStatus.LOAD);
         view.setController(controller);
         view.startViewMainController(primaryStage);
     }

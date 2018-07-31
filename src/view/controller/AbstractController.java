@@ -14,11 +14,11 @@ public abstract class AbstractController implements SceneController {
     /**
      * Gives the controller the possibility to communicate to the MainController.
      *
-     * @param mainView
-     *            mainView
+     * @param mainController
+     *            mainController
      */
     @Override
-    public abstract void setMainApp(ViewMainController mainView);
+    public abstract void setMainApp(ViewMainController mainController);
 
     /**
      *
