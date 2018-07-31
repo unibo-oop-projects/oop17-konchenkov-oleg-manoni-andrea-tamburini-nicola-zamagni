@@ -2,10 +2,14 @@ package controller.maincontroller;
 
 /**
  *
- * @author Author
+ * @author Oleg
  *
  */
 public enum GameStatus {
+    /**
+     * Load json.
+     */
+    LOAD,
     /**
      * Get user inputs and start new match.
      */
