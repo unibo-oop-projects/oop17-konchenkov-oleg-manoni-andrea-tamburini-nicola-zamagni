@@ -2,6 +2,8 @@ package view.maincontroller;
 
 import java.io.IOException;
 
+import controller.jsoninput.LocationJSON;
+import controller.jsoninput.LocationJSONImpl;
 import javafx.application.Application;
 import javafx.fxml.FXMLLoader;
 import javafx.geometry.Rectangle2D;
@@ -14,6 +16,7 @@ import javafx.scene.shape.Rectangle;
 import javafx.stage.Screen;
 import javafx.stage.Stage;
 import javafx.util.Pair;
+import model.location.LocationImpl;
 import view.controller.MenuController;
 import view.controller.SceneController;
 
@@ -36,6 +39,11 @@ public class ViewMainController extends Application {
     public final void start(final Stage primaryStage) throws Exception {
         this.primaryStage = primaryStage;
         this.primaryStage.setTitle("Tank Fury");
+        final LocationJSON lj = new LocationJSONImpl();
+        System.out.println(lj.getLocationList());
+        System.out.println(((LocationImpl) lj.getLocationList().get(0)).getHeigth());
+        System.out.println(((LocationImpl) lj.getLocationList().get(0)).getWidth());
+        System.out.println(((LocationImpl) lj.getLocationList().get(0)).getWavelength());
         sceneMenu();
     }
 
