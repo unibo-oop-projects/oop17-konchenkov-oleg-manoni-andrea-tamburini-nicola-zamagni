@@ -4,6 +4,7 @@ import java.util.List;
 
 import org.apache.commons.math3.geometry.euclidean.twod.Vector2D;
 
+import model.explosion.Explosion;
 import model.physics.collider.Polycollider2D;
 
 /**
@@ -30,6 +31,7 @@ public interface Terrain {
      *
      * @return List of terrain points as Vector2D
      */
+    @Deprecated
     List<Vector2D> getTerrainPoints();
 
     /**
@@ -37,7 +39,9 @@ public interface Terrain {
      * 
      * @return surface points
      */
+    @Deprecated
     List<Vector2D> getSurfacePoints();
+
 
     /**
      * update terrain.
@@ -49,11 +53,14 @@ public interface Terrain {
 
     /**
      * 
-     * @param collisionPoint
-     *            projectile's collision point
-     * @param blastRadius
-     *            projectile's blast radius
+     * @param explosions
+     *            explosions
      */
-    void explode(Vector2D collisionPoint, double blastRadius);
+    void explode(List<Explosion> explosions);
 
+    /**
+     * 
+     * @return all terrain's chunks
+     */
+    List<List<Vector2D>> getOutlinesPoints();
 }
