@@ -1,5 +1,6 @@
 package view.renderer;
 
+import java.io.File;
 import java.util.List;
 import java.util.stream.IntStream;
 
@@ -7,6 +8,7 @@ import org.apache.commons.math3.geometry.euclidean.twod.Vector2D;
 
 import javafx.scene.canvas.Canvas;
 import javafx.scene.canvas.GraphicsContext;
+import javafx.scene.image.Image;
 import javafx.scene.paint.Color;
 import javafx.scene.paint.CycleMethod;
 import javafx.scene.paint.RadialGradient;
@@ -24,15 +26,18 @@ import model.terrain.Terrain;
 public final class RendererImpl implements Renderer {
 
     private Canvas canvas;
+    private Image background;
     private GraphicsContext g;
     private double scaleFactor = 1;
+    private double terrainWidth;
+    private Color terrainColor;
 
     @Override
     public void clearScreen() {
-
         g.clearRect(0, 0, canvas.getWidth(), canvas.getHeight());
-        g.setFill(Color.BLACK);
-        g.fillRect(0, 0, canvas.getWidth(), canvas.getHeight());
+        // g.setFill(Color.BLACK);
+        g.drawImage(background, 0, 0, canvas.getWidth(), canvas.getHeight());
+        // g.fillRect(0, 0, canvas.getWidth(), canvas.getHeight());
     }
 
     @Override
@@ -60,7 +65,7 @@ public final class RendererImpl implements Renderer {
 
         /* to draw outline */
         g.setStroke(outLineColor);
-        g.setLineWidth(/*tank.getScaleFactor() * */ 2.0);
+        g.setLineWidth(tank.getScaleFactor() * 2.0);
         g.strokeLine(scaleFactor * tank.getTurretPoints().get(0).getX(),
                 canvas.getHeight() - scaleFactor * tank.getTurretPoints().get(0).getY(),
                 scaleFactor * tank.getTurretPoints().get(1).getX(),
@@ -81,7 +86,7 @@ public final class RendererImpl implements Renderer {
                 points.size());
 
         g.setStroke(tank.getColor());
-        g.setLineWidth(/*tank.getScaleFactor() */ 2.0);
+        g.setLineWidth(tank.getScaleFactor());
         g.strokeLine(scaleFactor * tank.getTurretPoints().get(0).getX(),
                 canvas.getHeight() - scaleFactor * tank.getTurretPoints().get(0).getY(),
                 scaleFactor * tank.getTurretPoints().get(1).getX(),
@@ -124,7 +129,37 @@ public final class RendererImpl implements Renderer {
 
     @Override
     public void renderTerrain(final Terrain terrain) {
-        //TODO
+        g.setFill(terrainColor);
+        terrain.getOutlinesPoints().forEach(f -> {
+            g.fillPolygon(f.stream().map(v -> scaleFactor * v.getX()).mapToDouble(Double::doubleValue).toArray(),
+                    f.stream().map(v -> canvas.getHeight() - scaleFactor * v.getY()).mapToDouble(Double::doubleValue)
+                            .toArray(),
+                    f.size());
+        });
+    }
+
+    @Override
+    public void setTerrainWidth(final double terrainWidth) {
+        this.terrainWidth = terrainWidth;
+    }
+
+    @Override
+    public void setCanvas(final Canvas canvas) {
+        this.canvas = canvas;
+        g = canvas.getGraphicsContext2D();
+        scaleFactor = canvas.getWidth() / terrainWidth;
+
+    }
+
+    @Override
+    public void setBackgroundImage(final String backgroundImage) {
+        background = new Image(File.separator + backgroundImage);
+    }
+
+    @Override
+    public void setTerrainColor(final Color terrainColor) {
+        this.terrainColor = terrainColor;
+
     }
 
 }
