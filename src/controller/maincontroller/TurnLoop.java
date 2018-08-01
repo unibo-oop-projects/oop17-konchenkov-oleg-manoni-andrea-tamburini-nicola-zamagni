@@ -1,6 +1,6 @@
 package controller.maincontroller;
 
-import model.battelfield.ModelBattelfield;
+import model.battlefield.ModelBattlefield;
 import view.maincontroller.View;
 
 /**
@@ -12,9 +12,9 @@ public interface TurnLoop {
     /**
      *
      * @param battlefield
-     *            world
+     *            battlefield
      */
-    void setBattlefield(ModelBattelfield battlefield);
+    void setBattlefield(ModelBattlefield battlefield);
 
     /**
      * Set view.

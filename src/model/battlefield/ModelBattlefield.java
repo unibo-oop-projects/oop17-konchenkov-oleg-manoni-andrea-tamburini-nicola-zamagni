@@ -1,4 +1,4 @@
-package model.battelfield;
+package model.battlefield;
 
 import java.util.List;
 
@@ -13,7 +13,7 @@ import model.terrain.Terrain;
  * @author Oleg
  *
  */
-public interface ModelBattelfield {
+public interface ModelBattlefield {
     /**
      *
      * @return landing explosion.
@@ -74,7 +74,7 @@ public interface ModelBattelfield {
     /**
      * removes all the projectiles from the battelfield.
      */
-    void removeProjectilesFromWorld();
+    void removeProjectilesFromBattelfield();
 
     /**
      * removes all the explosions from the battelfield.

@@ -8,7 +8,7 @@ import java.util.stream.IntStream;
 
 
 import javafx.animation.AnimationTimer;
-import model.battelfield.ModelBattelfield;
+import model.battlefield.ModelBattlefield;
 import model.explosion.Explosion;
 import model.explosion.ExplosionImpl;
 import model.tank.Tank;
@@ -27,7 +27,7 @@ public final class TurnLoopImpl implements TurnLoop {
     private static final double EXPLOSION_TIME = 2.0;
     private static final int PROJECTILE_INDEX = 0;
     private View view;
-    private ModelBattelfield battelfield;
+    private ModelBattlefield battlefield;
     private GameLoop gameLoop;
     private Status status = Status.PHASE0;
     private boolean turnStarted;
@@ -47,24 +47,24 @@ public final class TurnLoopImpl implements TurnLoop {
                 case PHASE0: /* projectile motion until landing, creation of an explosion list. */
                     // UPDATE
 
-                    battelfield.getFlyingProjectiles().get(PROJECTILE_INDEX).update(TIME_STEP);
+                    battlefield.getFlyingProjectiles().get(PROJECTILE_INDEX).update(TIME_STEP);
                     // COLLISION
                     /* check collision projectile vs tank */
-                    battelfield.getPlayers().stream().map(player -> player.getTank()).forEach(tank -> {
-                        if (battelfield.getFlyingProjectiles().get(PROJECTILE_INDEX)
+                    battlefield.getPlayers().stream().map(player -> player.getTank()).forEach(tank -> {
+                        if (battlefield.getFlyingProjectiles().get(PROJECTILE_INDEX)
                                 .checkAnyFragmentCollision(tank.getPolycollider2D())) {
-                            battelfield.getFlyingProjectiles().get(PROJECTILE_INDEX).collide(tank.getPolycollider2D(),
+                            battlefield.getFlyingProjectiles().get(PROJECTILE_INDEX).collide(tank.getPolycollider2D(),
                                     TIME_STEP, COR_PROJECTILE_VS_TANK);
                             tank.setDestroyed(true);
                             /* populates list of tank explosions */
-                            battelfield.addTankExplosion(
+                            battlefield.addTankExplosion(
                                     new ExplosionImpl(tank.getPosition(), tank.getExplosionRadius(), EXPLOSION_TIME));
                         }
                     });
                     /* check collision projectile vs terrain  */
-                    if (battelfield.getFlyingProjectiles().get(PROJECTILE_INDEX)
-                            .checkAnyFragmentCollision(battelfield.getTerrain().getPolycollider())) {
-                        battelfield.getFlyingProjectiles().get(PROJECTILE_INDEX).collide(battelfield.getTerrain().getPolycollider(),
+                    if (battlefield.getFlyingProjectiles().get(PROJECTILE_INDEX)
+                            .checkAnyFragmentCollision(battlefield.getTerrain().getPolycollider())) {
+                        battlefield.getFlyingProjectiles().get(PROJECTILE_INDEX).collide(battlefield.getTerrain().getPolycollider(),
                                 TIME_STEP, COR_PROJECTILE_VS_TERRAIN);
 
                     }
@@ -73,25 +73,25 @@ public final class TurnLoopImpl implements TurnLoop {
                     /* CHECK PROJECTILE REMOTION!! */
 
                     view.getRenderer().clearScreen();
-                    view.getRenderer().renderTerrain(battelfield.getTerrain());
+                    view.getRenderer().renderTerrain(battlefield.getTerrain());
                     view.getRenderer().renderTankList(getAlivePlayersTank());
-                    view.getRenderer().renderProjectile(battelfield.getFlyingProjectiles().get(PROJECTILE_INDEX));
+                    view.getRenderer().renderProjectile(battlefield.getFlyingProjectiles().get(PROJECTILE_INDEX));
                     /* builds list of landing explosions */
-                    if (battelfield.getFlyingProjectiles().get(PROJECTILE_INDEX).getNumberOfFragment() == battelfield
+                    if (battlefield.getFlyingProjectiles().get(PROJECTILE_INDEX).getNumberOfFragment() == battlefield
                             .getFlyingProjectiles().get(PROJECTILE_INDEX).getFragmentLandingPoint().size()) {
-                        battelfield.getFlyingProjectiles().get(PROJECTILE_INDEX).getFragmentLandingPoint().stream()
+                        battlefield.getFlyingProjectiles().get(PROJECTILE_INDEX).getFragmentLandingPoint().stream()
                                 .map(p -> new ExplosionImpl(p,
-                                        battelfield.getFlyingProjectiles().get(PROJECTILE_INDEX).getBlastRadius(),
+                                        battlefield.getFlyingProjectiles().get(PROJECTILE_INDEX).getBlastRadius(),
                                         EXPLOSION_TIME))
-                                .forEach(e -> battelfield.addLandingExplosion(e));
+                                .forEach(e -> battlefield.addLandingExplosion(e));
                         /* removing projectile from the battlefield after landing explosion creation */
-                        battelfield.removeProjectilesFromWorld();
+                        battlefield.removeProjectilesFromBattelfield();
                         status = Status.PHASE1;
                     }
                     break;
 
                 case PHASE1: /* landing explosions */
-                    battelfield.getLandingExplosion().forEach(e -> {
+                    battlefield.getLandingExplosion().forEach(e -> {
                         e.update(TIME_STEP);
                     });
 
@@ -100,13 +100,13 @@ public final class TurnLoopImpl implements TurnLoop {
                      * when explosion apex is reached, chunks of terrain must be removed from
                      * terrain models
                      */
-                    if (battelfield.getLandingExplosion().stream().allMatch(e -> e.isApexTime(TIME_STEP))) {
+                    if (battlefield.getLandingExplosion().stream().allMatch(e -> e.isApexTime(TIME_STEP))) {
                         //TODO Terrain Explosion
                     }
-                    view.getRenderer().renderTerrain(battelfield.getTerrain());
+                    view.getRenderer().renderTerrain(battlefield.getTerrain());
                     view.getRenderer().renderTankList(getAlivePlayersTank());
-                    view.getRenderer().renderExplosionList(battelfield.getLandingExplosion());
-                    if (battelfield.getLandingExplosion().stream().allMatch(e -> e.isExploded())) {
+                    view.getRenderer().renderExplosionList(battlefield.getLandingExplosion());
+                    if (battlefield.getLandingExplosion().stream().allMatch(e -> e.isExploded())) {
                         status = Status.PHASE2;
                     }
                     break;
@@ -117,13 +117,13 @@ public final class TurnLoopImpl implements TurnLoop {
                      * when explosion apex is reached, chunks of terrain must be removed from
                      * terrain models
                      */
-                    battelfield.getTankExplosion().forEach(e -> {
+                    battlefield.getTankExplosion().forEach(e -> {
                         e.update(TIME_STEP);
-                        if (battelfield.getTankExplosion().stream().allMatch(ex -> ex.isApexTime(TIME_STEP))){
+                        if (battlefield.getTankExplosion().stream().allMatch(ex -> ex.isApexTime(TIME_STEP))){
                           //TODO Terrain Explosion
                         }
                     });
-                    view.getRenderer().renderTerrain(battelfield.getTerrain());
+                    view.getRenderer().renderTerrain(battlefield.getTerrain());
                     /* render the right tanks */
                     getMissedTank().forEach(t -> view.getRenderer().renderTank(t));
                     getHittedTank().stream()
@@ -134,8 +134,8 @@ public final class TurnLoopImpl implements TurnLoop {
                             .map(e -> IntStream.range(0, getHittedTank().size()).mapToObj(i -> getHittedTank().get(i))
                                     .filter(t -> t.getPosition().equals(e.getPosition())))
                             .flatMap(Function.identity()).forEach(t -> view.getRenderer().renderTank(t));
-                    view.getRenderer().renderExplosionList(battelfield.getTankExplosion());
-                    if (battelfield.getTankExplosion().stream().allMatch(e -> e.isExploded())) {
+                    view.getRenderer().renderExplosionList(battlefield.getTankExplosion());
+                    if (battlefield.getTankExplosion().stream().allMatch(e -> e.isExploded())) {
                         status = Status.PHASE3;
                     }
 
@@ -145,18 +145,18 @@ public final class TurnLoopImpl implements TurnLoop {
                               * sets destroyed tanks players to dead and removing explosions from the
                               * battlefield
                               */
-                    battelfield.getPlayers().stream().filter(p -> p.getTank().isDestroyed()).forEach(p -> p.setAlive(false));
-                    battelfield.removeLandingExplosions();
-                    battelfield.removeTankExplosions();
+                    battlefield.getPlayers().stream().filter(p -> p.getTank().isDestroyed()).forEach(p -> p.setAlive(false));
+                    battlefield.removeLandingExplosions();
+                    battlefield.removeTankExplosions();
                     status = Status.PHASE4;
                     break;
 
                 case PHASE4: /* terrain settlement */
-                    battelfield.getTerrain().update(TIME_STEP);
+                    battlefield.getTerrain().update(TIME_STEP);
                     view.getRenderer().clearScreen();
-                    view.getRenderer().renderTerrain(battelfield.getTerrain());
+                    view.getRenderer().renderTerrain(battlefield.getTerrain());
                     view.getRenderer().renderTankList(getAlivePlayersTank());
-                    if (battelfield.getTerrain().isStationary()) {
+                    if (battlefield.getTerrain().isStationary()) {
                         status = Status.PHASE5;
                     }
                     break;
@@ -165,16 +165,16 @@ public final class TurnLoopImpl implements TurnLoop {
                     getAlivePlayersTank().forEach(t -> t.setFalling());
                     getAlivePlayersTank().forEach(t -> t.update(TIME_STEP));
                     getAlivePlayersTank().stream()
-                            .filter(t -> battelfield.getTerrain().getPolycollider().isIntersected(t.getPreviousPosition(),
+                            .filter(t -> battlefield.getTerrain().getPolycollider().isIntersected(t.getPreviousPosition(),
                                     t.getPosition(), t.getVelocity()))
-                            .forEach(t -> t.collide(battelfield.getTerrain().getPolycollider(), TIME_STEP,
+                            .forEach(t -> t.collide(battlefield.getTerrain().getPolycollider(), TIME_STEP,
                                     COR_TANK_VS_TERRAIN));
 
-                    if (battelfield.getPlayers().stream().map(p -> p.getTank()).allMatch(tank -> tank.isStationary())) {
+                    if (battlefield.getPlayers().stream().map(p -> p.getTank()).allMatch(tank -> tank.isStationary())) {
                         status = Status.PHASE6;
                     }
                     view.getRenderer().clearScreen();
-                    view.getRenderer().renderTerrain(battelfield.getTerrain());
+                    view.getRenderer().renderTerrain(battlefield.getTerrain());
                     view.getRenderer().renderTankList(getAlivePlayersTank());
                     break;
                 case PHASE6:
@@ -195,8 +195,8 @@ public final class TurnLoopImpl implements TurnLoop {
     }
 
     @Override
-    public void setBattlefield(final ModelBattelfield battelfield) {
-        this.battelfield = battelfield;
+    public void setBattlefield(final ModelBattlefield battelfield) {
+        this.battlefield = battelfield;
 
     }
 
@@ -212,22 +212,22 @@ public final class TurnLoopImpl implements TurnLoop {
     }
 
     private List<Tank> getMissedTank() {
-        return battelfield.getPlayers().stream().filter(p -> p.isAlive()).map(p -> p.getTank()).filter(t -> !t.isDestroyed())
+        return battlefield.getPlayers().stream().filter(p -> p.isAlive()).map(p -> p.getTank()).filter(t -> !t.isDestroyed())
                 .collect(Collectors.toList());
 
     }
 
     private List<Tank> getHittedTank() {
-        return battelfield.getPlayers().stream().filter(p -> p.isAlive()).map(p -> p.getTank()).filter(t -> t.isDestroyed())
+        return battlefield.getPlayers().stream().filter(p -> p.isAlive()).map(p -> p.getTank()).filter(t -> t.isDestroyed())
                 .collect(Collectors.toList());
     }
 
     private List<Explosion> getExplosionApexNotReached() {
-        return battelfield.getTankExplosion().stream().filter(e -> !e.isApexReached()).collect(Collectors.toList());
+        return battlefield.getTankExplosion().stream().filter(e -> !e.isApexReached()).collect(Collectors.toList());
     }
 
     private List<Tank> getAlivePlayersTank() {
-        return battelfield.getPlayers().stream().filter(p -> p.isAlive()).map(p -> p.getTank()).collect(Collectors.toList());
+        return battlefield.getPlayers().stream().filter(p -> p.isAlive()).map(p -> p.getTank()).collect(Collectors.toList());
     }
 
     enum Status {

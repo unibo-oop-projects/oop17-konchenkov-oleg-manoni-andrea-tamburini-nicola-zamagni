@@ -1,4 +1,4 @@
-package model.battelfield;
+package model.battlefield;
 
 import java.util.ArrayList;
 import java.util.Collections;
@@ -16,7 +16,7 @@ import model.terrain.Terrain;
  * @author Author
  *
  */
-public final class BattelfieldImpl implements ModelBattelfield {
+public final class BattlefieldImpl implements ModelBattlefield {
     // TODO add tank explosions
     private final Environment enviroment;
     private final Terrain terrain;
@@ -33,7 +33,7 @@ public final class BattelfieldImpl implements ModelBattelfield {
      * @param players
      *            players
      */
-    public BattelfieldImpl(final Environment enviroment, final Terrain terrain, final List<Player> players) {
+    public BattlefieldImpl(final Environment enviroment, final Terrain terrain, final List<Player> players) {
         super();
         this.enviroment = enviroment;
         this.terrain = terrain;
@@ -76,7 +76,7 @@ public final class BattelfieldImpl implements ModelBattelfield {
     }
 
     @Override
-    public void removeProjectilesFromWorld() {
+    public void removeProjectilesFromBattelfield() {
         projectiles.clear();
     }
 

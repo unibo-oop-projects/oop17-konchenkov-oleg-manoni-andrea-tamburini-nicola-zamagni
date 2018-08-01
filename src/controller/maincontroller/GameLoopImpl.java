@@ -4,7 +4,7 @@ import java.util.List;
 import java.util.stream.Collectors;
 
 import javafx.animation.AnimationTimer;
-import model.battelfield.ModelBattelfield;
+import model.battlefield.ModelBattlefield;
 import model.player.Player;
 import model.tank.Tank;
 import view.maincontroller.View;
@@ -24,7 +24,7 @@ public final class GameLoopImpl implements GameLoop {
      */
     private static final double COR_TANK_VS_TERRAIN = 0.0;
     private int turn;
-    private ModelBattelfield battlefield;
+    private ModelBattlefield battlefield;
     private View view;
     private TurnLoop turnLoop;
     private Controller controller;
@@ -59,8 +59,8 @@ public final class GameLoopImpl implements GameLoop {
 
             @Override
             public void handle(final long now) {
-                getALLTank().forEach(t -> t.update(TIME_STEP));
-                getALLTank().stream()
+                getAllTank().forEach(t -> t.update(TIME_STEP));
+                getAllTank().stream()
                         .filter(t -> battlefield.getTerrain().getPolycollider().isIntersected(t.getPreviousPosition(),
                                 t.getPosition(), t.getVelocity()))
                         .forEach(t -> t.collide(battlefield.getTerrain().getPolycollider(), TIME_STEP,
@@ -70,7 +70,7 @@ public final class GameLoopImpl implements GameLoop {
 
                 view.getRenderer().clearScreen();
                 view.getRenderer().renderTerrain(battlefield.getTerrain());
-                view.getRenderer().renderTankList(getALLTank());
+                view.getRenderer().renderTankList(getAllTank());
 
             }
         };
@@ -89,7 +89,7 @@ public final class GameLoopImpl implements GameLoop {
     }
 
     @Override
-    public void setModelBattlefild(final ModelBattelfield battlefield) {
+    public void setModelBattlefild(final ModelBattlefield battlefield) {
         this.battlefield = battlefield;
     }
 
@@ -136,7 +136,7 @@ public final class GameLoopImpl implements GameLoop {
         }
     }
 
-    private List<Tank> getALLTank() {
+    private List<Tank> getAllTank() {
         return battlefield.getPlayers().stream().map(p -> p.getTank()).collect(Collectors.toList());
     }
 
