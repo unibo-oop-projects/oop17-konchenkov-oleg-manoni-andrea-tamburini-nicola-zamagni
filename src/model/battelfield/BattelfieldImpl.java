@@ -23,7 +23,7 @@ public final class BattelfieldImpl implements ModelBattelfield {
     private final List<Player> players;
     private final List<Projectile> projectiles;
     private final List<Explosion> landingExplosion;
-
+    private final List<Explosion> tankExplosion;
     /**
      *
      * @param enviroment
@@ -41,6 +41,7 @@ public final class BattelfieldImpl implements ModelBattelfield {
                 .collect(Collectors.collectingAndThen(Collectors.toList(), Collections::unmodifiableList));
         projectiles = new ArrayList<>();
         landingExplosion = new ArrayList<>();
+        tankExplosion = new ArrayList<>();
     }
 
     @Override
@@ -91,19 +92,18 @@ public final class BattelfieldImpl implements ModelBattelfield {
 
     @Override
     public List<Explosion> getTankExplosion() {
-        // TODO Auto-generated method stub
-        return null;
+        return Collections.unmodifiableList(tankExplosion);
     }
 
     @Override
     public void addTankExplosion(final Explosion explosion) {
-        // TODO Auto-generated method stub
+        tankExplosion.add(explosion);
 
     }
 
     @Override
     public void removeTankExplosions() {
-        // TODO Auto-generated method stub
+        tankExplosion.clear();
 
     }
 
