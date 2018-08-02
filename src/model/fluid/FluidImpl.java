@@ -40,7 +40,8 @@ public class FluidImpl implements EnvironmentComponent {
             final int maxProjectileInitialSpeed, final String backgroundImage) {
         this.name = name;
         this.density = density;
-        this.terrainColor = terrainColor;
+        this.terrainColor = new Color(terrainColor.getRed(), terrainColor.getBlue(), terrainColor.getGreen(),
+                terrainColor.getOpacity());
         this.maxFluidSpeed = maxFluidSpeed;
         this.maxProjectileInitialSpeed = maxProjectileInitialSpeed;
         this.backgroundImage = backgroundImage;

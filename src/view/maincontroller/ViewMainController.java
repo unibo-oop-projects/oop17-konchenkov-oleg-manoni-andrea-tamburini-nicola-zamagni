@@ -131,6 +131,7 @@ public class ViewMainController extends Application {
      */
     public void changeOptions(final String resolution, final boolean fullScreen) {
         this.fullScreen = fullScreen;
+        resList.stream().filter(r -> r.getName().equals(resolution)).forEach(r -> this.resolution = r);
         sceneMenu();
     }
 

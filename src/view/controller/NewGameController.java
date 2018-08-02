@@ -1,6 +1,8 @@
 package view.controller;
 
 import javafx.fxml.FXML;
+import javafx.scene.control.RadioButton;
+import javafx.scene.control.ToggleGroup;
 import view.maincontroller.ViewMainController;
 
 /**
@@ -17,7 +19,14 @@ public class NewGameController extends AbstractController {
     @Override
     public final void setMainApp(final ViewMainController mainController) {
         this.mainController = mainController;
+        setRadioButtons();
 
+    }
+    private void setRadioButtons() {
+        final ToggleGroup groupWind = new ToggleGroup();
+        ((RadioButton) getNodeNested(mainController, "radioWind1", "paneTot")).setToggleGroup(groupWind);
+        ((RadioButton) getNodeNested(mainController, "radioWind2", "paneTot")).setToggleGroup(groupWind);
+        ((RadioButton) getNodeNested(mainController, "radioWind1", "paneTot")).setSelected(true);
     }
 
     @FXML
