@@ -24,7 +24,7 @@ public final class ApplicationLauncher extends Application {
         primaryStage.setWidth(WIDTH);
         primaryStage.setHeight(HEIGHT);
         final View view = new ViewImpl();
-        final Controller controller = ControllerImpl.getIstanceOf();
+        final Controller controller = ControllerImpl.getInstanceOf();
         controller.setView(view);
         view.setController(controller);
         view.startViewMainController(primaryStage);
