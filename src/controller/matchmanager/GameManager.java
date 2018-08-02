@@ -42,17 +42,17 @@ public interface GameManager {
 
     /**
      *
-     * @param battlefild
-     *            model battlefield
+     * @param model
+     *            model
      */
-    void setModelBattlefild(Model battlefild);
+    void setModel(Model model);
 
     /**
      *
-     * @param turnLoop
-     *            turn loop
+     * @param turnManager
+     *            turn manager
      */
-    void setTurnLoop(TurnManager turnLoop);
+    void setTurnLoop(TurnManager turnManager);
 
     /**
      *

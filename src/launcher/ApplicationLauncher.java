@@ -29,7 +29,7 @@ public final class ApplicationLauncher extends Application {
         controller.setView(view);
         controller.update(GameStatus.LOAD);
         view.setController(controller);
-        view.startViewMainController(primaryStage);
+        view.startSceneMainController(primaryStage);
     }
 
     /**

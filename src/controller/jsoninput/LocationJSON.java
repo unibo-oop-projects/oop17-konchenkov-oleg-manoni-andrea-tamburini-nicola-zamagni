@@ -2,7 +2,7 @@ package controller.jsoninput;
 
 import java.util.List;
 
-import model.location.EnvironmentComponent;
+import model.battlefield.BattlefieldComponent;
 
 /**
  * Interface for the class LocationJSONImpl.
@@ -17,5 +17,5 @@ public interface LocationJSON {
      *
      * @return locationList
      */
-    List<EnvironmentComponent> getLocationList();
+    List<BattlefieldComponent> getLocationList();
 }

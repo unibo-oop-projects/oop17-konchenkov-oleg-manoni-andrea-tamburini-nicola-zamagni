@@ -11,10 +11,10 @@ import view.View;
 public interface TurnManager {
     /**
      *
-     * @param battlefield
-     *            battlefield
+     * @param model
+     *            model
      */
-    void setBattlefield(Model battlefield);
+    void setModel(Model model);
 
     /**
      * Set view.
@@ -26,10 +26,10 @@ public interface TurnManager {
 
     /**
      *
-     * @param gameLoop
-     *            game loop
+     * @param gameManager
+     *            game manager
      */
-    void setGameLoop(GameManager gameLoop);
+    void setGameManager(GameManager gameManager);
 
     /**
      * starts the turn loop.

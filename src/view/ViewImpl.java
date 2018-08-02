@@ -28,7 +28,7 @@ public final class ViewImpl implements View {
     }
 
     @Override
-    public void startViewMainController(final Stage primaryStage) {
+    public void startSceneMainController(final Stage primaryStage) {
         try {
             viewMainController = new SceneMainController();
             viewMainController.setController(controller);

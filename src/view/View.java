@@ -28,6 +28,6 @@ public interface View {
      * @param primaryStage
      *            primary stage
      */
-    void startViewMainController(Stage primaryStage);
+    void startSceneMainController(Stage primaryStage);
 
 }

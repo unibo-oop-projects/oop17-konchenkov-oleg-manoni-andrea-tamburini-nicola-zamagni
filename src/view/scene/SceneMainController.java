@@ -18,7 +18,7 @@ import javafx.scene.layout.Pane;
 import javafx.scene.shape.Rectangle;
 import javafx.stage.Screen;
 import javafx.stage.Stage;
-import model.location.EnvironmentComponent;
+import model.battlefield.BattlefieldComponent;
 import model.resolution.Resolution;
 
 /**
@@ -39,7 +39,7 @@ public class SceneMainController extends Application {
     private Resolution resolution;
     private NewGameController controllerNewGame;
 
-    private List<EnvironmentComponent> locationsList;
+    private List<BattlefieldComponent> locationsList;
     private List<Resolution> resList;
 
     @Override
@@ -84,7 +84,7 @@ public class SceneMainController extends Application {
      *
      * @return locationList
      */
-    public List<EnvironmentComponent> getLocationsList() {
+    public List<BattlefieldComponent> getLocationsList() {
         return Collections.unmodifiableList(locationsList);
     }
 

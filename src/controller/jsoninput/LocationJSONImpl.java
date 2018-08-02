@@ -16,9 +16,9 @@ import org.json.JSONException;
 import org.json.JSONObject;
 
 import javafx.scene.paint.Color;
-import model.fluid.FluidImpl;
-import model.location.EnvironmentComponent;
-import model.location.LocationImpl;
+import model.battlefield.BattlefieldComponent;
+import model.battlefield.Fluid;
+import model.battlefield.Location;
 
 /**
  * Allows to read and extract JSON informations about Locations and Fluids for
@@ -30,7 +30,7 @@ import model.location.LocationImpl;
 public class LocationJSONImpl implements LocationJSON {
 
     private final String fileName = "res" + File.separator + "JSON" + File.separator + "location_preset.json";
-    private final List<EnvironmentComponent> locationList = new ArrayList<>();
+    private final List<BattlefieldComponent> locationList = new ArrayList<>();
 
     /**
      * When initializing the Object via Constructor it automatically extract all the
@@ -58,7 +58,7 @@ public class LocationJSONImpl implements LocationJSON {
             for (int i = 0; i < size; i++) {
                 fluids.put(locations.getJSONObject(i).getJSONArray("fluids"));
                 final JSONArray fluidSearch = fluids.getJSONArray(i);
-                final List<FluidImpl> fluidList = new ArrayList<>();
+                final List<Fluid> fluidList = new ArrayList<>();
                 Color terrainColor = null;
 
                 for (int j = 0; j < fluidSearch.length(); j++) {
@@ -79,13 +79,13 @@ public class LocationJSONImpl implements LocationJSON {
                     default:
                         break;
                     }
-                    fluidList.add(new FluidImpl(fluidSearch.getJSONObject(j).getString("name"),
+                    fluidList.add(new Fluid(fluidSearch.getJSONObject(j).getString("name"),
                             fluidSearch.getJSONObject(j).getDouble("density"), terrainColor,
                             fluidSearch.getJSONObject(j).getDouble("maxfluidspeed"),
                             fluidSearch.getJSONObject(j).getInt("maxprojectileinitialspeed"),
                             fluidSearch.getJSONObject(j).getString("backgroundImage")));
                 }
-                locationList.add(new LocationImpl(locations.getJSONObject(i).getString("name"),
+                locationList.add(new Location(locations.getJSONObject(i).getString("name"),
                         new Vector2D(0, -locations.getJSONObject(i).getDouble("surfaceGravity")),
                         locations.getJSONObject(i).getInt("battlefieldwidth"),
                         locations.getJSONObject(i).getInt("battlefieldheight"),
@@ -98,7 +98,7 @@ public class LocationJSONImpl implements LocationJSON {
     }
 
     @Override
-    public final List<EnvironmentComponent> getLocationList() {
+    public final List<BattlefieldComponent> getLocationList() {
         return Collections.unmodifiableList(locationList);
     }
 

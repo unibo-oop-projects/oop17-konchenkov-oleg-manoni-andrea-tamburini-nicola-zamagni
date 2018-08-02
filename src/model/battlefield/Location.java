@@ -1,4 +1,4 @@
-package model.location;
+package model.battlefield;
 
 import java.util.ArrayList;
 import java.util.Collections;
@@ -6,20 +6,18 @@ import java.util.List;
 
 import org.apache.commons.math3.geometry.euclidean.twod.Vector2D;
 
-import model.fluid.FluidImpl;
-
 /**
  *
  * @author Andrea Manoni
  *
  */
-public class LocationImpl implements EnvironmentComponent {
+public class Location implements BattlefieldComponent {
     private final String name;
     private final Vector2D gravity;
     private final int width;
     private final int heigth;
     private final int wavelength;
-    private final List<EnvironmentComponent> fluids = new ArrayList<>();
+    private final List<BattlefieldComponent> fluids = new ArrayList<>();
 
     /**
      * Constructor.
@@ -37,8 +35,8 @@ public class LocationImpl implements EnvironmentComponent {
      * @param wavelength
      *            wavelength
      */
-    public LocationImpl(final String name, final Vector2D gravity, final int width, final int heigth,
-            final int wavelength, final List<FluidImpl> fluids) {
+    public Location(final String name, final Vector2D gravity, final int width, final int heigth,
+            final int wavelength, final List<Fluid> fluids) {
         this.name = name;
         this.gravity = gravity;
         this.width = width;
@@ -87,7 +85,7 @@ public class LocationImpl implements EnvironmentComponent {
     }
 
     @Override
-    public final List<EnvironmentComponent> getChild() {
+    public final List<BattlefieldComponent> getChild() {
         return Collections.unmodifiableList(fluids);
     }
 

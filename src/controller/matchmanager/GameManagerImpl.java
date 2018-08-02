@@ -91,7 +91,7 @@ public final class GameManagerImpl implements GameManager {
     }
 
     @Override
-    public void setModelBattlefild(final Model battlefield) {
+    public void setModel(final Model battlefield) {
         this.battlefield = battlefield;
     }
 

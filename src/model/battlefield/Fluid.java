@@ -1,17 +1,16 @@
-package model.fluid;
+package model.battlefield;
 
 import java.util.Collections;
 import java.util.List;
 
 import javafx.scene.paint.Color;
-import model.location.EnvironmentComponent;
 
 /**
  *
  * @author Andrea Manoni
  *
  */
-public class FluidImpl implements EnvironmentComponent {
+public class Fluid implements BattlefieldComponent {
 
     private final String name;
     private final double density;
@@ -36,7 +35,7 @@ public class FluidImpl implements EnvironmentComponent {
      * @param backgroundImage
      *            backgroundImage
      */
-    public FluidImpl(final String name, final double density, final Color terrainColor, final double maxFluidSpeed,
+    public Fluid(final String name, final double density, final Color terrainColor, final double maxFluidSpeed,
             final int maxProjectileInitialSpeed, final String backgroundImage) {
         this.name = name;
         this.density = density;
@@ -95,7 +94,7 @@ public class FluidImpl implements EnvironmentComponent {
     }
 
     @Override
-    public final List<EnvironmentComponent> getChild() {
+    public final List<BattlefieldComponent> getChild() {
         return Collections.emptyList();
     }
 }

@@ -1,4 +1,4 @@
-package model.location;
+package model.battlefield;
 
 import java.util.List;
 
@@ -8,7 +8,7 @@ import java.util.List;
  * @author Andrea Manoni
  *
  */
-public interface EnvironmentComponent {
+public interface BattlefieldComponent {
 
     /**
      * This component name.
@@ -22,6 +22,6 @@ public interface EnvironmentComponent {
      *
      * @return childs
      */
-    List<EnvironmentComponent> getChild();
+    List<BattlefieldComponent> getChild();
 
 }

@@ -195,7 +195,7 @@ public final class TurnManagerImpl implements TurnManager {
     }
 
     @Override
-    public void setBattlefield(final Model battelfield) {
+    public void setModel(final Model battelfield) {
         this.battlefield = battelfield;
 
     }
@@ -206,7 +206,7 @@ public final class TurnManagerImpl implements TurnManager {
     }
 
     @Override
-    public void setGameLoop(final GameManager gameLoop) {
+    public void setGameManager(final GameManager gameLoop) {
         this.gameLoop = gameLoop;
 
     }
