@@ -24,11 +24,10 @@ public final class ApplicationLauncher extends Application {
         primaryStage.setTitle("Tank Fury");
         primaryStage.setWidth(WIDTH);
         primaryStage.setHeight(HEIGHT);
-        final View view = new ViewImpl();
         final Controller controller = ControllerImpl.getInstanceOf();
+        final View view = new ViewImpl(controller);
         controller.setView(view);
         controller.update(GameStatus.LOAD);
-        view.setController(controller);
         view.startSceneMainController(primaryStage);
     }
 

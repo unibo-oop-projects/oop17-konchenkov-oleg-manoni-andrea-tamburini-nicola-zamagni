@@ -1,6 +1,5 @@
 package view;
 
-import controller.Controller;
 import javafx.stage.Stage;
 import view.renderer.Renderer;
 
@@ -15,13 +14,6 @@ public interface View {
      * @return game renderer
      */
     Renderer getRenderer();
-
-    /**
-     *
-     * @param controller
-     *            controller
-     */
-    void setController(Controller controller);
 
     /**
      *

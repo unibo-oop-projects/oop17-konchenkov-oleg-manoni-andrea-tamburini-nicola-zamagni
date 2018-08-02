@@ -12,8 +12,19 @@ import view.scene.SceneMainController;
  */
 public final class ViewImpl implements View {
 
-    private SceneMainController viewMainController;
-    private Controller controller;
+    private final SceneMainController sceneMainController;
+    private final Controller controller;
+
+    /**
+     * Constructor.
+     * 
+     * @param controller
+     *            controller
+     */
+    public ViewImpl(final Controller controller) {
+        this.controller = controller;
+        this.sceneMainController = new SceneMainController();
+    }
 
     @Override
     public Renderer getRenderer() {
@@ -22,17 +33,10 @@ public final class ViewImpl implements View {
     }
 
     @Override
-    public void setController(final Controller controller) {
-        this.controller = controller;
-
-    }
-
-    @Override
     public void startSceneMainController(final Stage primaryStage) {
         try {
-            viewMainController = new SceneMainController();
-            viewMainController.setController(controller);
-            viewMainController.start(primaryStage);
+            sceneMainController.setController(controller);
+            sceneMainController.start(primaryStage);
         } catch (final Exception e) {
             // TODO Auto-generated catch block
             e.printStackTrace();

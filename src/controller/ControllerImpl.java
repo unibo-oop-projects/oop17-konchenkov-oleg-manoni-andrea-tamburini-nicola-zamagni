@@ -26,7 +26,7 @@ public final class ControllerImpl implements Controller {
 
     /**
      *
-     * @return e new instance of cotroller.
+     * @return instance of controller.
      */
     public static ControllerImpl getInstanceOf() {
         return ControllerImpl.C == null ? new ControllerImpl() : ControllerImpl.C;
