@@ -89,7 +89,7 @@ public class LocationJSONImpl implements LocationJSON {
                         new Vector2D(0, -locations.getJSONObject(i).getDouble("surfaceGravity")),
                         locations.getJSONObject(i).getInt("battlefieldwidth"),
                         locations.getJSONObject(i).getInt("battlefieldheight"),
-                        locations.getJSONObject(i).getInt("battlefieldwavelength"), fluidList));
+                        locations.getJSONObject(i).getInt("battlefieldwavelength"), Collections.unmodifiableList(fluidList)));
 
             }
         } catch (final JSONException e) {

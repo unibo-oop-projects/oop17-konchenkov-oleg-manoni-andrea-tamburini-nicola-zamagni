@@ -12,6 +12,7 @@ import view.renderer.Renderer;
 public final class ViewImpl implements View {
 
     private ViewMainController viewMainController;
+    private Controller controller;
 
     @Override
     public Renderer getRenderer() {
@@ -21,7 +22,7 @@ public final class ViewImpl implements View {
 
     @Override
     public void setController(final Controller controller) {
-        // TODO Auto-generated method stub
+        this.controller = controller;
 
     }
 
@@ -29,6 +30,7 @@ public final class ViewImpl implements View {
     public void startViewMainController(final Stage primaryStage) {
         try {
             viewMainController = new ViewMainController();
+            viewMainController.setController(controller);
             viewMainController.start(primaryStage);
         } catch (final Exception e) {
             // TODO Auto-generated catch block

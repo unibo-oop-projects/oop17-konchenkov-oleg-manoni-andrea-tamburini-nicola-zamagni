@@ -13,10 +13,10 @@ public interface SceneController {
     /**
      * Gives the controller the possibility to communicate to the MainController.
      *
-     * @param mainView
-     *            mainView
+     * @param mainController
+     *            mainController
      */
-    void setMainApp(ViewMainController mainView);
+    void setMainApp(ViewMainController mainController);
 
     /**
      * Get a specific Node inside the primary Scene.

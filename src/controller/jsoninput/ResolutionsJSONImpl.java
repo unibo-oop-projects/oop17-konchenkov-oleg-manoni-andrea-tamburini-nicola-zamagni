@@ -14,6 +14,7 @@ import org.json.JSONArray;
 import org.json.JSONException;
 import org.json.JSONObject;
 
+import model.resolution.Resolution;
 import model.resolution.ResolutionImpl;
 
 /**
@@ -26,7 +27,7 @@ import model.resolution.ResolutionImpl;
 public class ResolutionsJSONImpl implements ResolutionsJSON {
     private final String fileName = "res" + File.separator + "JSON" + File.separator + "resolution_preset.json";
 
-    private final List<ResolutionImpl> resolutionList = new ArrayList<>();
+    private final List<Resolution> resolutionList = new ArrayList<>();
 
     /**
      * When initializing the Object via Constructor it automatically extract all the
@@ -60,7 +61,7 @@ public class ResolutionsJSONImpl implements ResolutionsJSON {
     }
 
     @Override
-    public final List<ResolutionImpl> getResolutionList() {
+    public final List<Resolution> getResolutionList() {
         return Collections.unmodifiableList(resolutionList);
     }
 

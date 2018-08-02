@@ -1,9 +1,12 @@
 package view.maincontroller;
 
 import java.io.IOException;
+import java.util.Collections;
+import java.util.List;
+import java.util.stream.Collectors;
+import java.util.stream.IntStream;
 
-import controller.jsoninput.LocationJSON;
-import controller.jsoninput.LocationJSONImpl;
+import controller.maincontroller.Controller;
 import javafx.application.Application;
 import javafx.fxml.FXMLLoader;
 import javafx.geometry.Rectangle2D;
@@ -15,9 +18,10 @@ import javafx.scene.layout.Pane;
 import javafx.scene.shape.Rectangle;
 import javafx.stage.Screen;
 import javafx.stage.Stage;
-import javafx.util.Pair;
-import model.location.LocationImpl;
+import model.location.EnvironmentComponent;
+import model.resolution.Resolution;
 import view.controller.MenuController;
+import view.controller.NewGameController;
 import view.controller.SceneController;
 
 /**
@@ -34,16 +38,24 @@ public class ViewMainController extends Application {
     private final Screen screen = Screen.getPrimary();
     private final Rectangle2D bounds = screen.getVisualBounds();
     private Image background;
+    private Controller controller;
+    private Resolution resolution;
+    private NewGameController controllerNewGame;
+
+    private List<EnvironmentComponent> locationsList;
+    private List<Resolution> resList;
 
     @Override
     public final void start(final Stage primaryStage) throws Exception {
         this.primaryStage = primaryStage;
+        this.primaryStage.setResizable(false);
         this.primaryStage.setTitle("Tank Fury");
-        final LocationJSON lj = new LocationJSONImpl();
-        System.out.println(lj.getLocationList());
-        System.out.println(((LocationImpl) lj.getLocationList().get(0)).getHeigth());
-        System.out.println(((LocationImpl) lj.getLocationList().get(0)).getWidth());
-        System.out.println(((LocationImpl) lj.getLocationList().get(0)).getWavelength());
+        locationsList = controller.getLocationsJSON().getLocationList();
+        resList = IntStream.range(0, controller.getResolutinsJSON().getResolutionList().size())
+                .mapToObj(i -> controller.getResolutinsJSON().getResolutionList().get(i))
+                .filter(res -> res.getX() < bounds.getWidth() + 1 && res.getY() < bounds.getHeight() + 1)
+                .collect(Collectors.toList());
+        resolution = resList.get(0);
         sceneMenu();
     }
 
@@ -69,6 +81,22 @@ public class ViewMainController extends Application {
      */
     public Stage getPrimaryStage() {
         return primaryStage;
+    }
+
+    /**
+     *
+     * @return locationList
+     */
+    public List<EnvironmentComponent> getLocationsList() {
+        return Collections.unmodifiableList(locationsList);
+    }
+
+    /**
+     *
+     * @return resList
+     */
+    public List<Resolution> getResolutionList() {
+        return Collections.unmodifiableList(resList);
     }
 
     /**
@@ -103,7 +131,29 @@ public class ViewMainController extends Application {
      */
     public void changeOptions(final String resolution, final boolean fullScreen) {
         this.fullScreen = fullScreen;
+        resList.stream().filter(r -> r.getName().equals(resolution)).forEach(r -> this.resolution = r);
         sceneMenu();
+    }
+
+    /**
+     * Load the NewGame.fxml Scene inside the Stage.
+     */
+    public void sceneNewGame() {
+        try {
+            final FXMLLoader loader = new FXMLLoader();
+            controllerNewGame = new NewGameController();
+            loader.setController(controllerNewGame);
+            loader.setLocation(ViewMainController.class.getResource("/NewGame.fxml"));
+            rootAnchorPane = loader.load();
+            final Scene scene = new Scene(rootAnchorPane);
+            primaryStage.setScene(scene);
+            setLayout(controllerNewGame);
+            primaryStage.centerOnScreen();
+            primaryStage.show();
+            controllerNewGame.setMainApp(this);
+        } catch (final IOException e) {
+            e.printStackTrace();
+        }
     }
 
     private void setLayout(final SceneController controller) {
@@ -111,20 +161,19 @@ public class ViewMainController extends Application {
         final ImageView backgroundImage = (ImageView) controller.getNode(this, "backgroundImage");
         final Rectangle screenBackGround = (Rectangle) controller.getNode(this, "screenBackGround");
         if (!fullScreen) {
-            paneTot.setScaleX(getResolution().getKey() / getResolution().getKey());
-            paneTot.setScaleY(getResolution().getValue() / getResolution().getValue());
-            background = new Image("background.png", getResolution().getKey(), getResolution().getValue(), false,
-                    false);
-            backgroundImage.setFitWidth(getResolution().getKey());
-            backgroundImage.setFitHeight(getResolution().getValue());
-            primaryStage.setWidth(getResolution().getKey());
-            primaryStage.setHeight(getResolution().getValue());
+            paneTot.setScaleX(getResolution().getX() / getResolution().getX());
+            paneTot.setScaleY(getResolution().getY() / getResolution().getY());
+            background = new Image("background.png", getResolution().getX(), getResolution().getY(), false, false);
+            backgroundImage.setFitWidth(getResolution().getX());
+            backgroundImage.setFitHeight(getResolution().getY());
+            primaryStage.setWidth(getResolution().getX());
+            primaryStage.setHeight(getResolution().getY());
             paneTot.setLayoutX(0.0);
             paneTot.setLayoutY(0.0);
-            paneTot.setTranslateX(getResolution().getKey() / 2 - paneTot.getPrefWidth() / 2);
-            paneTot.setTranslateY(getResolution().getValue() / 2 - paneTot.getPrefHeight() / 2);
-            screenBackGround.setWidth(getResolution().getKey());
-            screenBackGround.setHeight(getResolution().getValue());
+            paneTot.setTranslateX(getResolution().getX() / 2 - paneTot.getPrefWidth() / 2);
+            paneTot.setTranslateY(getResolution().getY() / 2 - paneTot.getPrefHeight() / 2);
+            screenBackGround.setWidth(getResolution().getX());
+            screenBackGround.setHeight(getResolution().getY());
             primaryStage.centerOnScreen();
         } else {
             primaryStage.setFullScreen(true);
@@ -135,8 +184,8 @@ public class ViewMainController extends Application {
             primaryStage.setHeight(bounds.getHeight());
             paneTot.setLayoutX(0.0);
             paneTot.setLayoutY(0.0);
-            paneTot.setScaleX(bounds.getWidth() / getResolution().getKey());
-            paneTot.setScaleY(bounds.getHeight() / getResolution().getValue());
+            paneTot.setScaleX(bounds.getWidth() / getResolution().getX());
+            paneTot.setScaleY(bounds.getHeight() / getResolution().getY());
             paneTot.setTranslateX(bounds.getWidth() / 2 - paneTot.getPrefWidth() / 2);
             paneTot.setTranslateY(bounds.getHeight() / 2 - paneTot.getPrefHeight() / 2);
             screenBackGround.setWidth(bounds.getWidth());
@@ -145,8 +194,22 @@ public class ViewMainController extends Application {
         backgroundImage.setImage(background);
     }
 
-    private Pair<Double, Double> getResolution() {
-        return new Pair<>(1024.0, 700.0);
+    /**
+     *
+     * @return resolution.
+     */
+    public Resolution getResolution() {
+        return resolution;
+    }
+
+    /**
+     * Sets the controller.
+     *
+     * @param controller
+     *            controller
+     */
+    public void setController(final Controller controller) {
+        this.controller = controller;
     }
 
 }
