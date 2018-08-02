@@ -1,14 +1,15 @@
-package controller.maincontroller;
+package controller.matchmanager;
 
-import model.battlefield.ModelBattlefield;
-import view.maincontroller.View;
+import controller.Controller;
+import model.Model;
+import view.View;
 
 /**
  *
  * @author Oleg
  *
  */
-public interface GameLoop {
+public interface GameManager {
     /**
      *
      * @return current turn
@@ -44,14 +45,14 @@ public interface GameLoop {
      * @param battlefild
      *            model battlefield
      */
-    void setModelBattlefild(ModelBattlefield battlefild);
+    void setModelBattlefild(Model battlefild);
 
     /**
      *
      * @param turnLoop
      *            turn loop
      */
-    void setTurnLoop(TurnLoop turnLoop);
+    void setTurnLoop(TurnManager turnLoop);
 
     /**
      *

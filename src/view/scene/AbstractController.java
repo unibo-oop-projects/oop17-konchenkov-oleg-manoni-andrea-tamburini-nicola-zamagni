@@ -1,8 +1,7 @@
-package view.controller;
+package view.scene;
 
 import javafx.scene.Node;
 import javafx.scene.layout.Pane;
-import view.maincontroller.ViewMainController;
 
 /**
  *
@@ -18,7 +17,7 @@ public abstract class AbstractController implements SceneController {
      *            mainController
      */
     @Override
-    public abstract void setMainApp(ViewMainController mainController);
+    public abstract void setMainApp(SceneMainController mainController);
 
     /**
      *
@@ -30,7 +29,7 @@ public abstract class AbstractController implements SceneController {
      */
     // Get a specific Node inside the primary Scene
     @Override
-    public Node getNode(final ViewMainController mainView, final String idNode) {
+    public Node getNode(final SceneMainController mainView, final String idNode) {
         for (final Node elem : mainView.getPrimaryStage().getScene().getRoot().getChildrenUnmodifiable()) {
             if (elem.getId() != null && elem.getId().equals(idNode)) {
                 return elem;
@@ -51,7 +50,7 @@ public abstract class AbstractController implements SceneController {
      */
     // Get a specific Node inside a specific Pane inside the primary Scene
     @Override
-    public Node getNodeNested(final ViewMainController mainView, final String idNode, final String nest) {
+    public Node getNodeNested(final SceneMainController mainView, final String idNode, final String nest) {
         for (final Node parent : mainView.getPrimaryStage().getScene().getRoot().getChildrenUnmodifiable()) {
             if (parent.getId() != null && parent.getId().equals(nest)) {
                 for (final Node elem : ((Pane) parent).getChildren()) {

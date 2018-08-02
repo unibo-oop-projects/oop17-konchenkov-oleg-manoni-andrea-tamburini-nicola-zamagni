@@ -1,7 +1,6 @@
-package view.controller;
+package view.scene;
 
 import javafx.scene.Node;
-import view.maincontroller.ViewMainController;
 
 /**
  * Interface for a basic Controller for FXML scenes.
@@ -16,7 +15,7 @@ public interface SceneController {
      * @param mainController
      *            mainController
      */
-    void setMainApp(ViewMainController mainController);
+    void setMainApp(SceneMainController mainController);
 
     /**
      * Get a specific Node inside the primary Scene.
@@ -29,7 +28,7 @@ public interface SceneController {
      *
      */
 
-    Node getNode(ViewMainController mainView, String idNode);
+    Node getNode(SceneMainController mainView, String idNode);
 
     /**
      * Get a specific Node inside a specific Pane inside the primary Scene.
@@ -42,5 +41,5 @@ public interface SceneController {
      *            nest
      * @return Node
      */
-    Node getNodeNested(ViewMainController mainView, String idNode, String nest);
+    Node getNodeNested(SceneMainController mainView, String idNode, String nest);
 }

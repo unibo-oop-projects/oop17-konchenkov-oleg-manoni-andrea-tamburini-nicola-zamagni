@@ -1,9 +1,9 @@
-package controller.maincontroller;
+package controller;
 
 import controller.jsoninput.LocationJSON;
 import controller.jsoninput.ResolutionsJSON;
 import controller.jsoninput.TankShapeJSON;
-import view.maincontroller.View;
+import view.View;
 
 /**
  * 

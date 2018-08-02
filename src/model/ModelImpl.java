@@ -1,4 +1,4 @@
-package model.battlefield;
+package model;
 
 import java.util.ArrayList;
 import java.util.Collections;
@@ -16,7 +16,7 @@ import model.terrain.Terrain;
  * @author Author
  *
  */
-public final class BattlefieldImpl implements ModelBattlefield {
+public final class ModelImpl implements Model {
     // TODO add tank explosions
     private final Environment enviroment;
     private final Terrain terrain;
@@ -33,7 +33,7 @@ public final class BattlefieldImpl implements ModelBattlefield {
      * @param players
      *            players
      */
-    public BattlefieldImpl(final Environment enviroment, final Terrain terrain, final List<Player> players) {
+    public ModelImpl(final Environment enviroment, final Terrain terrain, final List<Player> players) {
         super();
         this.enviroment = enviroment;
         this.terrain = terrain;

@@ -1,12 +1,12 @@
-package controller.launcher;
+package launcher;
 
-import controller.maincontroller.Controller;
-import controller.maincontroller.ControllerImpl;
-import controller.maincontroller.GameStatus;
+import controller.Controller;
+import controller.ControllerImpl;
+import controller.GameStatus;
 import javafx.application.Application;
 import javafx.stage.Stage;
-import view.maincontroller.View;
-import view.maincontroller.ViewImpl;
+import view.View;
+import view.ViewImpl;
 
 /**
  * Launch application.

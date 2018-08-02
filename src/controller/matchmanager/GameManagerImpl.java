@@ -1,20 +1,22 @@
-package controller.maincontroller;
+package controller.matchmanager;
 
 import java.util.List;
 import java.util.stream.Collectors;
 
+import controller.Controller;
+import controller.GameStatus;
 import javafx.animation.AnimationTimer;
-import model.battlefield.ModelBattlefield;
+import model.Model;
 import model.player.Player;
 import model.tank.Tank;
-import view.maincontroller.View;
+import view.View;
 
 /**
  *
  * @author Oleg
  *
  */
-public final class GameLoopImpl implements GameLoop {
+public final class GameManagerImpl implements GameManager {
     /**
      * time step.
      */
@@ -24,9 +26,9 @@ public final class GameLoopImpl implements GameLoop {
      */
     private static final double COR_TANK_VS_TERRAIN = 0.0;
     private int turn;
-    private ModelBattlefield battlefield;
+    private Model battlefield;
     private View view;
-    private TurnLoop turnLoop;
+    private TurnManager turnLoop;
     private Controller controller;
 
     @Override
@@ -78,7 +80,7 @@ public final class GameLoopImpl implements GameLoop {
     }
 
     @Override
-    public void setTurnLoop(final TurnLoop gameLoop) {
+    public void setTurnLoop(final TurnManager gameLoop) {
         turnLoop = gameLoop;
     }
 
@@ -89,7 +91,7 @@ public final class GameLoopImpl implements GameLoop {
     }
 
     @Override
-    public void setModelBattlefild(final ModelBattlefield battlefield) {
+    public void setModelBattlefild(final Model battlefield) {
         this.battlefield = battlefield;
     }
 

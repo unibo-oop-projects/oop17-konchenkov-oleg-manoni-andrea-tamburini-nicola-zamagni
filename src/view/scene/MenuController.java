@@ -1,4 +1,4 @@
-package view.controller;
+package view.scene;
 
 import java.io.File;
 import java.util.ArrayList;
@@ -22,7 +22,6 @@ import javafx.scene.layout.Background;
 import javafx.scene.layout.BackgroundFill;
 import javafx.scene.paint.Color;
 import javafx.scene.shape.Rectangle;
-import view.maincontroller.ViewMainController;
 
 /**
  *
@@ -31,7 +30,7 @@ import view.maincontroller.ViewMainController;
  */
 public class MenuController extends AbstractController {
 
-    private ViewMainController mainController;
+    private SceneMainController mainController;
     private final ObservableList<String> resList = FXCollections.observableArrayList();
     private final List<Node> visibleList = new ArrayList<>();
 
@@ -97,7 +96,7 @@ public class MenuController extends AbstractController {
      *            mainController
      */
     @Override
-    public final void setMainApp(final ViewMainController mainController) {
+    public final void setMainApp(final SceneMainController mainController) {
         this.mainController = mainController;
         newGame = (Button) getNodeNested(mainController, "newGame", "paneTot");
         options = (Button) getNodeNested(mainController, "Options", "paneTot");

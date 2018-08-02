@@ -1,4 +1,4 @@
-package controller.maincontroller;
+package controller.matchmanager;
 
 import java.util.List;
 import java.util.function.Function;
@@ -8,18 +8,18 @@ import java.util.stream.IntStream;
 
 
 import javafx.animation.AnimationTimer;
-import model.battlefield.ModelBattlefield;
+import model.Model;
 import model.explosion.Explosion;
 import model.explosion.ExplosionImpl;
 import model.tank.Tank;
-import view.maincontroller.View;
+import view.View;
 
 /**
  *
  * @author Oleg
  *
  */
-public final class TurnLoopImpl implements TurnLoop {
+public final class TurnManagerImpl implements TurnManager {
     private static final double TIME_STEP = 1.0 / 6.0;
     private static final double COR_PROJECTILE_VS_TANK = 0.0;
     private static final double COR_PROJECTILE_VS_TERRAIN = 1.0;
@@ -27,8 +27,8 @@ public final class TurnLoopImpl implements TurnLoop {
     private static final double EXPLOSION_TIME = 2.0;
     private static final int PROJECTILE_INDEX = 0;
     private View view;
-    private ModelBattlefield battlefield;
-    private GameLoop gameLoop;
+    private Model battlefield;
+    private GameManager gameLoop;
     private Status status = Status.PHASE0;
     private boolean turnStarted;
     private AnimationTimer loopTimer;
@@ -195,7 +195,7 @@ public final class TurnLoopImpl implements TurnLoop {
     }
 
     @Override
-    public void setBattlefield(final ModelBattlefield battelfield) {
+    public void setBattlefield(final Model battelfield) {
         this.battlefield = battelfield;
 
     }
@@ -206,7 +206,7 @@ public final class TurnLoopImpl implements TurnLoop {
     }
 
     @Override
-    public void setGameLoop(final GameLoop gameLoop) {
+    public void setGameLoop(final GameManager gameLoop) {
         this.gameLoop = gameLoop;
 
     }

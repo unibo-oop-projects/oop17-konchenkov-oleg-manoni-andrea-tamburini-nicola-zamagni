@@ -1,20 +1,20 @@
-package controller.maincontroller;
+package controller.matchmanager;
 
-import model.battlefield.ModelBattlefield;
-import view.maincontroller.View;
+import model.Model;
+import view.View;
 
 /**
  *
  * @author Oleg
  *
  */
-public interface TurnLoop {
+public interface TurnManager {
     /**
      *
      * @param battlefield
      *            battlefield
      */
-    void setBattlefield(ModelBattlefield battlefield);
+    void setBattlefield(Model battlefield);
 
     /**
      * Set view.
@@ -29,7 +29,7 @@ public interface TurnLoop {
      * @param gameLoop
      *            game loop
      */
-    void setGameLoop(GameLoop gameLoop);
+    void setGameLoop(GameManager gameLoop);
 
     /**
      * starts the turn loop.

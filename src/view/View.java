@@ -1,6 +1,6 @@
-package view.maincontroller;
+package view;
 
-import controller.maincontroller.Controller;
+import controller.Controller;
 import javafx.stage.Stage;
 import view.renderer.Renderer;
 

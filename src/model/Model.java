@@ -1,4 +1,4 @@
-package model.battlefield;
+package model;
 
 import java.util.List;
 
@@ -13,7 +13,7 @@ import model.terrain.Terrain;
  * @author Oleg
  *
  */
-public interface ModelBattlefield {
+public interface Model {
     /**
      *
      * @return landing explosion.

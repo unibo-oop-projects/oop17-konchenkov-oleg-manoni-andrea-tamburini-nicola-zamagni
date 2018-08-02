@@ -1,4 +1,4 @@
-package view.maincontroller;
+package view.scene;
 
 import java.io.IOException;
 import java.util.Collections;
@@ -6,7 +6,7 @@ import java.util.List;
 import java.util.stream.Collectors;
 import java.util.stream.IntStream;
 
-import controller.maincontroller.Controller;
+import controller.Controller;
 import javafx.application.Application;
 import javafx.fxml.FXMLLoader;
 import javafx.geometry.Rectangle2D;
@@ -20,9 +20,6 @@ import javafx.stage.Screen;
 import javafx.stage.Stage;
 import model.location.EnvironmentComponent;
 import model.resolution.Resolution;
-import view.controller.MenuController;
-import view.controller.NewGameController;
-import view.controller.SceneController;
 
 /**
  * Controller for the View that controls all the scenes that have to be loaded.
@@ -30,7 +27,7 @@ import view.controller.SceneController;
  * @author Andrea Manoni
  *
  */
-public class ViewMainController extends Application {
+public class SceneMainController extends Application {
 
     private Stage primaryStage;
     private AnchorPane rootAnchorPane;
@@ -107,7 +104,7 @@ public class ViewMainController extends Application {
             final FXMLLoader loader = new FXMLLoader();
             final MenuController menuController = new MenuController();
             loader.setController(menuController);
-            loader.setLocation(ViewMainController.class.getResource("/Menu.fxml"));
+            loader.setLocation(SceneMainController.class.getResource("/Menu.fxml"));
             rootAnchorPane = loader.load();
             final Scene scene = new Scene(rootAnchorPane);
             primaryStage.setScene(scene);
@@ -143,7 +140,7 @@ public class ViewMainController extends Application {
             final FXMLLoader loader = new FXMLLoader();
             controllerNewGame = new NewGameController();
             loader.setController(controllerNewGame);
-            loader.setLocation(ViewMainController.class.getResource("/NewGame.fxml"));
+            loader.setLocation(SceneMainController.class.getResource("/NewGame.fxml"));
             rootAnchorPane = loader.load();
             final Scene scene = new Scene(rootAnchorPane);
             primaryStage.setScene(scene);

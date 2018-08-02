@@ -1,8 +1,9 @@
-package view.maincontroller;
+package view;
 
-import controller.maincontroller.Controller;
+import controller.Controller;
 import javafx.stage.Stage;
 import view.renderer.Renderer;
+import view.scene.SceneMainController;
 
 /**
  *
@@ -11,7 +12,7 @@ import view.renderer.Renderer;
  */
 public final class ViewImpl implements View {
 
-    private ViewMainController viewMainController;
+    private SceneMainController viewMainController;
     private Controller controller;
 
     @Override
@@ -29,7 +30,7 @@ public final class ViewImpl implements View {
     @Override
     public void startViewMainController(final Stage primaryStage) {
         try {
-            viewMainController = new ViewMainController();
+            viewMainController = new SceneMainController();
             viewMainController.setController(controller);
             viewMainController.start(primaryStage);
         } catch (final Exception e) {

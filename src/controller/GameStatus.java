@@ -1,4 +1,4 @@
-package controller.maincontroller;
+package controller;
 
 /**
  *

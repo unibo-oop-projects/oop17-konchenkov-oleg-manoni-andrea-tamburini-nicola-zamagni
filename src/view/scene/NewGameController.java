@@ -1,9 +1,8 @@
-package view.controller;
+package view.scene;
 
 import javafx.fxml.FXML;
 import javafx.scene.control.RadioButton;
 import javafx.scene.control.ToggleGroup;
-import view.maincontroller.ViewMainController;
 
 /**
  *
@@ -14,10 +13,10 @@ import view.maincontroller.ViewMainController;
  */
 public class NewGameController extends AbstractController {
 
-    private ViewMainController mainController;
+    private SceneMainController mainController;
 
     @Override
-    public final void setMainApp(final ViewMainController mainController) {
+    public final void setMainApp(final SceneMainController mainController) {
         this.mainController = mainController;
         setRadioButtons();
 
