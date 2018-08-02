@@ -1,6 +1,6 @@
 package controller.maincontroller;
 
-import model.battelfield.ModelBattelfield;
+import model.battlefield.ModelBattlefield;
 import view.maincontroller.View;
 
 /**
@@ -24,7 +24,7 @@ public interface GameLoop {
     void setController(Controller controller);
 
     /**
-     * Starts turn management that in each turn calls turn lopp.
+     * Starts turn management that in each turn calls turn loop.
      */
     void startNewTurn();
 
@@ -34,17 +34,17 @@ public interface GameLoop {
     void stopLoop();
 
     /**
-     * If the are no alive players game end whit no winner, if the is one player
-     * alive he's the winner.
+     * If there are no alive players the game end with no winner,
+     *  if there is one player alive he's the winner.
      */
     void isGameEnded();
 
     /**
      *
      * @param battlefild
-     *            model world
+     *            model battlefield
      */
-    void setModelBattlefild(ModelBattelfield battlefild);
+    void setModelBattlefild(ModelBattlefield battlefild);
 
     /**
      *
@@ -60,7 +60,7 @@ public interface GameLoop {
      */
     void setView(View view);
     /**
-     * tanks fall at the beginning of a match
+     * tanks fall at the beginning of a match.
      */
     void tankFall();
 }

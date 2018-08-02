@@ -1,4 +1,4 @@
-package model.battelfield;
+package model.battlefield;
 
 import java.util.ArrayList;
 import java.util.Collections;
@@ -16,14 +16,14 @@ import model.terrain.Terrain;
  * @author Author
  *
  */
-public final class BattelfieldImpl implements ModelBattelfield {
+public final class BattlefieldImpl implements ModelBattlefield {
     // TODO add tank explosions
     private final Environment enviroment;
     private final Terrain terrain;
     private final List<Player> players;
     private final List<Projectile> projectiles;
     private final List<Explosion> landingExplosion;
-
+    private final List<Explosion> tankExplosion;
     /**
      *
      * @param enviroment
@@ -33,7 +33,7 @@ public final class BattelfieldImpl implements ModelBattelfield {
      * @param players
      *            players
      */
-    public BattelfieldImpl(final Environment enviroment, final Terrain terrain, final List<Player> players) {
+    public BattlefieldImpl(final Environment enviroment, final Terrain terrain, final List<Player> players) {
         super();
         this.enviroment = enviroment;
         this.terrain = terrain;
@@ -41,6 +41,7 @@ public final class BattelfieldImpl implements ModelBattelfield {
                 .collect(Collectors.collectingAndThen(Collectors.toList(), Collections::unmodifiableList));
         projectiles = new ArrayList<>();
         landingExplosion = new ArrayList<>();
+        tankExplosion = new ArrayList<>();
     }
 
     @Override
@@ -75,7 +76,7 @@ public final class BattelfieldImpl implements ModelBattelfield {
     }
 
     @Override
-    public void removeProjectilesFromWorld() {
+    public void removeProjectilesFromBattelfield() {
         projectiles.clear();
     }
 
@@ -91,19 +92,18 @@ public final class BattelfieldImpl implements ModelBattelfield {
 
     @Override
     public List<Explosion> getTankExplosion() {
-        // TODO Auto-generated method stub
-        return null;
+        return Collections.unmodifiableList(tankExplosion);
     }
 
     @Override
     public void addTankExplosion(final Explosion explosion) {
-        // TODO Auto-generated method stub
+        tankExplosion.add(explosion);
 
     }
 
     @Override
     public void removeTankExplosions() {
-        // TODO Auto-generated method stub
+        tankExplosion.clear();
 
     }
 
