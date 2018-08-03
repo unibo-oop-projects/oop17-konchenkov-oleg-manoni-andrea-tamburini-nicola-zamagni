@@ -2,21 +2,21 @@
 	"locations": [{
 			"name": "Earth",
 			"surfaceGravity": 9.80665,
-			"battlefieldwidth":1000,
-			"battlefieldheight":300,
-			"battlefieldwavelength":100,
+			"battlefieldWidth":1000,
+			"battlefieldHeight":300,
+			"battlefieldWaveLength":100,
 			"fluids": [{
 					"name": "Air",
 					"density": 1.225,
-					"maxfluidspeed": 200,
-					"maxprojectileinitialspeed": 100,
+					"maxFluidSpeed": 200,
+					"maxProjectileInitialSpeed": 100,
 					"backgroundImage": "earth_air.png"
 				},
 				{
 					"name": "Water",
 					"density": 999.06,
-					"maxfluidspeed": 10,
-					"maxprojectileinitialspeed": 100,
+					"maxFluidSpeed": 10,
+					"maxProjectileInitialSpeed": 100,
 					"backgroundImage": "earth_water.png"
 				}
 			]
@@ -24,28 +24,28 @@
 		{
 			"name": "Moon",
 			"surfaceGravity": 1.624,
-			"battlefieldwidth":1000,
-			"battlefieldheight":300,
-			"battlefieldwavelength":100,
+			"battlefieldWidth":1000,
+			"battlefieldHeight":300,
+			"battlefieldWaveLength":100,
 			"fluids": [{
 				"name": "None",
 				"density": 0.0,
-				"maxfluidspeed": 0,
-				"maxprojectileinitialspeed": 100,
+				"maxFluidSpeed": 0,
+				"maxProjectileInitialSpeed": 100,
 				"backgroundImage": "moon.png"
 			}]
 		},
 		{
 			"name": "Mars",
 			"surfaceGravity": 3.71,
-			"battlefieldwidth":1000,
-			"battlefieldheight":300,
-			"battlefieldwavelength":100,
+			"battlefieldWidth":1000,
+			"battlefieldHeight":300,
+			"battlefieldWaveLength":100,
 			"fluids": [{
 				"name": "CO2",
 				"density": 0.015029,
-				"maxfluidspeed": 250,
-				"maxprojectileinitialspeed": 100,
+				"maxFluidSpeed": 250,
+				"maxProjectileInitialSpeed": 100,
 				"backgroundImage": "mars.png"
 			}]
 		}

@@ -38,6 +38,7 @@ public class SceneMainController extends Application {
     private Controller controller;
     private Resolution resolution;
     private NewGameController controllerNewGame;
+    private String sceneOn;
 
     private List<BattlefieldComponent> locationsList;
     private List<Resolution> resList;
@@ -50,9 +51,10 @@ public class SceneMainController extends Application {
         locationsList = controller.getLocationsJSON().getLocationList();
         resList = IntStream.range(0, controller.getResolutinsJSON().getResolutionList().size())
                 .mapToObj(i -> controller.getResolutinsJSON().getResolutionList().get(i))
-                .filter(res -> res.getX() < bounds.getWidth() + 1 && res.getY() < bounds.getHeight() + 1)
+                .filter(res -> res.getX() <= bounds.getWidth() && res.getY() <= bounds.getHeight())
                 .collect(Collectors.toList());
         resolution = resList.get(0);
+        sceneOn = "Menu.fxml";
         sceneMenu();
     }
 
@@ -110,6 +112,7 @@ public class SceneMainController extends Application {
             primaryStage.setScene(scene);
             primaryStage.centerOnScreen();
             primaryStage.show();
+            sceneOn = "Menu.fxml";
             menuController.setMainApp(this);
             setLayout(menuController);
         } catch (final IOException e) {
@@ -147,6 +150,7 @@ public class SceneMainController extends Application {
             setLayout(controllerNewGame);
             primaryStage.centerOnScreen();
             primaryStage.show();
+            sceneOn = "NewGame.fxml";
             controllerNewGame.setMainApp(this);
         } catch (final IOException e) {
             e.printStackTrace();
@@ -207,6 +211,23 @@ public class SceneMainController extends Application {
      */
     public void setController(final Controller controller) {
         this.controller = controller;
+    }
+
+    /**
+     *
+     * @param scene
+     *            scene
+     */
+    public void setSceneOn(final String scene) {
+        sceneOn = scene;
+    }
+
+    /**
+     *
+     * @return sceneOn
+     */
+    public String getSceneOn() {
+        return sceneOn;
     }
 
 }

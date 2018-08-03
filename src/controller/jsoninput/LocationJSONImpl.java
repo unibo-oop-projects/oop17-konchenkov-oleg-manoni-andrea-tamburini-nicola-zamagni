@@ -81,15 +81,15 @@ public class LocationJSONImpl implements LocationJSON {
                     }
                     fluidList.add(new Fluid(fluidSearch.getJSONObject(j).getString("name"),
                             fluidSearch.getJSONObject(j).getDouble("density"), terrainColor,
-                            fluidSearch.getJSONObject(j).getDouble("maxfluidspeed"),
-                            fluidSearch.getJSONObject(j).getInt("maxprojectileinitialspeed"),
+                            fluidSearch.getJSONObject(j).getDouble("maxFluidSpeed"),
+                            fluidSearch.getJSONObject(j).getInt("maxProjectileInitialSpeed"),
                             fluidSearch.getJSONObject(j).getString("backgroundImage")));
                 }
                 locationList.add(new Location(locations.getJSONObject(i).getString("name"),
                         new Vector2D(0, -locations.getJSONObject(i).getDouble("surfaceGravity")),
-                        locations.getJSONObject(i).getInt("battlefieldwidth"),
-                        locations.getJSONObject(i).getInt("battlefieldheight"),
-                        locations.getJSONObject(i).getInt("battlefieldwavelength"), Collections.unmodifiableList(fluidList)));
+                        locations.getJSONObject(i).getInt("battlefieldWidth"),
+                        locations.getJSONObject(i).getInt("battlefieldHeight"),
+                        locations.getJSONObject(i).getInt("battlefieldWaveLength"), Collections.unmodifiableList(fluidList)));
 
             }
         } catch (final JSONException e) {
