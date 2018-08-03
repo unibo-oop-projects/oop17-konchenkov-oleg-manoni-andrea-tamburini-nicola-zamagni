@@ -26,19 +26,19 @@ public final class GameManagerImpl implements GameManager {
      */
     private static final double COR_TANK_VS_TERRAIN = 0.0;
     private int turn;
-    private Model battlefield;
+    private Model model;
     private View view;
-    private TurnManager turnLoop;
+    private TurnManager turnManager;
     private Controller controller;
 
     @Override
     public void startNewTurn() {
-        if (!turnLoop.isTurnStarted()
-                && battlefield.getPlayers().stream().map(p -> p.getTank()).allMatch(tank -> tank.isStationary())) {
+        if (!turnManager.isTurnStarted()
+                && model.getPlayers().stream().map(p -> p.getTank()).allMatch(tank -> tank.isStationary())) {
             turnManager();
             /* Creating a new projectile from user inputs parameters */
             // create new projectile
-            turnLoop.start();
+            turnManager.start();
             turn++;
             checkTurn();
         }
@@ -49,7 +49,7 @@ public final class GameManagerImpl implements GameManager {
      */
     @Override
     public void stopLoop() {
-        turnLoop.stop();
+        turnManager.stop();
     }
 
     /**
@@ -63,15 +63,15 @@ public final class GameManagerImpl implements GameManager {
             public void handle(final long now) {
                 getAllTank().forEach(t -> t.update(TIME_STEP));
                 getAllTank().stream()
-                        .filter(t -> battlefield.getTerrain().getPolycollider().isIntersected(t.getPreviousPosition(),
+                        .filter(t -> model.getTerrain().getPolycollider().isIntersected(t.getPreviousPosition(),
                                 t.getPosition(), t.getVelocity()))
-                        .forEach(t -> t.collide(battlefield.getTerrain().getPolycollider(), TIME_STEP,
+                        .forEach(t -> t.collide(model.getTerrain().getPolycollider(), TIME_STEP,
                                 COR_TANK_VS_TERRAIN));
 
                 stop();
 
                 view.getRenderer().clearScreen();
-                view.getRenderer().renderTerrain(battlefield.getTerrain());
+                view.getRenderer().renderTerrain(model.getTerrain());
                 view.getRenderer().renderTankList(getAllTank());
 
             }
@@ -80,8 +80,8 @@ public final class GameManagerImpl implements GameManager {
     }
 
     @Override
-    public void setTurnLoop(final TurnManager gameLoop) {
-        turnLoop = gameLoop;
+    public void setTurnLoop(final TurnManager turnManager) {
+        this.turnManager = turnManager;
     }
 
     @Override
@@ -91,8 +91,8 @@ public final class GameManagerImpl implements GameManager {
     }
 
     @Override
-    public void setModel(final Model battlefield) {
-        this.battlefield = battlefield;
+    public void setModel(final Model model) {
+        this.model = model;
     }
 
     @Override
@@ -113,7 +113,7 @@ public final class GameManagerImpl implements GameManager {
     public void isGameEnded() {
         if (getAlivePlayers().size() == 1) {
             // Player WON
-        } else if (battlefield.getPlayers().stream().allMatch(p -> !p.isAlive())) {
+        } else if (model.getPlayers().stream().allMatch(p -> !p.isAlive())) {
             controller.update(GameStatus.GAMEOVER);
         }
     }
@@ -122,7 +122,7 @@ public final class GameManagerImpl implements GameManager {
      * skips the dead players turn.
      */
     private void turnManager() {
-        if (!battlefield.getPlayers().get(turn).isAlive() && battlefield.getPlayers().stream().filter(p -> p.isAlive())
+        if (!model.getPlayers().get(turn).isAlive() && model.getPlayers().stream().filter(p -> p.isAlive())
                 .collect(Collectors.toList()).size() != 0) {
             turn++;
             checkTurn();
@@ -133,16 +133,16 @@ public final class GameManagerImpl implements GameManager {
     }
 
     private void checkTurn() {
-        if (battlefield.getPlayers().size() == turn) {
+        if (model.getPlayers().size() == turn) {
             turn = 0;
         }
     }
 
     private List<Tank> getAllTank() {
-        return battlefield.getPlayers().stream().map(p -> p.getTank()).collect(Collectors.toList());
+        return model.getPlayers().stream().map(p -> p.getTank()).collect(Collectors.toList());
     }
 
     private List<Player> getAlivePlayers() {
-        return battlefield.getPlayers().stream().filter(p -> p.isAlive()).collect(Collectors.toList());
+        return model.getPlayers().stream().filter(p -> p.isAlive()).collect(Collectors.toList());
     }
 }

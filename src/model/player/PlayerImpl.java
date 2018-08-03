@@ -19,7 +19,7 @@ public final class PlayerImpl implements Player {
     private final String name;
     private int kill;
     private int score;
-    private int position;
+    private int ranking;
     private final List<Pair<ProjectileType, Integer>> inventory;
     private boolean alive;
     private final Color color;
@@ -44,7 +44,7 @@ public final class PlayerImpl implements Player {
         this.tank = tank; //TODO use copyconstructor
         kill = 0;
         score = 0;
-        position = 0;
+        ranking = 0;
         this.inventory = inventory.stream().collect(Collectors.toList());
         this.color = new Color(color.getRed(), color.getGreen(), color.getBlue(), color.getOpacity());
         alive = true;
@@ -82,13 +82,13 @@ public final class PlayerImpl implements Player {
     }
 
     @Override
-    public int getPosition() {
-        return position;
+    public int getRanking() {
+        return ranking;
     }
 
     @Override
-    public void setPosition(final int position) {
-        this.position = position;
+    public void setRanking(final int ranking) {
+        this.ranking = ranking;
     }
 
     @Override
@@ -102,36 +102,20 @@ public final class PlayerImpl implements Player {
     }
 
     @Override
-    public Color getColor() {
-        return color;
-    }
-
-    @Override
     public List<Pair<ProjectileType, Integer>> getInventory() {
         return inventory;
     }
 
     @Override
-    public void addToInventory(final ProjectileType projectile, final Integer numberOfProjectiles) {
+    public void addProjectile(final ProjectileType projectile, final Integer numberOfProjectiles) {
         inventory.add(new Pair<>(projectile, numberOfProjectiles));
     }
 
     @Override
-    public void decreseNumberOfaProjectile(final ProjectileType type) {
+    public void removeProjectile(final ProjectileType type) {
         final Pair<ProjectileType, Integer> p = inventory.get(inventory
                 .indexOf(inventory.stream().filter(i -> i.getKey().equals(type)).collect(Collectors.toList()).get(0)));
         inventory.set(inventory.indexOf(p), new Pair<>(p.getKey(), p.getValue() - 1));
-    }
-
-    @Override
-    public void setShootPower(final double shootPower) {
-        lastShootPower = shootPower;
-
-    }
-
-    @Override
-    public double getShootPower() {
-        return lastShootPower;
     }
 
 }
