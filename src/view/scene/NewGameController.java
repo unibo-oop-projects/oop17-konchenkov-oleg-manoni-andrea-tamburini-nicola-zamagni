@@ -618,7 +618,7 @@ public class NewGameController extends AbstractController {
         });
         
         mainController.setSceneOn("Game.fxml");
-        controller.update(GameStatus.START_GAME);
+        mainController.sceneGame();
 
     }
     @FXML
@@ -668,6 +668,21 @@ public class NewGameController extends AbstractController {
      */
     public boolean isFluidStationary() {
         return fluidStationary;
+    }
+
+    /**
+     * 
+     * @return terrainColor
+     */
+    public Color getTerrainColor() {
+        return terrainColor;
+    }
+    /**
+     * 
+     * @return backgroundImage
+     */
+    public String getBackgroundImage() {
+        return backgroundImage;
     }
 
     /**
