@@ -11,7 +11,6 @@ import java.util.stream.IntStream;
 import org.apache.commons.math3.geometry.euclidean.twod.Vector2D;
 
 import controller.Controller;
-import controller.GameStatus;
 import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
 import javafx.fxml.FXML;
@@ -33,7 +32,7 @@ import javafx.util.Pair;
 import model.battlefield.BattlefieldComponent;
 import model.battlefield.Fluid;
 import model.battlefield.Location;
-import model.player.color.ColorType;
+import view.scene.ColorType;
 
 /**
  *
@@ -616,7 +615,6 @@ public class NewGameController extends AbstractController {
             playersList.add(new Pair<>(textList.get(tickList.indexOf(t)).getText(), color));
 
         });
-        
         mainController.setSceneOn("Game.fxml");
         mainController.sceneGame();
 

@@ -1,4 +1,4 @@
-package model.player.color;
+package view.scene;
 
 import javafx.scene.paint.Color;
 
