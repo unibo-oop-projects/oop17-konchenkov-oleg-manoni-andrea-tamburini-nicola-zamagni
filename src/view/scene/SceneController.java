@@ -5,7 +5,7 @@ import javafx.scene.Node;
 /**
  * Interface for a basic Controller for FXML scenes.
  *
- * @author Mano
+ * @author Andrea Manoni
  *
  */
 public interface SceneController {
@@ -20,26 +20,26 @@ public interface SceneController {
     /**
      * Get a specific Node inside the primary Scene.
      *
-     * @param mainView
-     *            mainView
+     * @param mainController
+     *            mainController
      * @param idNode
      *            idNode
      * @return Node
      *
      */
 
-    Node getNode(SceneMainController mainView, String idNode);
+    Node getNode(SceneMainController mainController, String idNode);
 
     /**
      * Get a specific Node inside a specific Pane inside the primary Scene.
      *
-     * @param mainView
-     *            mainView
+     * @param mainController
+     *            mainController
      * @param idNode
      *            idNode
      * @param nest
      *            nest
      * @return Node
      */
-    Node getNodeNested(SceneMainController mainView, String idNode, String nest);
+    Node getNodeNested(SceneMainController mainController, String idNode, String nest);
 }

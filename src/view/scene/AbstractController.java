@@ -21,16 +21,16 @@ public abstract class AbstractController implements SceneController {
 
     /**
      *
-     * @param mainView
-     *            mainView
+     * @param mainController
+     *            mainController
      * @param idNode
      *            idNode
      * @return Node
      */
     // Get a specific Node inside the primary Scene
     @Override
-    public Node getNode(final SceneMainController mainView, final String idNode) {
-        for (final Node elem : mainView.getPrimaryStage().getScene().getRoot().getChildrenUnmodifiable()) {
+    public Node getNode(final SceneMainController mainController, final String idNode) {
+        for (final Node elem : mainController.getPrimaryStage().getScene().getRoot().getChildrenUnmodifiable()) {
             if (elem.getId() != null && elem.getId().equals(idNode)) {
                 return elem;
             }
@@ -40,8 +40,8 @@ public abstract class AbstractController implements SceneController {
 
     /**
      *
-     * @param mainView
-     *            mainView
+     * @param mainController
+     *            mainController
      * @param idNode
      *            idNode
      * @param nest
@@ -50,8 +50,8 @@ public abstract class AbstractController implements SceneController {
      */
     // Get a specific Node inside a specific Pane inside the primary Scene
     @Override
-    public Node getNodeNested(final SceneMainController mainView, final String idNode, final String nest) {
-        for (final Node parent : mainView.getPrimaryStage().getScene().getRoot().getChildrenUnmodifiable()) {
+    public Node getNodeNested(final SceneMainController mainController, final String idNode, final String nest) {
+        for (final Node parent : mainController.getPrimaryStage().getScene().getRoot().getChildrenUnmodifiable()) {
             if (parent.getId() != null && parent.getId().equals(nest)) {
                 for (final Node elem : ((Pane) parent).getChildren()) {
                     if (elem.getId() != null && elem.getId().equals(idNode)) {
