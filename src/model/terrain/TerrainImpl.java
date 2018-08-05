@@ -2,6 +2,7 @@ package model.terrain;
 
 import java.util.ArrayList;
 import java.util.Collections;
+import java.util.LinkedList;
 import java.util.List;
 import java.util.function.Predicate;
 import java.util.stream.Collectors;
@@ -12,6 +13,8 @@ import org.apache.commons.math3.geometry.euclidean.twod.Vector2D;
 import model.explosion.Explosion;
 import model.physics.collider.Polycollider2D;
 import model.physics.collider.Polycollider2DImpl;
+import model.physics.particle.environment.Environment;
+import model.physics.particle.environment.GravityOnlyEnvironment;
 
 /**
  * Terrain.
@@ -22,13 +25,21 @@ import model.physics.collider.Polycollider2DImpl;
  */
 public final class TerrainImpl implements Terrain {
 
-    private static final int SAMPLING = 5;
-    private final Predicate<Integer> predicate = i -> i % SAMPLING == 0;
+    private static final double NEGATIVE_INFINITY = -100000.0;
+    private static final double POSITIVE_INFINITY = 100000.0;
+
+    private final int sampling;
+    private final Predicate<Integer> predicate;
 
     private List<Vector2D> surface;
     private List<Vector2D> terrain;
+    private List<Vector2D> allFallingPoints = new ArrayList<>();
+    private final List<FallingTerrainChunk> fall;
 
-    private final Polycollider2D poly = new Polycollider2DImpl(new ArrayList<Vector2D>());
+    private final Environment env;
+
+    private boolean polyUpdated = false;
+    private Polycollider2D poly = new Polycollider2DImpl(new ArrayList<Vector2D>());
 
     private final long seed;
     private final double height;
@@ -42,12 +53,23 @@ public final class TerrainImpl implements Terrain {
      *            terrain's height
      * @param waveLength
      *            terrain's wave length
+     * @param gravitationalAcceleration
+     *            gravitational acceleration present in the battlefield
+     * @param sampling
+     *            scale of terrain
      */
-    public TerrainImpl(final long seed, final double height, final double waveLength) {
+    public TerrainImpl(final long seed, final double height, final double waveLength,
+            final Vector2D gravitationalAcceleration, final int sampling) {
         this.seed = seed;
         this.height = height;
         this.waveLength = waveLength;
+        this.sampling = sampling;
+        predicate = i -> i % this.sampling == 0;
+        this.env = new GravityOnlyEnvironment.Builder().setGravitationalAcceleration(gravitationalAcceleration).build();
+
+        fall = new ArrayList<>();
         generateTerrain();
+        updatePolycollider();
     }
 
     private void generateTerrain() {
@@ -68,13 +90,19 @@ public final class TerrainImpl implements Terrain {
 
     @Override
     public boolean isStationary() {
-        // TODO Auto-generated method stub
-        return false;
+        return this.fall.isEmpty();
     }
 
     @Override
     public Polycollider2D getPolycollider() {
         return this.poly;
+    }
+
+    private void updatePolycollider() {
+        final List<Vector2D> t = new LinkedList<>(surface);
+        t.add(0, new Vector2D(NEGATIVE_INFINITY, 0));
+        t.add(new Vector2D(POSITIVE_INFINITY, surface.get(surface.size() - 1).getY()));
+        poly = new Polycollider2DImpl(t);
     }
 
     @Override
@@ -93,12 +121,58 @@ public final class TerrainImpl implements Terrain {
 
     @Override
     public void explode(final List<Explosion> explosions) {
+        polyUpdated = false;
         explosions.forEach(ex -> {
             terrain = terrain.stream().filter(v -> !checkExplosionRadius(v, ex.getPosition(), ex.getBlastRadius())
                     || Double.compare(v.getY(), 0) == 0).collect(Collectors.toList());
+            allFallingPoints = allFallingPoints.stream()
+                    .filter(v -> !checkExplosionRadius(v, ex.getPosition(), ex.getBlastRadius()))
+                    .collect(Collectors.toList());
+
+            final List<Vector2D> pointsOverExp = getPointsOverExplosion(ex.getPosition(), ex.getBlastRadius());
+            allFallingPoints.addAll(pointsOverExp);
+            terrain.removeAll(pointsOverExp);
             updateSurface(ex.getPosition().getX() - ex.getBlastRadius(), ex.getPosition().getX() + ex.getBlastRadius());
+
+            final int xi = pointsOverExp.stream().map(v -> v.getX()).mapToInt(Double::intValue).distinct().min()
+                    .orElse((int) -1.0);
+            System.out.println("xi: " + xi);
+            System.out.println("position - blastradius: " + (ex.getPosition().getX() - ex.getBlastRadius()));
+            final int xf = pointsOverExp.stream().map(v -> v.getX()).mapToInt(Double::intValue).distinct().max()
+                    .orElse((int) -1.0);
+            System.out.println("xf: " + xf);
+            System.out.println("position - blastradius: " + (ex.getPosition().getX() + ex.getBlastRadius()));
+            if (xi != -1 && xi <= ex.getPosition().getX() - ex.getBlastRadius() + sampling) {
+                // System.out.println("add xi");
+                surface.add(surface.indexOf(surface.stream().filter(v -> v.getX() == xi).findFirst().get()),
+                        getVector2DWhitMaxY(pointsOverExp, xi));
+            }
+            if (xf != -1 && xf >= ex.getPosition().getX() + ex.getBlastRadius() - sampling) {
+                // System.out.println("add xf");
+                surface.add(surface.indexOf(surface.stream().filter(v -> v.getX() == xf).findFirst().get()) + 1,
+                        getVector2DWhitMaxY(pointsOverExp, xf));
+            }
         });
 
+        if (!allFallingPoints.isEmpty()) {
+            final List<Vector2D> temp = new ArrayList<>();
+            // System.out.println("FALLING POINT: " + allFallingPoints);
+            for (final Double x : allFallingPoints.stream().map(v -> v.getX()).distinct()
+                    .collect(Collectors.toList())) {
+                if (allFallingPoints.stream().anyMatch(v -> Double.compare(v.getX(), x + sampling) == 0)) {
+                    temp.addAll(consecutivePoints(allFallingPoints, x));
+                } else {
+                    temp.addAll(consecutivePoints(allFallingPoints, x));
+                    fall.add(new FallingTerrainChunkImpl(temp, env, sampling));
+                    temp.clear();
+                }
+            }
+            allFallingPoints.clear();
+        }
+    }
+
+    private List<Vector2D> consecutivePoints(final List<Vector2D> l, final double x) {
+        return l.stream().filter(v -> Double.compare(v.getX(), x) == 0).collect(Collectors.toList());
     }
 
     private boolean checkExplosionRadius(final Vector2D p, final Vector2D collisionPoint,
@@ -106,6 +180,13 @@ public final class TerrainImpl implements Terrain {
         return Math.pow(p.getX() - collisionPoint.getX(), 2) + Math.pow(p.getY() - collisionPoint.getY(), 2) <= Math
                 .pow(explosionRadius, 2);
 
+    }
+
+    private List<Vector2D> getPointsOverExplosion(final Vector2D collisionPoint, final double explosionRadius) {
+        return terrain.stream()
+                .filter(v -> v.getX() >= collisionPoint.getX() - explosionRadius
+                        && v.getX() <= collisionPoint.getX() + explosionRadius && v.getY() >= collisionPoint.getY())
+                .collect(Collectors.toList());
     }
 
     private void updateSurface(final double xIn, final double xFin) {
@@ -125,9 +206,13 @@ public final class TerrainImpl implements Terrain {
 
     @Override
     public List<List<Vector2D>> getOutlinesPoints() {
-        final List<List<Vector2D>> outlines = new ArrayList<>();
-        outlines.add(getSurfacePoints());
-        return outlines;
+        final List<List<Vector2D>> o = getChunksPoints();
+        o.add(getSurfacePoints());
+        return Collections.unmodifiableList(o);
+    }
+
+    private List<List<Vector2D>> getChunksPoints() {
+        return fall.stream().map(f -> f.getOutlinePoints()).collect(Collectors.toList());
     }
 
 }
