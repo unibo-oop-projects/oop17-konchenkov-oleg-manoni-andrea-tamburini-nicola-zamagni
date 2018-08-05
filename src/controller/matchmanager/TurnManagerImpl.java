@@ -5,8 +5,6 @@ import java.util.function.Function;
 import java.util.stream.Collectors;
 import java.util.stream.IntStream;
 
-
-
 import javafx.animation.AnimationTimer;
 import model.Model;
 import model.explosion.Explosion;
@@ -26,12 +24,25 @@ public final class TurnManagerImpl implements TurnManager {
     private static final double COR_TANK_VS_TERRAIN = 0.0;
     private static final double EXPLOSION_TIME = 2.0;
     private static final int PROJECTILE_INDEX = 0;
-    private View view;
-    private Model model;
+    private final View view;
+    private final Model model;
     private GameManager gameManager;
     private Status status = Status.PHASE0;
     private boolean turnStarted;
     private AnimationTimer loopTimer;
+
+    /**
+     *
+     * @param view
+     *            view
+     * @param model
+     *            model
+     */
+    public TurnManagerImpl(final View view, final Model model) {
+        super();
+        this.view = view;
+        this.model = model;
+    }
 
     @Override
     public void start() {
@@ -61,7 +72,7 @@ public final class TurnManagerImpl implements TurnManager {
                                     new ExplosionImpl(tank.getPosition(), tank.getExplosionRadius(), EXPLOSION_TIME));
                         }
                     });
-                    /* check collision projectile vs terrain  */
+                    /* check collision projectile vs terrain */
                     if (model.getFlyingProjectiles().get(PROJECTILE_INDEX)
                             .checkAnyFragmentCollision(model.getTerrain().getPolycollider())) {
                         model.getFlyingProjectiles().get(PROJECTILE_INDEX).collide(model.getTerrain().getPolycollider(),
@@ -101,7 +112,7 @@ public final class TurnManagerImpl implements TurnManager {
                      * terrain models
                      */
                     if (model.getLandingExplosion().stream().allMatch(e -> e.isApexTime(TIME_STEP))) {
-                        //TODO Terrain Explosion
+                        model.getTerrain().explode(model.getLandingExplosion());
                     }
                     view.getRenderer().renderTerrain(model.getTerrain());
                     view.getRenderer().renderTankList(getAlivePlayersTank());
@@ -119,8 +130,8 @@ public final class TurnManagerImpl implements TurnManager {
                      */
                     model.getTankExplosion().forEach(e -> {
                         e.update(TIME_STEP);
-                        if (model.getTankExplosion().stream().allMatch(ex -> ex.isApexTime(TIME_STEP))){
-                          //TODO Terrain Explosion
+                        if (model.getTankExplosion().stream().allMatch(ex -> ex.isApexTime(TIME_STEP))) {
+                            model.getTerrain().explode(model.getTankExplosion());
                         }
                     });
                     view.getRenderer().renderTerrain(model.getTerrain());
@@ -171,6 +182,9 @@ public final class TurnManagerImpl implements TurnManager {
                                     COR_TANK_VS_TERRAIN));
 
                     if (model.getPlayers().stream().map(p -> p.getTank()).allMatch(tank -> tank.isStationary())) {
+                        model.getPlayers().stream().map(p -> p.getTank()).collect(Collectors.toList()).forEach(t -> {
+                            gameManager.randomizeAngleIfProhibited();
+                        });
                         status = Status.PHASE6;
                     }
                     view.getRenderer().clearScreen();
@@ -195,47 +209,6 @@ public final class TurnManagerImpl implements TurnManager {
     }
 
     @Override
-    public void setModel(final Model model) {
-        this.model = model;
-
-    }
-
-    @Override
-    public void setView(final View view) {
-        this.view = view;
-    }
-
-    @Override
-    public void setGameManager(final GameManager gameManager) {
-        this.gameManager = gameManager;
-
-    }
-
-    private List<Tank> getMissedTank() {
-        return model.getPlayers().stream().filter(p -> p.isAlive()).map(p -> p.getTank()).filter(t -> !t.isDestroyed())
-                .collect(Collectors.toList());
-
-    }
-
-    private List<Tank> getHittedTank() {
-        return model.getPlayers().stream().filter(p -> p.isAlive()).map(p -> p.getTank()).filter(t -> t.isDestroyed())
-                .collect(Collectors.toList());
-    }
-
-    private List<Explosion> getExplosionApexNotReached() {
-        return model.getTankExplosion().stream().filter(e -> !e.isApexReached()).collect(Collectors.toList());
-    }
-
-    private List<Tank> getAlivePlayersTank() {
-        return model.getPlayers().stream().filter(p -> p.isAlive()).map(p -> p.getTank()).collect(Collectors.toList());
-    }
-
-    enum Status {
-        PHASE0, PHASE1, PHASE2, PHASE3, PHASE4, PHASE5, PHASE6, PHASE7, PHASE8, PHASE9;
-
-    }
-
-    @Override
     public boolean isTurnStarted() {
         return turnStarted;
     }
@@ -243,6 +216,56 @@ public final class TurnManagerImpl implements TurnManager {
     @Override
     public void stop() {
         loopTimer.stop();
+    }
+
+    @Override
+    public void setGameLoop(final GameManager gameManager) {
+        this.gameManager = gameManager;
+    }
+
+    /**
+     *
+     * @return list of missed tanks.
+     */
+    private List<Tank> getMissedTank() {
+        return model.getPlayers().stream().filter(p -> p.isAlive()).map(p -> p.getTank()).filter(t -> !t.isDestroyed())
+                .collect(Collectors.toList());
+
+    }
+
+    /**
+     *
+     * @return list of hitted tanks.
+     */
+    private List<Tank> getHittedTank() {
+        return model.getPlayers().stream().filter(p -> p.isAlive()).map(p -> p.getTank()).filter(t -> t.isDestroyed())
+                .collect(Collectors.toList());
+    }
+
+    /**
+     *
+     * @return list of explosion that hasn't reached the explosion apex.
+     */
+    private List<Explosion> getExplosionApexNotReached() {
+        return model.getTankExplosion().stream().filter(e -> !e.isApexReached()).collect(Collectors.toList());
+    }
+
+    /**
+     *
+     * @return list of alive tanks
+     */
+    private List<Tank> getAlivePlayersTank() {
+        return model.getPlayers().stream().filter(p -> p.isAlive()).map(p -> p.getTank()).collect(Collectors.toList());
+    }
+
+    /**
+     *
+     * @author Oleg
+     *
+     */
+    enum Status {
+        PHASE0, PHASE1, PHASE2, PHASE3, PHASE4, PHASE5, PHASE6, PHASE7, PHASE8, PHASE9;
+
     }
 
 }
