@@ -229,7 +229,7 @@ public class GameController extends AbstractController {
         final double maxspeed = mainController.getMaxFluidSpeed();
         final int speed = maxspeed > 0 ? (int) Math.round(currentSpeed / maxspeed * 100.0) : 0;
         ((Label) getNodeNested(mainController, "lblName", "paneUp")).setText(player.getName());
-        ((Label) getNodeNested(mainController, "lblName", "paneUp")).setTextFill(player.getColor());
+        ((Label) getNodeNested(mainController, "lblName", "paneUp")).setTextFill(player.getTank().getColor());
 
         ((Label) getNodeNested(mainController, "lblWind", "paneUp"))
                 .setText(String.valueOf(Math.abs(speed) + "% " + (speed < 0 ? "\u25c0" : speed > 0 ? "\u25b6" : "")));

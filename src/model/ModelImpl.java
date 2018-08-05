@@ -13,11 +13,10 @@ import model.terrain.Terrain;
 
 /**
  *
- * @author Author
+ * @author Oleg
  *
  */
 public final class ModelImpl implements Model {
-    // TODO add tank explosions
     private final Environment enviroment;
     private final Terrain terrain;
     private final List<Player> players;

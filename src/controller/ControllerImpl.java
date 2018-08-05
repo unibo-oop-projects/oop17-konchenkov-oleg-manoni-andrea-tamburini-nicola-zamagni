@@ -50,11 +50,28 @@ public final class ControllerImpl implements Controller {
         case START_GAME:
 
             break;
+
         case START_DEMO:
+
+            break;
+        case SET_PROJECTILE_ELEVATION_ANGLE:
+
+            break;
+
+        case SET_COMBO_INVENTORY:
+
+            break;
+
+        case SET_POWER_AND_ANGLE_OF_SLIDER:
+
+            break;
+
+        case SET_SELECTED_PROJECTYLE:
 
             break;
 
         case SHOOT_PROJECTILE:
+
             break;
 
         case GAMEOVER:
@@ -62,9 +79,11 @@ public final class ControllerImpl implements Controller {
             break;
 
         case STOP:
+
             break;
 
         case EXIT:
+
             break;
 
         default:

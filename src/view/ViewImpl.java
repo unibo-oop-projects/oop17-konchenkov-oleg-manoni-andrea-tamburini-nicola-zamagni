@@ -17,13 +17,13 @@ public final class ViewImpl implements View {
 
     /**
      * Constructor.
-     * 
+     *
      * @param controller
      *            controller
      */
     public ViewImpl(final Controller controller) {
         this.controller = controller;
-        this.sceneMainController = new SceneMainController();
+        sceneMainController = new SceneMainController();
     }
 
     @Override
@@ -43,4 +43,8 @@ public final class ViewImpl implements View {
         }
     }
 
+    @Override
+    public SceneMainController getSceneMainController() {
+        return sceneMainController;
+    }
 }

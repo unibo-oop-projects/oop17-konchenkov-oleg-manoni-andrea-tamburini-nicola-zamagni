@@ -1,28 +1,11 @@
 package controller.matchmanager;
 
-import controller.Controller;
-import model.Model;
-import view.View;
-
 /**
  *
  * @author Oleg
  *
  */
 public interface GameManager {
-    /**
-     *
-     * @return current turn
-     */
-    int getTurn();
-
-    /**
-     *
-     * @param controller
-     *            controller
-     *
-     */
-    void setController(Controller controller);
 
     /**
      * Starts turn management that in each turn calls turn loop.
@@ -30,22 +13,37 @@ public interface GameManager {
     void startNewTurn();
 
     /**
-     * Stop game.
+     * tanks fall at the beginning of a match.
      */
-    void stopLoop();
+    void tankFall();
 
     /**
-     * If there are no alive players the game end with no winner,
-     *  if there is one player alive he's the winner.
+     * sets turret angle and render it.
+     */
+    void turretAngle();
+
+    /**
+     * checks if the current angle of tanks turret is prohibited and sets a random
+     * one.
+     */
+    void randomizeAngleIfProhibited();
+
+    /**
+     *
+     * @return current turn
+     */
+    int getTurn();
+
+    /**
+     * If there are no alive players the game end with no winner, if there is one
+     * player alive he's the winner.
      */
     void isGameEnded();
 
     /**
-     *
-     * @param model
-     *            model
+     * Stop game.
      */
-    void setModel(Model model);
+    void stopLoop();
 
     /**
      *
@@ -54,14 +52,4 @@ public interface GameManager {
      */
     void setTurnLoop(TurnManager turnManager);
 
-    /**
-     *
-     * @param view
-     *            view
-     */
-    void setView(View view);
-    /**
-     * tanks fall at the beginning of a match.
-     */
-    void tankFall();
 }
