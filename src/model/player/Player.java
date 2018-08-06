@@ -2,7 +2,6 @@ package model.player;
 
 import java.util.List;
 
-import javafx.scene.paint.Color;
 import javafx.util.Pair;
 import model.projectile.ProjectileType;
 import model.tank.Tank;
@@ -14,10 +13,11 @@ import model.tank.Tank;
  */
 public interface Player {
     /**
-    *
-    * @return tank
-    */
+     *
+     * @return tank
+     */
     Tank getTank();
+
     /**
      *
      * @return name

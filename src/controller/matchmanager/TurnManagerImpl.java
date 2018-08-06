@@ -219,7 +219,7 @@ public final class TurnManagerImpl implements TurnManager {
     }
 
     @Override
-    public void setGameLoop(final GameManager gameManager) {
+    public void setGameManger(final GameManager gameManager) {
         this.gameManager = gameManager;
     }
 

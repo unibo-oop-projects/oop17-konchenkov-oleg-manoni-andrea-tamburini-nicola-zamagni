@@ -50,6 +50,6 @@ public interface GameManager {
      * @param turnManager
      *            turn manager
      */
-    void setTurnLoop(TurnManager turnManager);
+    void setTurnManager(TurnManager turnManager);
 
 }

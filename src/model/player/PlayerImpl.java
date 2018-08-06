@@ -1,7 +1,6 @@
 package model.player;
 
 import java.util.List;
-import java.util.Random;
 import java.util.stream.Collectors;
 
 import javafx.scene.paint.Color;
@@ -22,8 +21,6 @@ public final class PlayerImpl implements Player {
     private int ranking;
     private final List<Pair<ProjectileType, Integer>> inventory;
     private boolean alive;
-    private final Color color;
-    private double lastShootPower;
     private final Tank tank;
 
     /**
@@ -38,19 +35,18 @@ public final class PlayerImpl implements Player {
      *            color
      *
      */
-    public PlayerImpl(final String name, final Tank tank, final List<Pair<ProjectileType, Integer>> inventory, final Color color) {
+    public PlayerImpl(final String name, final Tank tank, final List<Pair<ProjectileType, Integer>> inventory,
+            final Color color) {
         super();
         this.name = name;
-        this.tank = tank; //TODO use copyconstructor
+        this.tank = tank; // TODO use copyconstructor
         kill = 0;
         score = 0;
         ranking = 0;
         this.inventory = inventory.stream().collect(Collectors.toList());
-        this.color = new Color(color.getRed(), color.getGreen(), color.getBlue(), color.getOpacity());
         alive = true;
-
-        lastShootPower = new Random().nextInt(100);
     }
+
     @Override
     public Tank getTank() {
         return tank;
