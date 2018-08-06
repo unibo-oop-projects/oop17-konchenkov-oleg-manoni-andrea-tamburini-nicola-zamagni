@@ -7,14 +7,17 @@
 	<classpathentry kind="lib" path="lib/commons-math3-3.6.1-sources.jar"/>
 	<classpathentry kind="lib" path="lib/commons-math3-3.6.1.jar"/>
 	<classpathentry kind="src" path="src"/>
-	<classpathentry excluding="background/|buttons/menu/|buttons/|FXML/|JSON/|buttons/menu/options/|buttons/newgame/" kind="src" path="res"/>
-	<classpathentry kind="src" path="res/background"/>
+	<classpathentry excluding="background/|buttons/menu/|buttons/|FXML/|JSON/|buttons/menu/options/|buttons/newgame/|background/game/|buttons/game/|buttons/game/|sound/" kind="src" path="res"/>
+	<classpathentry excluding="game/" kind="src" path="res/background"/>
 	<classpathentry excluding="options/" kind="src" path="res/buttons/menu"/>
-	<classpathentry excluding="menu/|menu/options/|newgame/" kind="src" path="res/buttons"/>
+	<classpathentry excluding="menu/|menu/options/|newgame/|game/|game/" kind="src" path="res/buttons"/>
 	<classpathentry kind="src" path="res/FXML"/>
 	<classpathentry kind="src" path="res/JSON"/>
 	<classpathentry kind="src" path="res/buttons/menu/options"/>
 	<classpathentry kind="src" path="res/buttons/newgame"/>
+	<classpathentry kind="src" path="res/background/game"/>
+	<classpathentry kind="src" path="res/buttons/game"/>
+	<classpathentry kind="src" path="res/sound"/>
 	<classpathentry kind="lib" path="lib/java-json.jar"/>
 	<classpathentry kind="output" path="bin"/>
 </classpath>

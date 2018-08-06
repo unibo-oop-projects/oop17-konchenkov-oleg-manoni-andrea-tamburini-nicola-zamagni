@@ -1,5 +1,6 @@
 package view.scene;
 
+import java.io.File;
 import java.util.List;
 
 import controller.Controller;
@@ -10,6 +11,8 @@ import javafx.scene.control.Button;
 import javafx.scene.control.ComboBox;
 import javafx.scene.control.Label;
 import javafx.scene.control.Slider;
+import javafx.scene.image.Image;
+import javafx.scene.image.ImageView;
 import javafx.scene.input.KeyEvent;
 import javafx.scene.input.MouseEvent;
 import javafx.scene.shape.Rectangle;
@@ -17,7 +20,7 @@ import model.player.Player;
 import model.projectile.ProjectileType;
 
 /**
- * 
+ *
  * @author Andrea Manoni
  *
  */
@@ -34,6 +37,7 @@ public class GameController extends AbstractController {
     private Button btnShoot;
     @FXML
     private ComboBox<ProjectileType> comboInventory;
+    private ImageView shootButton;
     @FXML
     private Label lblWind;
     private boolean disable = false;
@@ -59,8 +63,10 @@ public class GameController extends AbstractController {
         angleValue = STARTINGANGLEVALUE;
         powerValue = STARTINPOWERVALUE;
         rectButtons = (Rectangle) getNode(mainController, "rectButtons");
+        shootButton = (ImageView) getNodeNested(mainController, "shootButton", "paneTot");
         setListener();
         setKeyboardListener();
+        setImages();
     }
 
     private void actionShoot() {
@@ -197,15 +203,6 @@ public class GameController extends AbstractController {
         balanceLabelPower();
     }
 
-    private void disableNodes() {
-        angleSlider.setDisable(true);
-        powerSlider.setDisable(true);
-        comboInventory.setDisable(true);
-        btnShoot.setDisable(true);
-        disable = true;
-
-    }
-
     /**
      * Enables certain nodes.
      */
@@ -240,10 +237,12 @@ public class GameController extends AbstractController {
         angleSlider.addEventFilter(MouseEvent.MOUSE_DRAGGED, e -> {
             changedAngleMouse();
             rectButtons.requestFocus();
+            controller.update(GameStatus.SET_PROJECTILE_ELEVATION_ANGLE);
         });
         angleSlider.addEventFilter(MouseEvent.MOUSE_CLICKED, e -> {
             changedAngleMouse();
             rectButtons.requestFocus();
+            controller.update(GameStatus.SET_PROJECTILE_ELEVATION_ANGLE);
         });
         powerSlider.addEventFilter(MouseEvent.MOUSE_DRAGGED, e -> {
             changedPowerMouse();
@@ -254,6 +253,10 @@ public class GameController extends AbstractController {
             rectButtons.requestFocus();
         });
         btnShoot.addEventFilter(MouseEvent.MOUSE_CLICKED, e -> actionShoot());
+        btnShoot.addEventFilter(MouseEvent.MOUSE_ENTERED,
+                e -> shootButton.setImage(new Image(File.separator + "game_fire_on.png")));
+        btnShoot.addEventFilter(MouseEvent.MOUSE_EXITED,
+                e -> shootButton.setImage(new Image(File.separator + "game_fire_off.png")));
     }
 
     private void setKeyboardListener() {
@@ -274,10 +277,12 @@ public class GameController extends AbstractController {
                 case LEFT:
                     angleSlider.requestFocus();
                     changedAngleKey(INCREMENT);
+                    controller.update(GameStatus.SET_PROJECTILE_ELEVATION_ANGLE);
                     break;
                 case RIGHT:
                     angleSlider.requestFocus();
                     changedAngleKey(DECREMENT);
+                    controller.update(GameStatus.SET_PROJECTILE_ELEVATION_ANGLE);
                     break;
                 case SPACE:
                     btnShoot.requestFocus();
@@ -288,6 +293,10 @@ public class GameController extends AbstractController {
                 }
             }
         });
+    }
+
+    private void setImages() {
+        shootButton.setImage(new Image(File.separator + "game_fire_off.png"));
     }
 
     /**

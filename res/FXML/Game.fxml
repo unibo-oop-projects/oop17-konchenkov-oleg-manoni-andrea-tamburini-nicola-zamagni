@@ -8,6 +8,8 @@
 <?import javafx.scene.effect.Light.Distant?>
 <?import javafx.scene.effect.Lighting?>
 <?import javafx.scene.effect.Shadow?>
+<?import javafx.scene.image.Image?>
+<?import javafx.scene.image.ImageView?>
 <?import javafx.scene.layout.AnchorPane?>
 <?import javafx.scene.layout.Pane?>
 <?import javafx.scene.shape.Rectangle?>
@@ -15,28 +17,28 @@
 
 <AnchorPane maxHeight="768.0" maxWidth="1024.0" minHeight="768.0" minWidth="1024.0" prefHeight="768.0" prefWidth="1024.0" xmlns="http://javafx.com/javafx/9.0.1" xmlns:fx="http://javafx.com/fxml/1">
    <children>
-      <Canvas fx:id="canvasGame" height="610.0" layoutX="-6.0" layoutY="50.0" width="1024.0" />
       <Rectangle fx:id="rectButtons" arcHeight="5.0" arcWidth="5.0" height="108.0" layoutY="660.0" opacity="0.75" stroke="BLACK" strokeType="INSIDE" width="1024.0" />
+      <Canvas fx:id="canvasGame" height="610.0" layoutX="-6.0" layoutY="50.0" width="1024.0" />
       <Pane fx:id="paneTot" blendMode="SRC_ATOP" layoutY="660.0" maxHeight="108.0" maxWidth="1024.0" minHeight="108.0" minWidth="920.0" prefHeight="108.0" prefWidth="1024.0">
          <children>
             <Slider fx:id="angleSlider" blockIncrement="1.0" focusTraversable="false" layoutX="14.0" layoutY="22.0" majorTickUnit="30.0" max="180.0" minorTickCount="30" nodeOrientation="RIGHT_TO_LEFT" prefHeight="31.0" prefWidth="413.0" snapToTicks="true" />
-            <Label layoutX="162.0" layoutY="65.0" text="Angle" textFill="WHITE">
+            <Label layoutX="162.0" layoutY="65.0" text="Angle">
                <font>
                   <Font size="15.0" />
                </font>
             </Label>
-            <Label fx:id="lblAngleChange" layoutX="262.0" layoutY="65.0" text="0" textFill="WHITE">
+            <Label fx:id="lblAngleChange" layoutX="262.0" layoutY="65.0" text="0">
                <font>
                   <Font size="15.0" />
                </font>
             </Label>
             <Slider fx:id="powerSlider" blockIncrement="1.0" focusTraversable="false" layoutX="597.0" layoutY="22.0" majorTickUnit="20.0" minorTickCount="20" prefHeight="31.0" prefWidth="413.0" snapToTicks="true" />
-            <Label layoutX="744.0" layoutY="65.0" text="Power" textFill="WHITE">
+            <Label layoutX="744.0" layoutY="65.0" text="Power">
                <font>
                   <Font size="15.0" />
                </font>
             </Label>
-            <Label fx:id="lblPowerChange" layoutX="847.0" layoutY="65.0" text="0" textFill="WHITE">
+            <Label fx:id="lblPowerChange" layoutX="847.0" layoutY="65.0" text="0">
                <font>
                   <Font size="15.0" />
                </font>
@@ -53,6 +55,11 @@
                   </Lighting>
                </effect>
             </Button>
+            <ImageView fx:id="shootButton" fitHeight="62.0" fitWidth="113.0" layoutX="456.0" layoutY="21.0" mouseTransparent="true" pickOnBounds="true" preserveRatio="true">
+               <image>
+                  <Image url="@../../../scorchalfa/res/buttons/shootoff.png" />
+               </image>
+            </ImageView>
          </children>
       </Pane>
       <Pane fx:id="paneUp">

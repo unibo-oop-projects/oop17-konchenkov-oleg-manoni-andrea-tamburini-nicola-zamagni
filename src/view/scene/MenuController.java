@@ -86,9 +86,11 @@ public class MenuController extends AbstractController {
     @FXML
     private ComboBox<String> optionCombo;
 
-    private Slider audioSlider;
+    private Slider soundSlider;
+    private Slider musicSlider;
 
-    private Label lblChaAud;
+    private Label lblChangeSound;
+    private Label lblChangeMusic;
 
     /**
      *
@@ -115,8 +117,10 @@ public class MenuController extends AbstractController {
         demo = (Button) getNodeNested(mainController, "Demo", "paneTot");
         saveOption = (Button) getNodeNested(mainController, "SaveOption", "paneTot");
         quitOption = (Button) getNodeNested(mainController, "QuitOption", "paneTot");
-        lblChaAud = (Label) getNodeNested(mainController, "lblChangeAudio", "paneTot");
-        audioSlider = (Slider) getNodeNested(mainController, "audioSlider", "paneTot");
+        lblChangeSound = (Label) getNodeNested(mainController, "lblChangeSound", "paneTot");
+        lblChangeMusic = (Label) getNodeNested(mainController, "lblChangeMusic", "paneTot");
+        musicSlider = (Slider) getNodeNested(mainController, "musicSlider", "paneTot");
+        soundSlider = (Slider) getNodeNested(mainController, "soundSlider", "paneTot");
 
         setVisibleList();
         setImages();
@@ -125,15 +129,19 @@ public class MenuController extends AbstractController {
 
     private void setVisibleList() {
 
-        visibleList.add(getNodeNested(mainController, "cont1", "paneTot"));
-        visibleList.add(getNodeNested(mainController, "cont2", "paneTot"));
-        visibleList.add(getNodeNested(mainController, "cont3", "paneTot"));
+        visibleList.add(getNodeNested(mainController, "optionRect", "paneTot"));
+        visibleList.add(getNodeNested(mainController, "resolutionRect", "paneTot"));
+        visibleList.add(getNodeNested(mainController, "musicRect", "paneTot"));
+        visibleList.add(getNodeNested(mainController, "soundRect", "paneTot"));
 
         visibleList.add(getNodeNested(mainController, "lblRes", "paneTot"));
-        visibleList.add(getNodeNested(mainController, "lblAud", "paneTot"));
-        visibleList.add(lblChaAud);
+        visibleList.add(getNodeNested(mainController, "lblMusic", "paneTot"));
+        visibleList.add(getNodeNested(mainController, "lblSound", "paneTot"));
+        visibleList.add(lblChangeSound);
+        visibleList.add(lblChangeMusic);
         visibleList.add(optionCombo);
-        visibleList.add(audioSlider);
+        visibleList.add(soundSlider);
+        visibleList.add(musicSlider);
         visibleList.add(saveOption);
         visibleList.add(quitOption);
         visibleList.add(saveOptionButton);
@@ -203,18 +211,29 @@ public class MenuController extends AbstractController {
         quitOption.addEventFilter(MouseEvent.MOUSE_ENTERED, e -> quitOptionButton.setImage(quitoptionon));
         quitOption.addEventFilter(MouseEvent.MOUSE_EXITED, e -> quitOptionButton.setImage(quitoptionoff));
 
-        audioSlider.addEventFilter(MouseEvent.ANY, e -> {
-            changedAudio();
+        musicSlider.addEventFilter(MouseEvent.ANY, e -> {
+            changedMusic();
         });
-        audioSlider.addEventFilter(KeyEvent.ANY, e -> {
-            changedAudio();
+        musicSlider.addEventFilter(KeyEvent.ANY, e -> {
+            changedMusic();
+        });
+        soundSlider.addEventFilter(MouseEvent.ANY, e -> {
+            changedSound();
+        });
+        soundSlider.addEventFilter(KeyEvent.ANY, e -> {
+            changedSound();
         });
 
     }
 
     @FXML
-    private void changedAudio() {
-        lblChaAud.setText(String.valueOf(Double.valueOf(Math.floor(audioSlider.getValue())).intValue()));
+    private void changedMusic() {
+        lblChangeMusic.setText(String.valueOf((int) Math.floor(musicSlider.getValue())));
+    }
+
+    @FXML
+    private void changedSound() {
+        lblChangeSound.setText(String.valueOf(((int) Math.floor(soundSlider.getValue()))));
     }
 
     @FXML
@@ -224,6 +243,7 @@ public class MenuController extends AbstractController {
 
     @FXML
     private void actionDemo() {
+        mainController.sceneDemo();
     }
 
     @FXML
@@ -238,8 +258,10 @@ public class MenuController extends AbstractController {
         optionCombo.getSelectionModel().select(mainController.getResolution().getName());
         ((Rectangle) getNode(mainController, "screenBackGround")).setVisible(true);
         ((CheckBox) getNodeNested(mainController, "checkFull", "paneTot")).setSelected(mainController.isFullScreen());
-        lblChaAud.setText(String.valueOf(Double.valueOf(Math.floor(audioSlider.getValue()))));
-
+        musicSlider.setValue(mainController.getSoundManager().getMusicVolume() * 100);
+        soundSlider.setValue(mainController.getSoundManager().getSoundVolume() * 100);
+        lblChangeSound.setText(String.valueOf((int) Math.floor(mainController.getSoundManager().getSoundVolume() * 100)));
+        lblChangeMusic.setText(String.valueOf((int) Math.floor(mainController.getSoundManager().getMusicVolume() * 100)));
     }
 
     @FXML
@@ -250,7 +272,7 @@ public class MenuController extends AbstractController {
         quit.setDisable(false);
         demo.setDisable(false);
         mainController.changeOptions(optionCombo.getSelectionModel().getSelectedItem(),
-                ((CheckBox) getNodeNested(mainController, "checkFull", "paneTot")).isSelected() ? true : false);
+                ((CheckBox) getNodeNested(mainController, "checkFull", "paneTot")).isSelected() ? true : false, Math.floor(musicSlider.getValue()), Math.floor(soundSlider.getValue()));
     }
 
     @FXML

@@ -11,6 +11,7 @@ import java.util.stream.IntStream;
 import org.apache.commons.math3.geometry.euclidean.twod.Vector2D;
 
 import controller.Controller;
+import controller.GameStatus;
 import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
 import javafx.fxml.FXML;
@@ -32,7 +33,6 @@ import javafx.util.Pair;
 import model.battlefield.BattlefieldComponent;
 import model.battlefield.Fluid;
 import model.battlefield.Location;
-import view.scene.ColorType;
 
 /**
  *
@@ -44,8 +44,6 @@ import view.scene.ColorType;
 public class NewGameController extends AbstractController {
 
     private SceneMainController mainController;
-    private Controller controller;
-    
     private Vector2D gravitySelected;
     private double densitySelected = 0;
 
@@ -55,7 +53,6 @@ public class NewGameController extends AbstractController {
     private Color terrainColor;
     private double maxFluidSpeed = 0;
     private String backgroundImage;
-
 
     private final List<ColorType> colorList = new ArrayList<>();
     private ObservableList<ColorType> colorObsList;
@@ -75,7 +72,7 @@ public class NewGameController extends AbstractController {
     private List<BattlefieldComponent> locationList;
     private final ObservableList<String> comboLocationList = FXCollections.observableArrayList();
     private ObservableList<String> comboFluidList;
-
+    
     @FXML
     private ComboBox<ColorType> combo1;
     @FXML
@@ -114,6 +111,7 @@ public class NewGameController extends AbstractController {
     private Button buttonStart;
 
     private Button buttonQuit;
+    private Controller controller;
 
     @Override
     public final void setMainApp(final SceneMainController mainController) {
@@ -571,6 +569,7 @@ public class NewGameController extends AbstractController {
         lessImageList.forEach(l -> l.setImage(new Image(File.separator + "newgame_minus_off.png")));
         tickList.forEach(t -> t.setImage(new Image(File.separator + "tick.png")));
     }
+
     @FXML
     private void actionStart() {
         final Random rnd = new Random();
@@ -615,10 +614,9 @@ public class NewGameController extends AbstractController {
             playersList.add(new Pair<>(textList.get(tickList.indexOf(t)).getText(), color));
 
         });
-        mainController.setSceneOn("Game.fxml");
         mainController.sceneGame();
-
     }
+
     @FXML
     private void actionQuit() {
         mainController.sceneMenu();
@@ -634,7 +632,7 @@ public class NewGameController extends AbstractController {
     }
 
     /**
-     * 
+     *
      * @return maxFluidSpeed
      */
     public double getMaxFluidSpeed() {
@@ -669,14 +667,15 @@ public class NewGameController extends AbstractController {
     }
 
     /**
-     * 
+     *
      * @return terrainColor
      */
     public Color getTerrainColor() {
         return terrainColor;
     }
+
     /**
-     * 
+     *
      * @return backgroundImage
      */
     public String getBackgroundImage() {
@@ -691,14 +690,14 @@ public class NewGameController extends AbstractController {
     public List<Pair<String, Color>> getPlayersList() {
         return playersList;
     }
-    
+
     /**
-    *
-    * @param controller
-    *            controller
-    */
-   public void setController(final Controller controller) {
-       this.controller = controller;
-   }
+     *
+     * @param controller
+     *            controller
+     */
+    public void setController(final Controller controller) {
+        this.controller = controller;
+    }
 
 }
