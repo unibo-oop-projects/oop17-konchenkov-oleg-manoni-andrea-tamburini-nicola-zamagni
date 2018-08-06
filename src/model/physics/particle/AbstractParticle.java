@@ -186,6 +186,9 @@ public abstract class AbstractParticle implements Particle {
         return shape;
     }
 
+    @Override
+    public abstract void update(double timeStep) throws IllegalArgumentException;
+
     /* Function to minimize */
     private double getDistanceFromCollider(final Polycollider2D polycollider2D, final double time) {
         /* create a copy of the particle back in time of a timeStep */
