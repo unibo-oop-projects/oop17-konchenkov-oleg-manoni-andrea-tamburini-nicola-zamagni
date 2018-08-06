@@ -28,5 +28,5 @@ public interface TurnManager {
      * @param gameManager
      *            game manager
      */
-    void setGameLoop(GameManager gameManager);
+    void setGameManger(GameManager gameManager);
 }

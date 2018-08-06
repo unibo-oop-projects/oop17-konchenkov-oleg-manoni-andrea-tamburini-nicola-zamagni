@@ -1,6 +1,5 @@
 package view.renderer;
 
-import java.io.File;
 import java.util.List;
 import java.util.stream.IntStream;
 
@@ -25,18 +24,35 @@ import model.terrain.Terrain;
  */
 public final class RendererImpl implements Renderer {
 
-    private Canvas canvas;
-    private Image background;
-    private GraphicsContext g;
-    private double scaleFactor = 1;
-    private double terrainWidth;
-    private Color terrainColor;
+    private final Canvas canvas;
+    private final Image backgroundImage;
+    private final GraphicsContext graphics;
+    private double scaleFactor;
+    private final Color terrainColor;
+
+    /**
+     *
+     * @param canvas
+     *            canvas
+     * @param backgroundImage
+     *            background image
+     * @param terrainColor
+     *            terrain color
+     */
+    public RendererImpl(final Canvas canvas, final Image backgroundImage, final Color terrainColor) {
+        super();
+        this.canvas = canvas;
+        this.backgroundImage = backgroundImage;
+        graphics = canvas.getGraphicsContext2D();
+        scaleFactor = 1;
+        this.terrainColor = terrainColor;
+    }
 
     @Override
     public void clearScreen() {
-        g.clearRect(0, 0, canvas.getWidth(), canvas.getHeight());
+        graphics.clearRect(0, 0, canvas.getWidth(), canvas.getHeight());
         // g.setFill(Color.BLACK);
-        g.drawImage(background, 0, 0, canvas.getWidth(), canvas.getHeight());
+        graphics.drawImage(backgroundImage, 0, 0, canvas.getWidth(), canvas.getHeight());
         // g.fillRect(0, 0, canvas.getWidth(), canvas.getHeight());
     }
 
@@ -46,12 +62,12 @@ public final class RendererImpl implements Renderer {
         final double outlineRadius = 3.0;
 
         IntStream.range(0, projectile.getNumberOfFragment()).forEach(i -> {
-            g.setFill(Color.BLACK);
-            g.fillOval(scaleFactor * (projectile.getPosition().get(i).getX() - outlineRadius),
+            graphics.setFill(Color.BLACK);
+            graphics.fillOval(scaleFactor * (projectile.getPosition().get(i).getX() - outlineRadius),
                     canvas.getHeight() - scaleFactor * projectile.getPosition().get(i).getY() - outlineRadius,
                     2.0 * outlineRadius, 2.0 * outlineRadius);
-            g.setFill(Color.WHITE);
-            g.fillOval(scaleFactor * (projectile.getPosition().get(i).getX() - radius),
+            graphics.setFill(Color.WHITE);
+            graphics.fillOval(scaleFactor * (projectile.getPosition().get(i).getX() - radius),
                     canvas.getHeight() - scaleFactor * projectile.getPosition().get(i).getY() - radius, 2.0 * radius,
                     2.0 * radius);
         });
@@ -64,30 +80,32 @@ public final class RendererImpl implements Renderer {
         final List<Vector2D> points = tank.getOutlinePoints();
 
         /* to draw outline */
-        g.setStroke(outLineColor);
-        g.setLineWidth(tank.getScaleFactor() * 2.0);
-        g.strokeLine(scaleFactor * tank.getTurretPoints().get(0).getX(),
+        graphics.setStroke(outLineColor);
+        graphics.setLineWidth(tank.getScaleFactor() * 2.0);
+        graphics.strokeLine(scaleFactor * tank.getTurretPoints().get(0).getX(),
                 canvas.getHeight() - scaleFactor * tank.getTurretPoints().get(0).getY(),
                 scaleFactor * tank.getTurretPoints().get(1).getX(),
                 canvas.getHeight() - scaleFactor * tank.getTurretPoints().get(1).getY());
 
-        g.setStroke(outLineColor);
-        g.setLineWidth(2.0);
-        g.strokePolygon(points.stream().map(v -> scaleFactor * v.getX()).mapToDouble(Double::doubleValue).toArray(),
+        graphics.setStroke(outLineColor);
+        graphics.setLineWidth(2.0);
+        graphics.strokePolygon(
+                points.stream().map(v -> scaleFactor * v.getX()).mapToDouble(Double::doubleValue).toArray(),
                 points.stream().map(v -> (canvas.getHeight() - scaleFactor * v.getY())).mapToDouble(Double::doubleValue)
                         .toArray(),
                 points.size());
         /* to draw outline */
 
-        g.setFill(tank.getColor());
-        g.fillPolygon(points.stream().map(v -> scaleFactor * v.getX()).mapToDouble(Double::doubleValue).toArray(),
+        graphics.setFill(tank.getColor());
+        graphics.fillPolygon(
+                points.stream().map(v -> scaleFactor * v.getX()).mapToDouble(Double::doubleValue).toArray(),
                 points.stream().map(v -> (canvas.getHeight() - scaleFactor * v.getY())).mapToDouble(Double::doubleValue)
                         .toArray(),
                 points.size());
 
-        g.setStroke(tank.getColor());
-        g.setLineWidth(tank.getScaleFactor());
-        g.strokeLine(scaleFactor * tank.getTurretPoints().get(0).getX(),
+        graphics.setStroke(tank.getColor());
+        graphics.setLineWidth(tank.getScaleFactor());
+        graphics.strokeLine(scaleFactor * tank.getTurretPoints().get(0).getX(),
                 canvas.getHeight() - scaleFactor * tank.getTurretPoints().get(0).getY(),
                 scaleFactor * tank.getTurretPoints().get(1).getX(),
                 canvas.getHeight() - scaleFactor * tank.getTurretPoints().get(1).getY());
@@ -95,9 +113,9 @@ public final class RendererImpl implements Renderer {
 
     @Override
     public void renderPolyline(final List<Vector2D> points) {
-        g.setFill(Color.GREEN);
+        graphics.setFill(Color.GREEN);
         points.forEach(po -> {
-            g.fillOval(po.getX(), canvas.getHeight() - po.getY(), 2, 2);
+            graphics.fillOval(po.getX(), canvas.getHeight() - po.getY(), 2, 2);
         });
     }
 
@@ -105,11 +123,11 @@ public final class RendererImpl implements Renderer {
     public void renderExplosion(final Explosion explosion) {
         final int seed = (int) Math.round(Math.random());
         if (!explosion.isExploded()) {
-            g.setFill(new RadialGradient(0, 0, 0.5, 0.5, 0.5, true, CycleMethod.NO_CYCLE,
+            graphics.setFill(new RadialGradient(0, 0, 0.5, 0.5, 0.5, true, CycleMethod.NO_CYCLE,
                     new Stop[] { new Stop(0, seed == 0 ? Color.YELLOW : Color.BLUE),
                             new Stop(1, seed == 0 ? Color.DARKRED : Color.LIGHTCYAN) }));
             // g.setFill(Color.ORANGE);
-            g.fillOval(scaleFactor * (explosion.getPosition().getX() - explosion.getCurrentBlastRadius()),
+            graphics.fillOval(scaleFactor * (explosion.getPosition().getX() - explosion.getCurrentBlastRadius()),
                     canvas.getHeight() - scaleFactor * explosion.getPosition().getY()
                             - explosion.getCurrentBlastRadius(),
                     scaleFactor * 2.0 * explosion.getCurrentBlastRadius(),
@@ -129,9 +147,9 @@ public final class RendererImpl implements Renderer {
 
     @Override
     public void renderTerrain(final Terrain terrain) {
-        g.setFill(terrainColor);
+        graphics.setFill(terrainColor);
         terrain.getOutlinesPoints().forEach(f -> {
-            g.fillPolygon(f.stream().map(v -> scaleFactor * v.getX()).mapToDouble(Double::doubleValue).toArray(),
+            graphics.fillPolygon(f.stream().map(v -> scaleFactor * v.getX()).mapToDouble(Double::doubleValue).toArray(),
                     f.stream().map(v -> canvas.getHeight() - scaleFactor * v.getY()).mapToDouble(Double::doubleValue)
                             .toArray(),
                     f.size());
@@ -140,26 +158,7 @@ public final class RendererImpl implements Renderer {
 
     @Override
     public void setTerrainWidth(final double terrainWidth) {
-        this.terrainWidth = terrainWidth;
-    }
-
-    @Override
-    public void setCanvas(final Canvas canvas) {
-        this.canvas = canvas;
-        g = canvas.getGraphicsContext2D();
         scaleFactor = canvas.getWidth() / terrainWidth;
-
-    }
-
-    @Override
-    public void setBackgroundImage(final String backgroundImage) {
-        background = new Image(File.separator + backgroundImage);
-    }
-
-    @Override
-    public void setTerrainColor(final Color terrainColor) {
-        this.terrainColor = terrainColor;
-
     }
 
 }
