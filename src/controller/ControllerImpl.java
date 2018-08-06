@@ -46,7 +46,6 @@ public final class ControllerImpl implements Controller {
     private static final double SLOT_AMPLITUDE_FACTOR = 3.0;
 
     private static final ControllerImpl C = null;
-    private static final Vector2D G = new Vector2D(0, -9.8);
     private View view;
     private TurnManager turnManager;
     private GameManager gameManager;
