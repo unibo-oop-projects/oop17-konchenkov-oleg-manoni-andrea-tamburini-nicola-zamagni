@@ -1,4 +1,4 @@
-package controller.gamemode;
+package controller.matchmanager;
 /**
  * 
  * @author Oleg

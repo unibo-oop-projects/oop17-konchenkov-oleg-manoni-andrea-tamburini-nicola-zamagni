@@ -45,11 +45,4 @@ public interface GameManager {
      */
     void stopLoop();
 
-    /**
-     *
-     * @param turnManager
-     *            turn manager
-     */
-    void setTurnManager(TurnManager turnManager);
-
 }

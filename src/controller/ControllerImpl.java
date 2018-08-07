@@ -2,16 +2,16 @@ package controller;
 
 import java.util.stream.Collectors;
 
-import controller.gamemode.BasicGameModeCreator;
-import controller.gamemode.GameModeCreator;
-import controller.gamemode.GameModeType;
 import controller.jsoninput.LocationJSON;
 import controller.jsoninput.LocationJSONImpl;
 import controller.jsoninput.ResolutionsJSON;
 import controller.jsoninput.ResolutionsJSONImpl;
 import controller.jsoninput.TankShapeJSON;
 import controller.jsoninput.TankShapeJSONImpl;
+import controller.matchmanager.BasicGameManagerCreator;
 import controller.matchmanager.GameManager;
+import controller.matchmanager.GameManagerCreator;
+import controller.matchmanager.GameModeType;
 import model.Model;
 import view.View;
 
@@ -28,7 +28,7 @@ public final class ControllerImpl implements Controller {
 
     private static final ControllerImpl C = null;
     private View view;
-    private GameModeCreator gameMode;
+    private GameManagerCreator gameMode;
     private GameManager gameManager;
     private LocationJSON locationJSON;
     private ResolutionsJSON resolutionsJSON;
@@ -64,7 +64,7 @@ public final class ControllerImpl implements Controller {
 
         case START_GAME:
 
-            gameMode = new BasicGameModeCreator();
+            gameMode = new BasicGameManagerCreator();
             gameManager = gameMode.createGameMode(GameModeType.MATCH, this, view);
             gameManager.tankFall();
 
@@ -72,7 +72,7 @@ public final class ControllerImpl implements Controller {
 
         case START_DEMO:
 
-            gameMode = new BasicGameModeCreator();
+            gameMode = new BasicGameManagerCreator();
             gameManager = gameMode.createGameMode(GameModeType.DEMO, this, view);
             gameManager.tankFall();
 

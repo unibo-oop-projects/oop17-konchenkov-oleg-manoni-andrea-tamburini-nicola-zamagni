@@ -1,7 +1,6 @@
-package controller.gamemode;
+package controller.matchmanager;
 
 import controller.Controller;
-import controller.matchmanager.GameManager;
 import view.View;
 
 /**
@@ -9,7 +8,7 @@ import view.View;
  * @author Oleg
  *
  */
-public interface GameModeCreator {
+public interface GameManagerCreator {
     /**
      *
      * @param gameModeType

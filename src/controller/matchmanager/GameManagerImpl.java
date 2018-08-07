@@ -51,12 +51,14 @@ public final class GameManagerImpl implements GameManager {
      * @param controller
      *            controller
      */
-    public GameManagerImpl(final Model model, final View view, final Controller controller) {
+    protected GameManagerImpl(final Model model, final View view, final Controller controller) {
         super();
         turn = 0;
         this.model = model;
         this.view = view;
         this.controller = controller;
+        this.turnManager = new TurnManagerImpl(view, model);
+        turnManager.setGameManger(this);
     }
 
     @Override
@@ -182,12 +184,6 @@ public final class GameManagerImpl implements GameManager {
     @Override
     public void stopLoop() {
         turnManager.stop();
-    }
-
-    @Override
-    public void setTurnManager(final TurnManager turnManager) {
-        this.turnManager = turnManager;
-
     }
 
     /**

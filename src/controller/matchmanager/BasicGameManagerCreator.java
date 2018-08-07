@@ -1,4 +1,4 @@
-package controller.gamemode;
+package controller.matchmanager;
 
 import java.util.ArrayList;
 import java.util.Collections;
@@ -10,8 +10,6 @@ import java.util.stream.IntStream;
 import org.apache.commons.math3.geometry.euclidean.twod.Vector2D;
 
 import controller.Controller;
-import controller.matchmanager.GameManager;
-import controller.matchmanager.GameManagerImpl;
 import javafx.util.Pair;
 import model.Model;
 import model.ModelImpl;
@@ -31,7 +29,7 @@ import view.View;
  * @author Oleg
  *
  */
-public final class BasicGameModeCreator implements GameModeCreator {
+public final class BasicGameManagerCreator implements GameManagerCreator {
 
     private static final int WIDTH = 1000;
     private static final int HEIGHT = 300;
@@ -57,6 +55,7 @@ public final class BasicGameModeCreator implements GameModeCreator {
                     .setGravitationalAcceleration(view.getSceneMainController().getLocationGravity())
                     .setFluidDensity(view.getSceneMainController().getFluidDensity())
                     .setFluidVelocity(new Vector2D(getFluidSpeed(view), 0)).build();
+            
             terrain = new TerrainImpl(view.getSceneMainController().getSeed(), HEIGHT, WAVE_LENGHT);
 
             slots = IntStream.range(0, view.getSceneMainController().getPlayersList().size()).mapToObj(i -> i)
