@@ -26,7 +26,7 @@ import view.View;
  * @author Oleg
  *
  */
-public final class GameManagerImpl implements GameManager {
+public final class BasicGameManager implements GameManager {
     /**
      * time step.
      */
@@ -38,7 +38,7 @@ public final class GameManagerImpl implements GameManager {
     private int turn;
     private final Model model;
     private final View view;
-    private TurnManager turnManager;
+    private final TurnManager turnManager;
     private final Controller controller;
     private final Map<Integer, List<Integer>> tanksAllowedAngles = new HashMap<>();
 
@@ -51,12 +51,14 @@ public final class GameManagerImpl implements GameManager {
      * @param controller
      *            controller
      */
-    public GameManagerImpl(final Model model, final View view, final Controller controller) {
+    protected BasicGameManager(final Model model, final View view, final Controller controller) {
         super();
         turn = 0;
         this.model = model;
         this.view = view;
         this.controller = controller;
+        turnManager = new TurnManagerImpl(view, model);
+        turnManager.setGameManger(this);
     }
 
     @Override
@@ -180,14 +182,18 @@ public final class GameManagerImpl implements GameManager {
     }
 
     @Override
-    public void stopLoop() {
+    public void stopTurnManager() {
         turnManager.stop();
     }
 
     @Override
-    public void setTurnManager(final TurnManager turnManager) {
-        this.turnManager = turnManager;
+    public Model getModel() {
+        return model;
+    }
 
+    @Override
+    public TurnManager getTurnManager() {
+        return turnManager;
     }
 
     /**
