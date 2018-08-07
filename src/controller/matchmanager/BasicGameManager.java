@@ -38,7 +38,7 @@ public final class BasicGameManager implements GameManager {
     private int turn;
     private final Model model;
     private final View view;
-    private TurnManager turnManager;
+    private final TurnManager turnManager;
     private final Controller controller;
     private final Map<Integer, List<Integer>> tanksAllowedAngles = new HashMap<>();
 
@@ -57,7 +57,7 @@ public final class BasicGameManager implements GameManager {
         this.model = model;
         this.view = view;
         this.controller = controller;
-        this.turnManager = new TurnManagerImpl(view, model);
+        turnManager = new TurnManagerImpl(view, model);
         turnManager.setGameManger(this);
     }
 
@@ -184,6 +184,16 @@ public final class BasicGameManager implements GameManager {
     @Override
     public void stopTurnManager() {
         turnManager.stop();
+    }
+
+    @Override
+    public Model getModel() {
+        return model;
+    }
+
+    @Override
+    public TurnManager getTurnManager() {
+        return turnManager;
     }
 
     /**

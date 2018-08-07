@@ -1,5 +1,7 @@
 package controller.matchmanager;
 
+import model.Model;
+
 /**
  *
  * @author Oleg
@@ -44,5 +46,17 @@ public interface GameManager {
      * Stop game.
      */
     void stopTurnManager();
+
+    /**
+     *
+     * @return model
+     */
+    Model getModel();
+
+    /**
+     *
+     * @return turn manager
+     */
+    TurnManager getTurnManager();
 
 }

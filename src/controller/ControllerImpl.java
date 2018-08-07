@@ -10,9 +10,7 @@ import controller.jsoninput.TankShapeJSON;
 import controller.jsoninput.TankShapeJSONImpl;
 import controller.matchmanager.BasicGameManagerCreator;
 import controller.matchmanager.GameManager;
-import controller.matchmanager.GameManagerCreator;
 import controller.matchmanager.GameModeType;
-import model.Model;
 import view.View;
 
 /**
@@ -24,12 +22,10 @@ public final class ControllerImpl implements Controller {
 
     private static final ControllerImpl C = null;
     private View view;
-    private GameManagerCreator gameMode;
     private GameManager gameManager;
     private LocationJSON locationJSON;
     private ResolutionsJSON resolutionsJSON;
     private TankShapeJSON tankShapeJSON;
-    private Model model;
 
     private ControllerImpl() {
     }
@@ -59,16 +55,14 @@ public final class ControllerImpl implements Controller {
 
         case START_GAME:
 
-            gameMode = new BasicGameManagerCreator();
-            gameManager = gameMode.createGameMode(GameModeType.MATCH, this, view);
+            gameManager = new BasicGameManagerCreator().createGameMode(GameModeType.MATCH, this, view);
             gameManager.tankFall();
 
             break;
 
         case START_DEMO:
 
-            gameMode = new BasicGameManagerCreator();
-            gameManager = gameMode.createGameMode(GameModeType.DEMO, this, view);
+            gameManager = new BasicGameManagerCreator().createGameMode(GameModeType.DEMO, this, view);
             gameManager.tankFall();
 
             break;
@@ -77,14 +71,16 @@ public final class ControllerImpl implements Controller {
             break;
 
         case SET_COMBO_INVENTORY:
-            view.getSceneMainController().setComboInventory(model.getPlayers().get(gameManager.getTurn()).getInventory()
-                    .stream().map(i -> i.getKey()).collect(Collectors.toList()));
+            view.getSceneMainController()
+                    .setComboInventory(gameManager.getModel().getPlayers().get(gameManager.getTurn()).getInventory()
+                            .stream().map(i -> i.getKey()).collect(Collectors.toList()));
             break;
 
         case SET_POWER_AND_ANGLE_OF_SLIDER:
             view.getSceneMainController().setSliders(
-                    model.getPlayers().get(gameManager.getTurn()).getTank().getInitialSpeed(),
-                    Math.toDegrees(model.getPlayers().get(gameManager.getTurn()).getTank().getElevationAngle()));
+                    gameManager.getModel().getPlayers().get(gameManager.getTurn()).getTank().getInitialSpeed(),
+                    Math.toDegrees(gameManager.getModel().getPlayers().get(gameManager.getTurn()).getTank()
+                            .getElevationAngle()));
 
             break;
 
@@ -101,7 +97,9 @@ public final class ControllerImpl implements Controller {
             break;
 
         case STOP:
-
+            if (gameManager.getTurnManager().isTurnStarted()) {
+                gameManager.stopTurnManager();
+            }
             break;
 
         case EXIT:

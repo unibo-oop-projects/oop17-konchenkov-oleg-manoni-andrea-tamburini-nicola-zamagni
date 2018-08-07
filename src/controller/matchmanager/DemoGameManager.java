@@ -115,8 +115,8 @@ public final class DemoGameManager implements GameManager {
         findTanksAllowedAngles();
         if (!tankAllowedAngles.stream().anyMatch(i -> i == Math.toDegrees(getTank().getElevationAngle()))) {
             final Random random = new Random();
-            getTank().setElevationAngle(
-                    Math.toRadians(tankAllowedAngles.get(random.nextInt(tankAllowedAngles.size()))));
+            getTank()
+                    .setElevationAngle(Math.toRadians(tankAllowedAngles.get(random.nextInt(tankAllowedAngles.size()))));
         }
     }
 
@@ -149,6 +149,16 @@ public final class DemoGameManager implements GameManager {
     @Override
     public void stopTurnManager() {
         turnManager.stop();
+    }
+
+    @Override
+    public Model getModel() {
+        return model;
+    }
+
+    @Override
+    public TurnManager getTurnManager() {
+        return turnManager;
     }
 
     /**
