@@ -21,6 +21,7 @@ import javafx.scene.canvas.GraphicsContext;
 import javafx.scene.control.Label;
 import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
+import javafx.scene.input.KeyCombination;
 import javafx.scene.layout.AnchorPane;
 import javafx.scene.layout.Pane;
 import javafx.scene.media.MediaPlayer;
@@ -74,6 +75,8 @@ public class SceneMainController extends Application {
         this.primaryStage = primaryStage;
         this.primaryStage.setResizable(false);
         this.primaryStage.setTitle("Tank Fury");
+        this.primaryStage.getIcons().add(new Image(File.separator + "icon.png"));
+        this.primaryStage.setFullScreenExitKeyCombination(KeyCombination.NO_MATCH);
         locationsList = controller.getLocationsJSON().getLocationList();
         resList = IntStream.range(0, controller.getResolutinsJSON().getResolutionList().size())
                 .mapToObj(i -> controller.getResolutinsJSON().getResolutionList().get(i))
@@ -146,6 +149,7 @@ public class SceneMainController extends Application {
             loader.setLocation(SceneMainController.class.getResource("/Menu.fxml"));
             rootAnchorPane = loader.load();
             final Scene scene = new Scene(rootAnchorPane);
+            scene.getStylesheets().add(getClass().getResource("/all.css").toExternalForm());
             primaryStage.setScene(scene);
             primaryStage.centerOnScreen();
             primaryStage.show();
@@ -194,6 +198,7 @@ public class SceneMainController extends Application {
             loader.setLocation(SceneMainController.class.getResource("/NewGame.fxml"));
             rootAnchorPane = loader.load();
             final Scene scene = new Scene(rootAnchorPane);
+            scene.getStylesheets().add(getClass().getResource("/all.css").toExternalForm());
             primaryStage.setScene(scene);
             setLayout(controllerNewGame);
             primaryStage.centerOnScreen();
@@ -220,6 +225,7 @@ public class SceneMainController extends Application {
             loader.setLocation(SceneMainController.class.getResource("/Game.fxml"));
             rootAnchorPane = loader.load();
             final Scene scene = new Scene(rootAnchorPane);
+            scene.getStylesheets().add(getClass().getResource("/all.css").toExternalForm());
             primaryStage.setScene(scene);
             setLayoutGame(gameController);
             primaryStage.centerOnScreen();
@@ -246,6 +252,7 @@ public class SceneMainController extends Application {
             loader.setLocation(SceneMainController.class.getResource("/Game.fxml"));
             rootAnchorPane = loader.load();
             final Scene scene = new Scene(rootAnchorPane);
+            scene.getStylesheets().add(getClass().getResource("/all.css").toExternalForm());
             primaryStage.setScene(scene);
             setLayoutGame(gameController);
             primaryStage.centerOnScreen();
@@ -253,6 +260,36 @@ public class SceneMainController extends Application {
             sceneOn = "Demo.fxml";
             gameController.setMainApp(this);
             controller.update(GameStatus.START_DEMO);
+        } catch (final IOException e) {
+            e.printStackTrace();
+        }
+    }
+
+    /**
+     * Load the VicotryScreen.fxml Scene inside the Stage.
+     *
+     * @param playersList
+     *            playersList
+     */
+    public void sceneVictoryScreen(final List<Player> playersList) {
+        try {
+
+            final FXMLLoader loader = new FXMLLoader();
+            final VictoryScreenController controllerVictoryScreen = new VictoryScreenController(playersList);
+            sceneOn = "VictoryScreen.fxml";
+            loader.setController(controllerVictoryScreen);
+            loader.setLocation(SceneMainController.class.getResource("/VictoryScreen.fxml"));
+            rootAnchorPane = loader.load();
+            final Scene scene = new Scene(rootAnchorPane);
+            scene.getStylesheets().add(getClass().getResource("/all.css").toExternalForm());
+            primaryStage.setScene(scene);
+            primaryStage.setWidth(getResolution().getX());
+            primaryStage.setHeight(getResolution().getY());
+            setLayout(controllerVictoryScreen);
+            primaryStage.centerOnScreen();
+            primaryStage.show();
+            controllerVictoryScreen.setMainApp(this);
+            sceneOn = "VictoryScreen.fxml";
         } catch (final IOException e) {
             e.printStackTrace();
         }
