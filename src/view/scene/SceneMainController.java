@@ -1,5 +1,6 @@
 package view.scene;
 
+import java.io.File;
 import java.io.IOException;
 import java.util.Collections;
 import java.util.List;
@@ -9,6 +10,8 @@ import java.util.stream.IntStream;
 import org.apache.commons.math3.geometry.euclidean.twod.Vector2D;
 
 import controller.Controller;
+import controller.GameStatus;
+import controller.soundmanager.SoundManager;
 import javafx.application.Application;
 import javafx.fxml.FXMLLoader;
 import javafx.geometry.Rectangle2D;
@@ -18,12 +21,15 @@ import javafx.scene.canvas.GraphicsContext;
 import javafx.scene.control.Label;
 import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
+import javafx.scene.input.KeyCombination;
 import javafx.scene.layout.AnchorPane;
 import javafx.scene.layout.Pane;
+import javafx.scene.media.MediaPlayer;
 import javafx.scene.paint.Color;
 import javafx.scene.shape.Rectangle;
 import javafx.stage.Screen;
 import javafx.stage.Stage;
+import javafx.util.Duration;
 import javafx.util.Pair;
 import model.battlefield.BattlefieldComponent;
 import model.battlefield.Fluid;
@@ -31,6 +37,7 @@ import model.player.Player;
 import model.projectile.ProjectileType;
 import model.resolution.Resolution;
 import view.renderer.Renderer;
+import view.renderer.RendererImpl;
 
 /**
  * Controller for the View that controls all the scenes that have to be loaded.
@@ -55,6 +62,10 @@ public class SceneMainController extends Application {
     private String sceneOn;
     private Renderer renderer;
     private static final double OFFSETRECTBUTTON = 150.0;
+    private static final double STARTING_VOLUME = 0.15;
+    private final SoundManager soundManager = new SoundManager();
+    private MediaPlayer themeSong;
+    private MediaPlayer themeSongGame;
 
     private List<BattlefieldComponent> locationsList;
     private List<Resolution> resList;
@@ -64,13 +75,24 @@ public class SceneMainController extends Application {
         this.primaryStage = primaryStage;
         this.primaryStage.setResizable(false);
         this.primaryStage.setTitle("Tank Fury");
+        this.primaryStage.getIcons().add(new Image(File.separator + "icon.png"));
+        this.primaryStage.setFullScreenExitKeyCombination(KeyCombination.NO_MATCH);
         locationsList = controller.getLocationsJSON().getLocationList();
         resList = IntStream.range(0, controller.getResolutinsJSON().getResolutionList().size())
                 .mapToObj(i -> controller.getResolutinsJSON().getResolutionList().get(i))
                 .filter(res -> res.getX() <= bounds.getWidth() && res.getY() <= bounds.getHeight())
                 .collect(Collectors.toList());
         resolution = resList.get(0);
+        soundManager.setVolumeMusic(STARTING_VOLUME);
+        soundManager.setVolumeSound(STARTING_VOLUME);
+        themeSong = soundManager.getMusicTheme();
+        themeSongGame = soundManager.getMusicGame();
+        themeSong.setOnEndOfMedia(() -> themeSong.seek(Duration.ZERO));
+        themeSongGame.setOnEndOfMedia(() -> themeSongGame.seek(Duration.ZERO));
+        themeSong.setVolume(soundManager.getMusicVolume());
+        themeSongGame.setVolume(soundManager.getMusicVolume());
         sceneOn = "Menu.fxml";
+        themeSong.play();
         sceneMenu();
     }
 
@@ -119,12 +141,15 @@ public class SceneMainController extends Application {
      */
     public void sceneMenu() {
         try {
+            themeSongGame.stop();
+            themeSong.play();
             final FXMLLoader loader = new FXMLLoader();
             final MenuController menuController = new MenuController();
             loader.setController(menuController);
             loader.setLocation(SceneMainController.class.getResource("/Menu.fxml"));
             rootAnchorPane = loader.load();
             final Scene scene = new Scene(rootAnchorPane);
+            scene.getStylesheets().add(getClass().getResource("/all.css").toExternalForm());
             primaryStage.setScene(scene);
             primaryStage.centerOnScreen();
             primaryStage.show();
@@ -144,10 +169,19 @@ public class SceneMainController extends Application {
      *            resolution
      * @param fullScreen
      *            fullScreen
+     * @param musicVolume
+     *            musicVolume
+     * @param soundVolume
+     *            soundVolume
      */
-    public void changeOptions(final String resolution, final boolean fullScreen) {
+    public void changeOptions(final String resolution, final boolean fullScreen, final double musicVolume,
+            final double soundVolume) {
         this.fullScreen = fullScreen;
         resList.stream().filter(r -> r.getName().equals(resolution)).forEach(r -> this.resolution = r);
+        soundManager.setVolumeMusic(musicVolume / 100);
+        soundManager.setVolumeSound(soundVolume / 100);
+        themeSong.setVolume(soundManager.getMusicVolume());
+        themeSongGame.setVolume(soundManager.getMusicVolume());
         sceneMenu();
     }
 
@@ -156,17 +190,21 @@ public class SceneMainController extends Application {
      */
     public void sceneNewGame() {
         try {
+            themeSongGame.stop();
+            themeSong.play();
             final FXMLLoader loader = new FXMLLoader();
             controllerNewGame = new NewGameController();
             loader.setController(controllerNewGame);
             loader.setLocation(SceneMainController.class.getResource("/NewGame.fxml"));
             rootAnchorPane = loader.load();
             final Scene scene = new Scene(rootAnchorPane);
+            scene.getStylesheets().add(getClass().getResource("/all.css").toExternalForm());
             primaryStage.setScene(scene);
             setLayout(controllerNewGame);
             primaryStage.centerOnScreen();
             primaryStage.show();
             sceneOn = "NewGame.fxml";
+
             controllerNewGame.setMainApp(this);
         } catch (final IOException e) {
             e.printStackTrace();
@@ -178,22 +216,80 @@ public class SceneMainController extends Application {
      */
     public void sceneGame() {
         try {
-
+            themeSong.stop();
+            themeSongGame.play();
             final FXMLLoader loader = new FXMLLoader();
             gameController = new GameController();
             gameController.setController(controller);
             loader.setController(gameController);
             loader.setLocation(SceneMainController.class.getResource("/Game.fxml"));
-
             rootAnchorPane = loader.load();
             final Scene scene = new Scene(rootAnchorPane);
+            scene.getStylesheets().add(getClass().getResource("/all.css").toExternalForm());
             primaryStage.setScene(scene);
             setLayoutGame(gameController);
             primaryStage.centerOnScreen();
             primaryStage.show();
-
+            sceneOn = "Game.fxml";
             gameController.setMainApp(this);
+            controller.update(GameStatus.START_GAME);
+        } catch (final IOException e) {
+            e.printStackTrace();
+        }
+    }
 
+    /**
+     * Load the Game.fxml Scene inside the Stage.
+     */
+    public void sceneDemo() {
+        try {
+            themeSong.stop();
+            themeSongGame.play();
+            final FXMLLoader loader = new FXMLLoader();
+            gameController = new GameController();
+            gameController.setController(controller);
+            loader.setController(gameController);
+            loader.setLocation(SceneMainController.class.getResource("/Game.fxml"));
+            rootAnchorPane = loader.load();
+            final Scene scene = new Scene(rootAnchorPane);
+            scene.getStylesheets().add(getClass().getResource("/all.css").toExternalForm());
+            primaryStage.setScene(scene);
+            setLayoutGame(gameController);
+            primaryStage.centerOnScreen();
+            primaryStage.show();
+            sceneOn = "Demo.fxml";
+            gameController.setMainApp(this);
+            controller.update(GameStatus.START_DEMO);
+        } catch (final IOException e) {
+            e.printStackTrace();
+        }
+    }
+
+    /**
+     * Load the VicotryScreen.fxml Scene inside the Stage.
+     *
+     * @param playersList
+     *            playersList
+     */
+    public void sceneVictoryScreen(final List<Player> playersList) {
+        try {
+
+            final FXMLLoader loader = new FXMLLoader();
+            final VictoryScreenController controllerVictoryScreen = new VictoryScreenController(playersList);
+            sceneOn = "VictoryScreen.fxml";
+            loader.setController(controllerVictoryScreen);
+            loader.setLocation(SceneMainController.class.getResource("/VictoryScreen.fxml"));
+            rootAnchorPane = loader.load();
+            final Scene scene = new Scene(rootAnchorPane);
+            scene.getStylesheets().add(getClass().getResource("/all.css").toExternalForm());
+            primaryStage.setScene(scene);
+            primaryStage.setWidth(getResolution().getX());
+            primaryStage.setHeight(getResolution().getY());
+            setLayout(controllerVictoryScreen);
+            primaryStage.centerOnScreen();
+            primaryStage.show();
+            controllerVictoryScreen.setMainApp(this);
+            sceneOn = "VictoryScreen.fxml";
         } catch (final IOException e) {
             e.printStackTrace();
         }
@@ -300,6 +396,12 @@ public class SceneMainController extends Application {
             canvas.toBack();
             rectButtons.setHeight(OFFSETRECTBUTTON);
         }
+        if (sceneOn.equals("Game.fxml")) {
+            renderer = new RendererImpl(canvas, new Image(File.separator + controllerNewGame.getBackgroundImage()),
+                    controllerNewGame.getTerrainColor());
+        } else {
+            renderer = new RendererImpl(canvas, new Image(File.separator + "earth_air.png"), Color.FORESTGREEN);
+        }
     }
 
     /**
@@ -318,15 +420,6 @@ public class SceneMainController extends Application {
      */
     public void setController(final Controller controller) {
         this.controller = controller;
-    }
-
-    /**
-     *
-     * @param scene
-     *            scene
-     */
-    public void setSceneOn(final String scene) {
-        sceneOn = scene;
     }
 
     /**
@@ -479,6 +572,63 @@ public class SceneMainController extends Application {
             return (int) ((Fluid) controller.getLocationsJSON().getLocationList().get(0).getChild().get(0))
                     .getMaxFluidSpeed();
         }
+    }
+
+    /**
+     *
+     * @return angle of the turret in degres.
+     */
+    public double getAngleValue() {
+        return gameController.getAngleValue();
+    }
+
+    /**
+     *
+     * @return speed of the projectile to shoot.
+     */
+    public double getPowerValuePerc() {
+        return gameController.getPowerValuePerc();
+    }
+
+    /**
+     *
+     * @return soundManager
+     */
+    public SoundManager getSoundManager() {
+        return soundManager;
+    }
+
+    /**
+     *
+     * @return shoot audio
+     */
+    public MediaPlayer getSoundShoot() {
+        return soundManager.getSoundShoot();
+    }
+
+    /**
+     *
+     * @return reload audio
+     */
+    public MediaPlayer getSoundReload() {
+        return soundManager.getSoundReload();
+    }
+
+    /**
+     *
+     *
+     * @return explosion audio
+     */
+    public MediaPlayer getSoundExplosion() {
+        return soundManager.getSoundExplosion();
+    }
+
+    /**
+     *
+     * @return falling rocks audio
+     */
+    public MediaPlayer getSoundFallingRocks() {
+        return soundManager.getSoundFallingRocks();
     }
 
 }
