@@ -26,7 +26,7 @@ import view.View;
  * @author Oleg
  *
  */
-public final class GameManagerImpl implements GameManager {
+public final class BasicGameManager implements GameManager {
     /**
      * time step.
      */
@@ -51,7 +51,7 @@ public final class GameManagerImpl implements GameManager {
      * @param controller
      *            controller
      */
-    protected GameManagerImpl(final Model model, final View view, final Controller controller) {
+    protected BasicGameManager(final Model model, final View view, final Controller controller) {
         super();
         turn = 0;
         this.model = model;
@@ -182,7 +182,7 @@ public final class GameManagerImpl implements GameManager {
     }
 
     @Override
-    public void stopLoop() {
+    public void stopTurnManager() {
         turnManager.stop();
     }
 

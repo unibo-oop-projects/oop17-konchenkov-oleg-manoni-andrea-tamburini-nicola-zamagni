@@ -88,7 +88,7 @@ public final class BasicGameManagerCreator implements GameManagerCreator {
 
             view.getRenderer().setTerrainWidth(WIDTH);
 
-            return new GameManagerImpl(model, view, controller);
+            return new BasicGameManager(model, view, controller);
         } else {
             return null;
         }

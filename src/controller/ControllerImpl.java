@@ -22,10 +22,6 @@ import view.View;
  */
 public final class ControllerImpl implements Controller {
 
-    private static final int WIDTH = 1000;
-    private static final int HEIGHT = 300;
-    private static final double SLOT_AMPLITUDE_FACTOR = 3.0;
-
     private static final ControllerImpl C = null;
     private View view;
     private GameManagerCreator gameMode;
@@ -34,7 +30,6 @@ public final class ControllerImpl implements Controller {
     private ResolutionsJSON resolutionsJSON;
     private TankShapeJSON tankShapeJSON;
     private Model model;
-    private double fluidSpeed;
 
     private ControllerImpl() {
     }

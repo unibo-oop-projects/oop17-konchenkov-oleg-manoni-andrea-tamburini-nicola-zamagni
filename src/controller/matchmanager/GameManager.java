@@ -43,6 +43,6 @@ public interface GameManager {
     /**
      * Stop game.
      */
-    void stopLoop();
+    void stopTurnManager();
 
 }
