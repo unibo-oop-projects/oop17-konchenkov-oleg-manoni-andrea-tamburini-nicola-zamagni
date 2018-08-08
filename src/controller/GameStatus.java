@@ -44,12 +44,12 @@ public enum GameStatus {
     SET_PROJECTILE_ELEVATION_ANGLE,
 
     /**
-     * end of the match.
+     * end of the match and score scene load.
      */
     GAMEOVER,
 
     /**
-     * stops the game loop.
+     * stops the turn manager.
      */
     STOP,
 
