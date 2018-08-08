@@ -34,53 +34,53 @@ public final class ProjectileCreatorImpl implements ProjectileCreator {
 
         } else if (projectileType == ProjectileType.FRAG) {
             /* frag parameters */
-            final int numberOfFragment = 5;
+            final int numberOfFragments = 5;
 
-            return new Frag(createBasicProjectile(projectileType, position, velocity, environment), numberOfFragment);
+            return new Frag(createBasicProjectile(projectileType, position, velocity, environment), numberOfFragments);
 
         } else if (projectileType == ProjectileType.CLUSTER_EXPLOSIVE) {
             /* cluster parameters */
-            final int numberOfFragment = 5;
+            final int numberOfFragments = 5;
             final double fragmentationTime = 5.0;
 
             return new Explosive(new Cluster(createBasicProjectile(projectileType, position, velocity, environment),
-                    fragmentationTime, numberOfFragment));
+                    fragmentationTime, numberOfFragments));
 
         } else if (projectileType == ProjectileType.CLUSTER_BOUNCY) {
             /* cluster parameters */
-            final int numberOfFragment = 5;
+            final int numberOfFragments = 5;
             final double fragmentationTime = 5.0;
             /* bouncy parameters */
             final double bouncingTime = 20.0;
 
             return new Bouncy(new Cluster(createBasicProjectile(projectileType, position, velocity, environment),
-                    fragmentationTime, numberOfFragment), bouncingTime);
+                    fragmentationTime, numberOfFragments), bouncingTime);
 
         } else if (projectileType == ProjectileType.CLUSTER_CLUSTER_EXPLOSIVE) {
             /* first cluster parameters */
-            final int numberOfFragment1 = 2;
+            final int numberOfFragments1 = 2;
             final double fragmentationTime1 = 5.0;
             /* second cluster parameters */
-            final int numberOfFragment2 = 3;
+            final int numberOfFragments2 = 3;
             final double fragmentationTime2 = 10.0;
 
             return new Explosive(
                     new Cluster(new Cluster(createBasicProjectile(projectileType, position, velocity, environment),
-                            fragmentationTime1, numberOfFragment1), fragmentationTime2, numberOfFragment2));
+                            fragmentationTime1, numberOfFragments1), fragmentationTime2, numberOfFragments2));
 
         } else if (projectileType == ProjectileType.CLUSTER_CLUSTER_BOUNCY) {
             /* first cluster parameters */
-            final int numberOfFragment1 = 2;
+            final int numberOfFragments1 = 2;
             final double fragmentationTime1 = 5.0;
             /* second cluster parameters */
-            final int numberOfFragment2 = 3;
+            final int numberOfFragments2 = 3;
             final double fragmentationTime2 = 10.0;
             /* bouncy parameters */
             final double bouncingTime = 20.0;
 
             return new Bouncy(
                     new Cluster(new Cluster(createBasicProjectile(projectileType, position, velocity, environment),
-                            fragmentationTime1, numberOfFragment1), fragmentationTime2, numberOfFragment2),
+                            fragmentationTime1, numberOfFragments1), fragmentationTime2, numberOfFragments2),
                     bouncingTime);
 
         } else {

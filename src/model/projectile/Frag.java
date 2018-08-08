@@ -11,7 +11,7 @@ import model.physics.collider.Polycollider2D;
  */
 public class Frag extends ProjectileDecorator {
 
-    private final int numberOfFragment;
+    private final int numberOfFragments;
     private Status status = Status.INITIAL;
 
     /**
@@ -20,12 +20,12 @@ public class Frag extends ProjectileDecorator {
      *
      * @param projectile
      *            projectile
-     * @param numberOfFragment
+     * @param numberOfFragments
      *            number of fragment
      */
-    public Frag(final AbstractProjectile projectile, final int numberOfFragment) {
+    public Frag(final AbstractProjectile projectile, final int numberOfFragments) {
         super(projectile);
-        this.numberOfFragment = numberOfFragment;
+        this.numberOfFragments = numberOfFragments;
     }
 
     /**
@@ -41,7 +41,7 @@ public class Frag extends ProjectileDecorator {
     @Override
     public void update(final double timeStep) throws IllegalArgumentException {
         if (status == Status.TO_FRAGMENT) {
-            super.fragment(numberOfFragment);
+            super.fragment(numberOfFragments);
             status = Status.FRAGMENTED;
         }
         super.getProjectile().update(timeStep);

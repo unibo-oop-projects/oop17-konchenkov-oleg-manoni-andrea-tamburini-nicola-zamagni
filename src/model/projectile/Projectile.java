@@ -141,7 +141,7 @@ public interface Projectile {
      *
      * @return number of fragments of the projectile
      */
-    int getNumberOfFragment();
+    int getNumberOfFragments();
 
     /**
      *

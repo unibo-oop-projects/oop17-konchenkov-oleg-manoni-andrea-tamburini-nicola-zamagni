@@ -178,7 +178,7 @@ public final class BasicProjectile extends AbstractProjectile {
     }
 
     @Override
-    public int getNumberOfFragment() {
+    public int getNumberOfFragments() {
         return particleList.size();
     };
 
