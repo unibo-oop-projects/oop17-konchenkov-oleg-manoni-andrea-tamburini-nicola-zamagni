@@ -4,6 +4,7 @@ import java.util.ArrayList;
 import java.util.Collections;
 import java.util.LinkedList;
 import java.util.List;
+import java.util.Optional;
 import java.util.function.Predicate;
 import java.util.stream.Collectors;
 import java.util.stream.IntStream;
@@ -27,7 +28,8 @@ public final class TerrainImpl implements Terrain {
 
     private static final double NEGATIVE_INFINITY = -100000.0;
     private static final double POSITIVE_INFINITY = 100000.0;
-
+    private static final int DEFAULT_SAMPLING = 5;
+    
     private final int sampling;
     private final Predicate<Integer> predicate;
 
@@ -68,12 +70,30 @@ public final class TerrainImpl implements Terrain {
         this.waveLength = waveLength;
         this.sampling = sampling;
         this.width = width;
-        predicate = i -> i % this.sampling == 0;
+        predicate = sampling == 1 ? i -> true : i -> i % this.sampling == 0;
         env = new GravityOnlyEnvironment.Builder().setGravitationalAcceleration(gravitationalAcceleration).build();
 
         fall = new ArrayList<>();
         generateTerrain();
         updatePolycollider();
+    }
+
+    /**
+     *
+     * @param seed
+     *            terrain generator seed
+     * @param height
+     *            terrain's height
+     * @param width
+     *            terrain's width
+     * @param waveLength
+     *            terrain's wave length
+     * @param gravitationalAcceleration
+     *            gravitational acceleration present in the battlefield
+     */
+    protected TerrainImpl(final long seed, final double height, final double width, final double waveLength,
+            final Vector2D gravitationalAcceleration) {
+        this(seed, height, width, waveLength, gravitationalAcceleration, DEFAULT_SAMPLING);
     }
 
     private void generateTerrain() {
@@ -230,7 +250,7 @@ public final class TerrainImpl implements Terrain {
     /**
      * Builder class for TerrainImpl.
      * 
-     * @author Nicola
+     * @author Nicola Tamburini
      *
      */
     public final class Builder {
@@ -239,7 +259,7 @@ public final class TerrainImpl implements Terrain {
         private double width;
         private double waveLength;
         private Vector2D gravitationalAcceleration;
-        private int sampling;
+        private Optional<Integer> sampling;
 
         private Builder() {
 
@@ -290,7 +310,7 @@ public final class TerrainImpl implements Terrain {
          *            scale of terrain
          */
         public void setSampling(final int sampling) {
-            this.sampling = sampling;
+            this.sampling = Optional.of(sampling);
         }
 
         /**
@@ -299,7 +319,10 @@ public final class TerrainImpl implements Terrain {
          * @return a istance of {@code TerrainImpl}
          */
         public TerrainImpl build() {
-            return new TerrainImpl(seed, height, width, waveLength, gravitationalAcceleration, sampling);
+
+            return this.sampling.isPresent()
+                    ? new TerrainImpl(seed, height, width, waveLength, gravitationalAcceleration, sampling.get())
+                    : new TerrainImpl(seed, height, width, waveLength, gravitationalAcceleration);
         }
     }
 }
