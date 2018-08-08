@@ -29,7 +29,7 @@ public final class TerrainImpl implements Terrain {
     private static final double NEGATIVE_INFINITY = -100000.0;
     private static final double POSITIVE_INFINITY = 100000.0;
     private static final int DEFAULT_SAMPLING = 5;
-    
+
     private final int sampling;
     private final Predicate<Integer> predicate;
 

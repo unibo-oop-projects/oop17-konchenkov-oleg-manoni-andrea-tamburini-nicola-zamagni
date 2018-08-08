@@ -67,6 +67,17 @@ public final class TankImpl implements Tank {
         }
     }
 
+    /**
+     *
+     * Copy Constructor.
+     *
+     * @param tank
+     *            tank
+     */
+    public TankImpl(final Tank tank) {
+        this(tank.getColor(), tank.getTankShape(), tank.getScaleFactor(), tank.getPosition(), tank.getEnvironment());
+    }
+
     @Override
     public Color getColor() {
         return new Color(tankColor.getRed(), tankColor.getGreen(), tankColor.getBlue(), tankColor.getOpacity());
