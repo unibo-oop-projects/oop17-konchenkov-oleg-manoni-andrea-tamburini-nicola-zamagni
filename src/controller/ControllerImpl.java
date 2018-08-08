@@ -48,9 +48,11 @@ public final class ControllerImpl implements Controller {
         switch (status) {
 
         case LOAD:
+
             locationJSON = new LocationJSONImpl();
             resolutionsJSON = new ResolutionsJSONImpl();
             tankShapeJSON = new TankShapeJSONImpl();
+
             break;
 
         case START_GAME:
@@ -67,16 +69,20 @@ public final class ControllerImpl implements Controller {
 
             break;
         case SET_PROJECTILE_ELEVATION_ANGLE:
+
             gameManager.turretAngle();
+
             break;
 
         case SET_COMBO_INVENTORY:
+
             view.getSceneMainController()
                     .setComboInventory(gameManager.getModel().getPlayers().get(gameManager.getTurn()).getInventory()
                             .stream().map(i -> i.getKey()).collect(Collectors.toList()));
             break;
 
         case SET_POWER_AND_ANGLE_OF_SLIDER:
+
             view.getSceneMainController().setSliders(
                     gameManager.getModel().getPlayers().get(gameManager.getTurn()).getTank().getInitialSpeed(),
                     Math.toDegrees(gameManager.getModel().getPlayers().get(gameManager.getTurn()).getTank()
@@ -84,22 +90,24 @@ public final class ControllerImpl implements Controller {
 
             break;
 
-        case SET_SELECTED_PROJECTYLE:
-
-            break;
-
         case SHOOT_PROJECTILE:
+
             gameManager.startNewTurn();
+
             break;
 
         case GAMEOVER:
 
+            view.getSceneMainController().sceneVictoryScreen(gameManager.getModel().getPlayers());
+
             break;
 
         case STOP:
+
             if (gameManager.getTurnManager().isTurnStarted()) {
                 gameManager.stopTurnManager();
             }
+
             break;
 
         case EXIT:
@@ -107,7 +115,9 @@ public final class ControllerImpl implements Controller {
             break;
 
         default:
+
             break;
+
         }
     }
 
