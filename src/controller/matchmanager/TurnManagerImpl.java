@@ -93,7 +93,7 @@ public final class TurnManagerImpl implements TurnManager {
                     view.getRenderer().renderTankList(getAlivePlayersTank());
                     view.getRenderer().renderProjectile(model.getFlyingProjectiles().get(PROJECTILE_INDEX));
                     /* builds list of landing explosions */
-                    if (model.getFlyingProjectiles().get(PROJECTILE_INDEX).getNumberOfFragment() == model
+                    if (model.getFlyingProjectiles().get(PROJECTILE_INDEX).getNumberOfFragments() == model
                             .getFlyingProjectiles().get(PROJECTILE_INDEX).getFragmentLandingPoint().size()) {
                         model.getFlyingProjectiles().get(PROJECTILE_INDEX).getFragmentLandingPoint().stream()
                                 .map(p -> new ExplosionImpl(p,

@@ -61,7 +61,7 @@ public final class RendererImpl implements Renderer {
         final double radius = 2.0;
         final double outlineRadius = 3.0;
 
-        IntStream.range(0, projectile.getNumberOfFragment()).forEach(i -> {
+        IntStream.range(0, projectile.getNumberOfFragments()).forEach(i -> {
             graphics.setFill(Color.BLACK);
             graphics.fillOval(scaleFactor * (projectile.getPosition().get(i).getX() - outlineRadius),
                     canvas.getHeight() - scaleFactor * projectile.getPosition().get(i).getY() - outlineRadius,
