@@ -40,6 +40,7 @@ public final class BasicGameManagerCreator implements GameManagerCreator {
     private static final Vector2D G = new Vector2D(0, -9.8);
     private static final long SEED = 124133421;
     private static final int DEMO_SLOTS = 5;
+    private static final int NUM_OF_PROJECTILES = 3;
 
     private Environment environment;
     private Terrain terrain;
@@ -102,7 +103,7 @@ public final class BasicGameManagerCreator implements GameManagerCreator {
 
             view.getRenderer().setTerrainWidth(WIDTH);
 
-            return new BasicGameManager(model, view, controller);
+            return new ClassicGameManager(model, view, controller);
         } else {
             throw new IllegalArgumentException("Invalid Game type");
         }
@@ -127,13 +128,13 @@ public final class BasicGameManagerCreator implements GameManagerCreator {
 
         inventory = new ArrayList<>();
 
-        inventory.add(new Pair<>(ProjectileType.EXPLOSIVE, 1));
-        inventory.add(new Pair<>(ProjectileType.BOUNCY, 1));
-        inventory.add(new Pair<>(ProjectileType.FRAG, 1));
-        inventory.add(new Pair<>(ProjectileType.CLUSTER_EXPLOSIVE, 1));
-        inventory.add(new Pair<>(ProjectileType.CLUSTER_CLUSTER_BOUNCY, 1));
-        inventory.add(new Pair<>(ProjectileType.CLUSTER_CLUSTER_EXPLOSIVE, 1));
-        inventory.add(new Pair<>(ProjectileType.CLUSTER_BOUNCY, 1));
+        inventory.add(new Pair<>(ProjectileType.EXPLOSIVE, NUM_OF_PROJECTILES));
+        inventory.add(new Pair<>(ProjectileType.BOUNCY, NUM_OF_PROJECTILES));
+        inventory.add(new Pair<>(ProjectileType.FRAG, NUM_OF_PROJECTILES));
+        inventory.add(new Pair<>(ProjectileType.CLUSTER_EXPLOSIVE, NUM_OF_PROJECTILES));
+        inventory.add(new Pair<>(ProjectileType.CLUSTER_CLUSTER_BOUNCY, NUM_OF_PROJECTILES));
+        inventory.add(new Pair<>(ProjectileType.CLUSTER_CLUSTER_EXPLOSIVE, NUM_OF_PROJECTILES));
+        inventory.add(new Pair<>(ProjectileType.CLUSTER_BOUNCY, NUM_OF_PROJECTILES));
 
         return inventory;
     }

@@ -218,8 +218,8 @@ public abstract class ProjectileDecorator extends AbstractProjectile {
      * @return number of fragments of the projectile
      */
     @Override
-    public int getNumberOfFragment() {
-        return projectile.getNumberOfFragment();
+    public int getNumberOfFragments() {
+        return projectile.getNumberOfFragments();
     }
 
     /**

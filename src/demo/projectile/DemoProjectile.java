@@ -109,10 +109,10 @@ public final class DemoProjectile extends Application {
                     projectile.collide(polycollider2D, timeStep, coefficientOfRestitution);
                 }
                 /* RENDER */
-                if (projectile.getNumberOfFragment() > circleList.size()) {
+                if (projectile.getNumberOfFragments() > circleList.size()) {
                     root.getChildren().clear();
                     circleList.clear();
-                    IntStream.range(0, projectile.getNumberOfFragment()).forEach(i -> {
+                    IntStream.range(0, projectile.getNumberOfFragments()).forEach(i -> {
                         final Circle circle = new Circle();
                         circle.setCenterX(projectile.getPosition().get(i).getX());
                         circle.setCenterY(HEIGHT - projectile.getPosition().get(i).getY());

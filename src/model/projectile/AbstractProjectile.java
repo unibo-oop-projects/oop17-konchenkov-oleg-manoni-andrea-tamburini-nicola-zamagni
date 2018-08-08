@@ -12,9 +12,9 @@ public abstract class AbstractProjectile implements Projectile {
    /**
     * Fragments the projectile in a certain number of fragments.
     *
-    * @param numberOfFragment
+    * @param numberOfFragments
     *            number of fragments
     */
-   protected abstract void fragment(int numberOfFragment);
+   protected abstract void fragment(int numberOfFragments);
 
 }

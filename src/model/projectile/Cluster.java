@@ -10,7 +10,7 @@ package model.projectile;
 public class Cluster extends ProjectileDecorator {
 
     private final double fragmentTime;
-    private final int numberOfFragment;
+    private final int numberOfFragments;
     private double elapsedTime;
     private boolean fragmented;
 
@@ -22,13 +22,13 @@ public class Cluster extends ProjectileDecorator {
      *            projectile
      * @param fragmentTime
      *            time interval before fragmentation
-     * @param numberOfFragment
+     * @param numberOfFragments
      *            number of fragment
      */
-    public Cluster(final AbstractProjectile projectile, final double fragmentTime, final int numberOfFragment) {
+    public Cluster(final AbstractProjectile projectile, final double fragmentTime, final int numberOfFragments) {
         super(projectile);
         this.fragmentTime = fragmentTime;
-        this.numberOfFragment = numberOfFragment;
+        this.numberOfFragments = numberOfFragments;
     }
 
     /**
@@ -45,7 +45,7 @@ public class Cluster extends ProjectileDecorator {
     public void update(final double timeStep) throws IllegalArgumentException {
         elapsedTime += timeStep;
         if (elapsedTime >= fragmentTime && !fragmented) {
-            super.fragment(numberOfFragment);
+            super.fragment(numberOfFragments);
             fragmented = true;
         }
         super.getProjectile().update(timeStep);

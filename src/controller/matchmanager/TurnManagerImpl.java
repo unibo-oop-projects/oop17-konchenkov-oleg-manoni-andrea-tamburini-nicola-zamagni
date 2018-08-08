@@ -5,6 +5,7 @@ import java.util.function.Function;
 import java.util.stream.Collectors;
 import java.util.stream.IntStream;
 
+import controller.soundmanager.SoundManager;
 import javafx.animation.AnimationTimer;
 import model.Model;
 import model.explosion.Explosion;
@@ -30,6 +31,10 @@ public final class TurnManagerImpl implements TurnManager {
     private Status status = Status.PHASE0;
     private boolean turnStarted;
     private AnimationTimer loopTimer;
+    private SoundManager soundManager;
+    private boolean terrainExplosionSound;
+    private boolean tankExplosionSound;
+    private boolean settlmentSound;
 
     /**
      *
@@ -47,8 +52,9 @@ public final class TurnManagerImpl implements TurnManager {
     @Override
     public void start() {
         turnStarted = true;
-        // TURNS LOGICS
+        soundManager = view.getSceneMainController().getSoundManager();
 
+        // TURN LOGICS
         loopTimer = new AnimationTimer() {
 
             @Override
@@ -56,8 +62,8 @@ public final class TurnManagerImpl implements TurnManager {
                 switch (status) {
 
                 case PHASE0: /* projectile motion until landing, creation of an explosion list. */
-                    // UPDATE
 
+                    // UPDATE
                     model.getFlyingProjectiles().get(PROJECTILE_INDEX).update(TIME_STEP);
                     // COLLISION
                     /* check collision projectile vs tank */
@@ -82,13 +88,12 @@ public final class TurnManagerImpl implements TurnManager {
 
                     // RENDER
                     /* CHECK PROJECTILE REMOTION!! */
-
                     view.getRenderer().clearScreen();
                     view.getRenderer().renderTerrain(model.getTerrain());
                     view.getRenderer().renderTankList(getAlivePlayersTank());
                     view.getRenderer().renderProjectile(model.getFlyingProjectiles().get(PROJECTILE_INDEX));
                     /* builds list of landing explosions */
-                    if (model.getFlyingProjectiles().get(PROJECTILE_INDEX).getNumberOfFragment() == model
+                    if (model.getFlyingProjectiles().get(PROJECTILE_INDEX).getNumberOfFragments() == model
                             .getFlyingProjectiles().get(PROJECTILE_INDEX).getFragmentLandingPoint().size()) {
                         model.getFlyingProjectiles().get(PROJECTILE_INDEX).getFragmentLandingPoint().stream()
                                 .map(p -> new ExplosionImpl(p,
@@ -106,6 +111,10 @@ public final class TurnManagerImpl implements TurnManager {
                         e.update(TIME_STEP);
                     });
 
+                    if (!terrainExplosionSound) {
+                        soundManager.getSoundExplosion().play();
+                        terrainExplosionSound = true;
+                    }
                     view.getRenderer().clearScreen();
                     /*
                      * when explosion apex is reached, chunks of terrain must be removed from
@@ -134,6 +143,10 @@ public final class TurnManagerImpl implements TurnManager {
                             model.getTerrain().explode(model.getTankExplosion());
                         }
                     });
+                    if (!tankExplosionSound) {
+                        soundManager.getSoundExplosion().play();
+                        tankExplosionSound = true;
+                    }
                     view.getRenderer().renderTerrain(model.getTerrain());
                     /* render the right tanks */
                     getMissedTank().forEach(t -> view.getRenderer().renderTank(t));
@@ -163,6 +176,10 @@ public final class TurnManagerImpl implements TurnManager {
                     break;
 
                 case PHASE4: /* terrain settlement */
+                    if (!settlmentSound) {
+                        soundManager.getSoundFallingRocks().play();
+                        settlmentSound = true;
+                    }
                     model.getTerrain().update(TIME_STEP);
                     view.getRenderer().clearScreen();
                     view.getRenderer().renderTerrain(model.getTerrain());
@@ -193,6 +210,8 @@ public final class TurnManagerImpl implements TurnManager {
                     break;
                 case PHASE6:
                     turnStarted = false;
+                    sounds();
+                    view.getSceneMainController().enableGameNodes();
                     stop();
                     gameManager.isGameEnded();
                     status = Status.PHASE0;
@@ -268,4 +287,12 @@ public final class TurnManagerImpl implements TurnManager {
 
     }
 
+    /**
+     * resets sounds.
+     */
+    private void sounds() {
+        terrainExplosionSound = false;
+        tankExplosionSound = false;
+        settlmentSound = false;
+    }
 }

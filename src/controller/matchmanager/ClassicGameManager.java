@@ -18,6 +18,7 @@ import model.Model;
 import model.player.Player;
 import model.projectile.Projectile;
 import model.projectile.ProjectileCreatorImpl;
+import model.projectile.ProjectileType;
 import model.tank.Tank;
 import view.View;
 
@@ -26,7 +27,7 @@ import view.View;
  * @author Oleg
  *
  */
-public final class BasicGameManager implements GameManager {
+public final class ClassicGameManager implements GameManager {
     /**
      * time step.
      */
@@ -51,7 +52,7 @@ public final class BasicGameManager implements GameManager {
      * @param controller
      *            controller
      */
-    protected BasicGameManager(final Model model, final View view, final Controller controller) {
+    protected ClassicGameManager(final Model model, final View view, final Controller controller) {
         super();
         turn = 0;
         this.model = model;
@@ -65,7 +66,7 @@ public final class BasicGameManager implements GameManager {
     public void startNewTurn() {
         if (!turnManager.isTurnStarted()
                 && model.getPlayers().stream().map(p -> p.getTank()).allMatch(tank -> tank.isStationary())) {
-            turnManager();
+            nextTurn();
             model.getPlayers().get(turn).getTank()
                     .setInitialSpeed(view.getSceneMainController().getGameController().getPowerValue());
             /* Creating a new projectile from user inputs parameters */
@@ -77,14 +78,11 @@ public final class BasicGameManager implements GameManager {
                     .getValue().equals(0)) {
 
                 model.addProjectile(createNewProjectile());
-
-                model.getPlayers().get(turn).removeProjectile(view.getSceneMainController().getInventoryValue());
-                System.out.println("REMANING SHOTS WHIT THAT TYPE-->" + model.getPlayers().get(turn).getInventory()
-                        .get(model.getPlayers().get(turn).getInventory()
-                                .indexOf(model.getPlayers().get(turn).getInventory().stream().filter(
-                                        i -> i.getKey().equals(view.getSceneMainController().getInventoryValue()))
-                                        .collect(Collectors.toList()).get(0)))
-                        .getValue());
+                /* remove the shoot projectile if it's not explosive */
+                if (!view.getSceneMainController().getInventoryValue().equals(ProjectileType.EXPLOSIVE)) {
+                    model.getPlayers().get(turn).removeProjectile(view.getSceneMainController().getInventoryValue());
+                }
+                /* start turn manager */
                 turnManager.start();
                 turn++;
                 checkTurn();
@@ -110,7 +108,7 @@ public final class BasicGameManager implements GameManager {
                         .filter(t -> model.getTerrain().getPolycollider().isIntersected(t.getPreviousPosition(),
                                 t.getPosition(), t.getVelocity()))
                         .forEach(t -> t.collide(model.getTerrain().getPolycollider(), TIME_STEP, COR_TANK_VS_TERRAIN));
-
+                /* check if all tanks collide whit terrain and sets their turrets angles */
                 if (model.getPlayers().stream().map(p -> p.getTank()).allMatch(tank -> tank.isStationary())) {
                     getAllTank().forEach(t -> {
                         final Random random = new Random();
@@ -150,7 +148,7 @@ public final class BasicGameManager implements GameManager {
 
     @Override
     public void turretAngle() {
-        turnManager();
+        nextTurn();
         findTanksAllowedAngles();
         if (tanksAllowedAngles.get(turn).stream().anyMatch(
                 i -> Double.compare(i, view.getSceneMainController().getGameController().getAngleValue()) == 0)) {
@@ -168,15 +166,13 @@ public final class BasicGameManager implements GameManager {
 
     @Override
     public int getTurn() {
-        turnManager();
+        nextTurn();
         return turn;
     }
 
     @Override
     public void isGameEnded() {
-        if (getAlivePlayers().size() == 1) {
-            // TODO winner scene
-        } else if (model.getPlayers().stream().allMatch(p -> !p.isAlive())) {
+        if (getAlivePlayers().size() == 1 || model.getPlayers().stream().allMatch(p -> !p.isAlive())) {
             controller.update(GameStatus.GAMEOVER);
         }
     }
@@ -199,13 +195,13 @@ public final class BasicGameManager implements GameManager {
     /**
      * skips the dead players turn.
      */
-    private void turnManager() {
+    private void nextTurn() {
         if (!model.getPlayers().get(turn).isAlive()
                 && model.getPlayers().stream().filter(p -> p.isAlive()).collect(Collectors.toList()).size() != 0) {
             turn++;
             checkTurn();
             isGameEnded();
-            turnManager();
+            nextTurn();
 
         }
     }
