@@ -5,8 +5,6 @@ import java.util.function.Function;
 import java.util.stream.Collectors;
 import java.util.stream.IntStream;
 
-
-
 import javafx.animation.AnimationTimer;
 import model.Model;
 import model.explosion.Explosion;
@@ -26,12 +24,25 @@ public final class TurnManagerImpl implements TurnManager {
     private static final double COR_TANK_VS_TERRAIN = 0.0;
     private static final double EXPLOSION_TIME = 2.0;
     private static final int PROJECTILE_INDEX = 0;
-    private View view;
-    private Model battlefield;
-    private GameManager gameLoop;
+    private final View view;
+    private final Model model;
+    private GameManager gameManager;
     private Status status = Status.PHASE0;
     private boolean turnStarted;
     private AnimationTimer loopTimer;
+
+    /**
+     *
+     * @param view
+     *            view
+     * @param model
+     *            model
+     */
+    public TurnManagerImpl(final View view, final Model model) {
+        super();
+        this.view = view;
+        this.model = model;
+    }
 
     @Override
     public void start() {
@@ -47,24 +58,24 @@ public final class TurnManagerImpl implements TurnManager {
                 case PHASE0: /* projectile motion until landing, creation of an explosion list. */
                     // UPDATE
 
-                    battlefield.getFlyingProjectiles().get(PROJECTILE_INDEX).update(TIME_STEP);
+                    model.getFlyingProjectiles().get(PROJECTILE_INDEX).update(TIME_STEP);
                     // COLLISION
                     /* check collision projectile vs tank */
-                    battlefield.getPlayers().stream().map(player -> player.getTank()).forEach(tank -> {
-                        if (battlefield.getFlyingProjectiles().get(PROJECTILE_INDEX)
+                    model.getPlayers().stream().map(player -> player.getTank()).forEach(tank -> {
+                        if (model.getFlyingProjectiles().get(PROJECTILE_INDEX)
                                 .checkAnyFragmentCollision(tank.getPolycollider2D())) {
-                            battlefield.getFlyingProjectiles().get(PROJECTILE_INDEX).collide(tank.getPolycollider2D(),
+                            model.getFlyingProjectiles().get(PROJECTILE_INDEX).collide(tank.getPolycollider2D(),
                                     TIME_STEP, COR_PROJECTILE_VS_TANK);
                             tank.setDestroyed(true);
                             /* populates list of tank explosions */
-                            battlefield.addTankExplosion(
+                            model.addTankExplosion(
                                     new ExplosionImpl(tank.getPosition(), tank.getExplosionRadius(), EXPLOSION_TIME));
                         }
                     });
-                    /* check collision projectile vs terrain  */
-                    if (battlefield.getFlyingProjectiles().get(PROJECTILE_INDEX)
-                            .checkAnyFragmentCollision(battlefield.getTerrain().getPolycollider())) {
-                        battlefield.getFlyingProjectiles().get(PROJECTILE_INDEX).collide(battlefield.getTerrain().getPolycollider(),
+                    /* check collision projectile vs terrain */
+                    if (model.getFlyingProjectiles().get(PROJECTILE_INDEX)
+                            .checkAnyFragmentCollision(model.getTerrain().getPolycollider())) {
+                        model.getFlyingProjectiles().get(PROJECTILE_INDEX).collide(model.getTerrain().getPolycollider(),
                                 TIME_STEP, COR_PROJECTILE_VS_TERRAIN);
 
                     }
@@ -73,25 +84,25 @@ public final class TurnManagerImpl implements TurnManager {
                     /* CHECK PROJECTILE REMOTION!! */
 
                     view.getRenderer().clearScreen();
-                    view.getRenderer().renderTerrain(battlefield.getTerrain());
+                    view.getRenderer().renderTerrain(model.getTerrain());
                     view.getRenderer().renderTankList(getAlivePlayersTank());
-                    view.getRenderer().renderProjectile(battlefield.getFlyingProjectiles().get(PROJECTILE_INDEX));
+                    view.getRenderer().renderProjectile(model.getFlyingProjectiles().get(PROJECTILE_INDEX));
                     /* builds list of landing explosions */
-                    if (battlefield.getFlyingProjectiles().get(PROJECTILE_INDEX).getNumberOfFragment() == battlefield
+                    if (model.getFlyingProjectiles().get(PROJECTILE_INDEX).getNumberOfFragment() == model
                             .getFlyingProjectiles().get(PROJECTILE_INDEX).getFragmentLandingPoint().size()) {
-                        battlefield.getFlyingProjectiles().get(PROJECTILE_INDEX).getFragmentLandingPoint().stream()
+                        model.getFlyingProjectiles().get(PROJECTILE_INDEX).getFragmentLandingPoint().stream()
                                 .map(p -> new ExplosionImpl(p,
-                                        battlefield.getFlyingProjectiles().get(PROJECTILE_INDEX).getBlastRadius(),
+                                        model.getFlyingProjectiles().get(PROJECTILE_INDEX).getBlastRadius(),
                                         EXPLOSION_TIME))
-                                .forEach(e -> battlefield.addLandingExplosion(e));
+                                .forEach(e -> model.addLandingExplosion(e));
                         /* removing projectile from the battlefield after landing explosion creation */
-                        battlefield.removeProjectilesFromBattelfield();
+                        model.removeProjectilesFromBattelfield();
                         status = Status.PHASE1;
                     }
                     break;
 
                 case PHASE1: /* landing explosions */
-                    battlefield.getLandingExplosion().forEach(e -> {
+                    model.getLandingExplosion().forEach(e -> {
                         e.update(TIME_STEP);
                     });
 
@@ -100,13 +111,13 @@ public final class TurnManagerImpl implements TurnManager {
                      * when explosion apex is reached, chunks of terrain must be removed from
                      * terrain models
                      */
-                    if (battlefield.getLandingExplosion().stream().allMatch(e -> e.isApexTime(TIME_STEP))) {
-                        //TODO Terrain Explosion
+                    if (model.getLandingExplosion().stream().allMatch(e -> e.isApexTime(TIME_STEP))) {
+                        model.getTerrain().explode(model.getLandingExplosion());
                     }
-                    view.getRenderer().renderTerrain(battlefield.getTerrain());
+                    view.getRenderer().renderTerrain(model.getTerrain());
                     view.getRenderer().renderTankList(getAlivePlayersTank());
-                    view.getRenderer().renderExplosionList(battlefield.getLandingExplosion());
-                    if (battlefield.getLandingExplosion().stream().allMatch(e -> e.isExploded())) {
+                    view.getRenderer().renderExplosionList(model.getLandingExplosion());
+                    if (model.getLandingExplosion().stream().allMatch(e -> e.isExploded())) {
                         status = Status.PHASE2;
                     }
                     break;
@@ -117,13 +128,13 @@ public final class TurnManagerImpl implements TurnManager {
                      * when explosion apex is reached, chunks of terrain must be removed from
                      * terrain models
                      */
-                    battlefield.getTankExplosion().forEach(e -> {
+                    model.getTankExplosion().forEach(e -> {
                         e.update(TIME_STEP);
-                        if (battlefield.getTankExplosion().stream().allMatch(ex -> ex.isApexTime(TIME_STEP))){
-                          //TODO Terrain Explosion
+                        if (model.getTankExplosion().stream().allMatch(ex -> ex.isApexTime(TIME_STEP))) {
+                            model.getTerrain().explode(model.getTankExplosion());
                         }
                     });
-                    view.getRenderer().renderTerrain(battlefield.getTerrain());
+                    view.getRenderer().renderTerrain(model.getTerrain());
                     /* render the right tanks */
                     getMissedTank().forEach(t -> view.getRenderer().renderTank(t));
                     getHittedTank().stream()
@@ -134,8 +145,8 @@ public final class TurnManagerImpl implements TurnManager {
                             .map(e -> IntStream.range(0, getHittedTank().size()).mapToObj(i -> getHittedTank().get(i))
                                     .filter(t -> t.getPosition().equals(e.getPosition())))
                             .flatMap(Function.identity()).forEach(t -> view.getRenderer().renderTank(t));
-                    view.getRenderer().renderExplosionList(battlefield.getTankExplosion());
-                    if (battlefield.getTankExplosion().stream().allMatch(e -> e.isExploded())) {
+                    view.getRenderer().renderExplosionList(model.getTankExplosion());
+                    if (model.getTankExplosion().stream().allMatch(e -> e.isExploded())) {
                         status = Status.PHASE3;
                     }
 
@@ -145,18 +156,18 @@ public final class TurnManagerImpl implements TurnManager {
                               * sets destroyed tanks players to dead and removing explosions from the
                               * battlefield
                               */
-                    battlefield.getPlayers().stream().filter(p -> p.getTank().isDestroyed()).forEach(p -> p.setAlive(false));
-                    battlefield.removeLandingExplosions();
-                    battlefield.removeTankExplosions();
+                    model.getPlayers().stream().filter(p -> p.getTank().isDestroyed()).forEach(p -> p.setAlive(false));
+                    model.removeLandingExplosions();
+                    model.removeTankExplosions();
                     status = Status.PHASE4;
                     break;
 
                 case PHASE4: /* terrain settlement */
-                    battlefield.getTerrain().update(TIME_STEP);
+                    model.getTerrain().update(TIME_STEP);
                     view.getRenderer().clearScreen();
-                    view.getRenderer().renderTerrain(battlefield.getTerrain());
+                    view.getRenderer().renderTerrain(model.getTerrain());
                     view.getRenderer().renderTankList(getAlivePlayersTank());
-                    if (battlefield.getTerrain().isStationary()) {
+                    if (model.getTerrain().isStationary()) {
                         status = Status.PHASE5;
                     }
                     break;
@@ -165,22 +176,25 @@ public final class TurnManagerImpl implements TurnManager {
                     getAlivePlayersTank().forEach(t -> t.setFalling());
                     getAlivePlayersTank().forEach(t -> t.update(TIME_STEP));
                     getAlivePlayersTank().stream()
-                            .filter(t -> battlefield.getTerrain().getPolycollider().isIntersected(t.getPreviousPosition(),
+                            .filter(t -> model.getTerrain().getPolycollider().isIntersected(t.getPreviousPosition(),
                                     t.getPosition(), t.getVelocity()))
-                            .forEach(t -> t.collide(battlefield.getTerrain().getPolycollider(), TIME_STEP,
+                            .forEach(t -> t.collide(model.getTerrain().getPolycollider(), TIME_STEP,
                                     COR_TANK_VS_TERRAIN));
 
-                    if (battlefield.getPlayers().stream().map(p -> p.getTank()).allMatch(tank -> tank.isStationary())) {
+                    if (model.getPlayers().stream().map(p -> p.getTank()).allMatch(tank -> tank.isStationary())) {
+                        model.getPlayers().stream().map(p -> p.getTank()).collect(Collectors.toList()).forEach(t -> {
+                            gameManager.randomizeAngleIfProhibited();
+                        });
                         status = Status.PHASE6;
                     }
                     view.getRenderer().clearScreen();
-                    view.getRenderer().renderTerrain(battlefield.getTerrain());
+                    view.getRenderer().renderTerrain(model.getTerrain());
                     view.getRenderer().renderTankList(getAlivePlayersTank());
                     break;
                 case PHASE6:
                     turnStarted = false;
                     stop();
-                    gameLoop.isGameEnded();
+                    gameManager.isGameEnded();
                     status = Status.PHASE0;
                     break;
                 case PHASE7:
@@ -195,47 +209,6 @@ public final class TurnManagerImpl implements TurnManager {
     }
 
     @Override
-    public void setModel(final Model battelfield) {
-        this.battlefield = battelfield;
-
-    }
-
-    @Override
-    public void setView(final View view) {
-        this.view = view;
-    }
-
-    @Override
-    public void setGameManager(final GameManager gameLoop) {
-        this.gameLoop = gameLoop;
-
-    }
-
-    private List<Tank> getMissedTank() {
-        return battlefield.getPlayers().stream().filter(p -> p.isAlive()).map(p -> p.getTank()).filter(t -> !t.isDestroyed())
-                .collect(Collectors.toList());
-
-    }
-
-    private List<Tank> getHittedTank() {
-        return battlefield.getPlayers().stream().filter(p -> p.isAlive()).map(p -> p.getTank()).filter(t -> t.isDestroyed())
-                .collect(Collectors.toList());
-    }
-
-    private List<Explosion> getExplosionApexNotReached() {
-        return battlefield.getTankExplosion().stream().filter(e -> !e.isApexReached()).collect(Collectors.toList());
-    }
-
-    private List<Tank> getAlivePlayersTank() {
-        return battlefield.getPlayers().stream().filter(p -> p.isAlive()).map(p -> p.getTank()).collect(Collectors.toList());
-    }
-
-    enum Status {
-        PHASE0, PHASE1, PHASE2, PHASE3, PHASE4, PHASE5, PHASE6, PHASE7, PHASE8, PHASE9;
-
-    }
-
-    @Override
     public boolean isTurnStarted() {
         return turnStarted;
     }
@@ -243,6 +216,56 @@ public final class TurnManagerImpl implements TurnManager {
     @Override
     public void stop() {
         loopTimer.stop();
+    }
+
+    @Override
+    public void setGameManger(final GameManager gameManager) {
+        this.gameManager = gameManager;
+    }
+
+    /**
+     *
+     * @return list of missed tanks.
+     */
+    private List<Tank> getMissedTank() {
+        return model.getPlayers().stream().filter(p -> p.isAlive()).map(p -> p.getTank()).filter(t -> !t.isDestroyed())
+                .collect(Collectors.toList());
+
+    }
+
+    /**
+     *
+     * @return list of hitted tanks.
+     */
+    private List<Tank> getHittedTank() {
+        return model.getPlayers().stream().filter(p -> p.isAlive()).map(p -> p.getTank()).filter(t -> t.isDestroyed())
+                .collect(Collectors.toList());
+    }
+
+    /**
+     *
+     * @return list of explosion that hasn't reached the explosion apex.
+     */
+    private List<Explosion> getExplosionApexNotReached() {
+        return model.getTankExplosion().stream().filter(e -> !e.isApexReached()).collect(Collectors.toList());
+    }
+
+    /**
+     *
+     * @return list of alive tanks
+     */
+    private List<Tank> getAlivePlayersTank() {
+        return model.getPlayers().stream().filter(p -> p.isAlive()).map(p -> p.getTank()).collect(Collectors.toList());
+    }
+
+    /**
+     *
+     * @author Oleg
+     *
+     */
+    enum Status {
+        PHASE0, PHASE1, PHASE2, PHASE3, PHASE4, PHASE5, PHASE6, PHASE7, PHASE8, PHASE9;
+
     }
 
 }

@@ -1,0 +1,203 @@
+package controller.matchmanager;
+
+import java.util.ArrayList;
+import java.util.Collections;
+import java.util.List;
+import java.util.Random;
+import java.util.stream.Collectors;
+import java.util.stream.IntStream;
+
+import org.apache.commons.math3.geometry.euclidean.twod.Vector2D;
+
+import controller.Controller;
+import controller.GameStatus;
+import javafx.animation.AnimationTimer;
+import model.Model;
+import model.projectile.Projectile;
+import model.projectile.ProjectileCreatorImpl;
+import model.tank.Tank;
+import view.View;
+
+/**
+ *
+ * @author Oleg
+ *
+ */
+public final class DemoGameManager implements GameManager {
+    /**
+     * time step.
+     */
+    private static final double TIME_STEP = 1.0 / 6.0;
+    /**
+     * cor tank vs terrain.
+     */
+    private static final double COR_TANK_VS_TERRAIN = 0.0;
+    private final int turn;
+    private final Model model;
+    private final View view;
+    private final TurnManager turnManager;
+    private final Controller controller;
+    private final List<Integer> tankAllowedAngles = new ArrayList<>();
+
+    /**
+     *
+     * @param model
+     *            model
+     * @param view
+     *            view
+     * @param controller
+     *            controller
+     */
+    protected DemoGameManager(final Model model, final View view, final Controller controller) {
+        super();
+        turn = 0;
+        this.model = model;
+        this.view = view;
+        this.controller = controller;
+        turnManager = new TurnManagerImpl(view, model);
+        turnManager.setGameManger(this);
+    }
+
+    @Override
+    public void startNewTurn() {
+        if (!turnManager.isTurnStarted() && getTank().isStationary()) {
+            getTank().setInitialSpeed(view.getSceneMainController().getGameController().getPowerValue());
+            /* Creating a new projectile from user inputs parameters */
+
+            model.addProjectile(createNewProjectile());
+
+            turnManager.start();
+
+            controller.update(GameStatus.SET_COMBO_INVENTORY);
+            controller.update(GameStatus.SET_POWER_AND_ANGLE_OF_SLIDER);
+
+        } else {
+            view.getSceneMainController().enableGameNodes();
+        }
+
+        controller.update(GameStatus.SET_POWER_AND_ANGLE_OF_SLIDER);
+
+    }
+
+    @Override
+    public void tankFall() {
+        final AnimationTimer t = new AnimationTimer() {
+
+            @Override
+            public void handle(final long now) {
+                getTank().update(TIME_STEP);
+                if (model.getTerrain().getPolycollider().isIntersected(getTank().getPreviousPosition(),
+                        getTank().getPosition(), getTank().getVelocity())) {
+                    getTank().collide(model.getTerrain().getPolycollider(), TIME_STEP, COR_TANK_VS_TERRAIN);
+                }
+
+                if (getTank().isStationary()) {
+                    findTanksAllowedAngles();
+                    getTank().setElevationAngle(
+                            Math.toRadians(tankAllowedAngles.get(new Random().nextInt(tankAllowedAngles.size()))));
+
+                    controller.update(GameStatus.SET_COMBO_INVENTORY);
+                    controller.update(GameStatus.SET_POWER_AND_ANGLE_OF_SLIDER);
+                    view.getSceneMainController().enableGameNodes();
+                    stop();
+                }
+                view.getRenderer().clearScreen();
+                view.getRenderer().renderTerrain(model.getTerrain());
+                view.getRenderer().renderTank(getTank());
+
+            }
+        };
+        t.start();
+    }
+
+    @Override
+    public void randomizeAngleIfProhibited() {
+        findTanksAllowedAngles();
+        if (!tankAllowedAngles.stream().anyMatch(i -> i == Math.toDegrees(getTank().getElevationAngle()))) {
+            final Random random = new Random();
+            getTank()
+                    .setElevationAngle(Math.toRadians(tankAllowedAngles.get(random.nextInt(tankAllowedAngles.size()))));
+        }
+    }
+
+    @Override
+    public void turretAngle() {
+        findTanksAllowedAngles();
+        if (tankAllowedAngles.stream().anyMatch(
+                i -> Double.compare(i, view.getSceneMainController().getGameController().getAngleValue()) == 0)) {
+            model.getPlayers().get(turn).getTank().setElevationAngle(
+                    Math.toRadians(view.getSceneMainController().getGameController().getAngleValue()));
+            view.getRenderer().clearScreen();
+            view.getRenderer().renderTerrain(model.getTerrain());
+            view.getRenderer().renderTank(getTank());
+
+        } else {
+            controller.update(GameStatus.SET_POWER_AND_ANGLE_OF_SLIDER);
+        }
+
+    }
+
+    @Override
+    public int getTurn() {
+        return turn;
+    }
+
+    @Override
+    public void isGameEnded() {
+    }
+
+    @Override
+    public void stopTurnManager() {
+        turnManager.stop();
+    }
+
+    @Override
+    public Model getModel() {
+        return model;
+    }
+
+    @Override
+    public TurnManager getTurnManager() {
+        return turnManager;
+    }
+
+    /**
+     * Creates a new projectile.
+     *
+     * @return projectile
+     */
+    private Projectile createNewProjectile() {
+        return new ProjectileCreatorImpl()
+                .createProjectile(
+                        model.getPlayers().get(turn).getInventory().get(model.getPlayers().get(turn).getInventory()
+                                .indexOf(model.getPlayers().get(turn).getInventory().stream().filter(
+                                        i -> i.getKey().equals(view.getSceneMainController().getInventoryValue()))
+                                        .collect(Collectors.toList()).get(0)))
+                                .getKey(),
+                        getTank().getTurretMuzzle(),
+                        new Vector2D(Math.cos(getTank().getElevationAngle()), Math.sin(getTank().getElevationAngle()))
+                                .scalarMultiply(view.getSceneMainController().getGameController().getPowerValue()),
+                        model.getEnviroment());
+    }
+
+    /**
+     * finds the angles allowed in order to set tanks' muzzles.
+     */
+    private void findTanksAllowedAngles() {
+        final double tankAngle = getTank().getElevationAngle();
+        IntStream.rangeClosed(0, 180).forEach(i -> {
+            getTank().setElevationAngle(Math.toRadians(i));
+            if (!model.getTerrain().getPolycollider().isIntersected(getTank().getTurretPoints().get(0),
+                    getTank().getTurretMuzzle(), new Vector2D(0, 0))) {
+                tankAllowedAngles.add(i);
+            }
+        });
+        getTank().setElevationAngle(tankAngle);
+        Collections.shuffle(tankAllowedAngles);
+    }
+
+    private Tank getTank() {
+        return model.getPlayers().get(turn).getTank();
+    }
+
+}

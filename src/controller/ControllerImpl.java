@@ -1,11 +1,16 @@
 package controller;
 
+import java.util.stream.Collectors;
+
 import controller.jsoninput.LocationJSON;
 import controller.jsoninput.LocationJSONImpl;
 import controller.jsoninput.ResolutionsJSON;
 import controller.jsoninput.ResolutionsJSONImpl;
 import controller.jsoninput.TankShapeJSON;
 import controller.jsoninput.TankShapeJSONImpl;
+import controller.matchmanager.BasicGameManagerCreator;
+import controller.matchmanager.GameManager;
+import controller.matchmanager.GameModeType;
 import view.View;
 
 /**
@@ -16,7 +21,8 @@ import view.View;
 public final class ControllerImpl implements Controller {
 
     private static final ControllerImpl C = null;
-
+    private View view;
+    private GameManager gameManager;
     private LocationJSON locationJSON;
     private ResolutionsJSON resolutionsJSON;
     private TankShapeJSON tankShapeJSON;
@@ -34,7 +40,7 @@ public final class ControllerImpl implements Controller {
 
     @Override
     public void setView(final View view) {
-        // TODO Auto-generated method stub
+        this.view = view;
     }
 
     @Override
@@ -49,12 +55,41 @@ public final class ControllerImpl implements Controller {
 
         case START_GAME:
 
+            gameManager = new BasicGameManagerCreator().createGameMode(GameModeType.MATCH, this, view);
+            gameManager.tankFall();
+
             break;
+
         case START_DEMO:
+
+            gameManager = new BasicGameManagerCreator().createGameMode(GameModeType.DEMO, this, view);
+            gameManager.tankFall();
+
+            break;
+        case SET_PROJECTILE_ELEVATION_ANGLE:
+            gameManager.turretAngle();
+            break;
+
+        case SET_COMBO_INVENTORY:
+            view.getSceneMainController()
+                    .setComboInventory(gameManager.getModel().getPlayers().get(gameManager.getTurn()).getInventory()
+                            .stream().map(i -> i.getKey()).collect(Collectors.toList()));
+            break;
+
+        case SET_POWER_AND_ANGLE_OF_SLIDER:
+            view.getSceneMainController().setSliders(
+                    gameManager.getModel().getPlayers().get(gameManager.getTurn()).getTank().getInitialSpeed(),
+                    Math.toDegrees(gameManager.getModel().getPlayers().get(gameManager.getTurn()).getTank()
+                            .getElevationAngle()));
+
+            break;
+
+        case SET_SELECTED_PROJECTYLE:
 
             break;
 
         case SHOOT_PROJECTILE:
+            gameManager.startNewTurn();
             break;
 
         case GAMEOVER:
@@ -62,9 +97,13 @@ public final class ControllerImpl implements Controller {
             break;
 
         case STOP:
+            if (gameManager.getTurnManager().isTurnStarted()) {
+                gameManager.stopTurnManager();
+            }
             break;
 
         case EXIT:
+
             break;
 
         default:

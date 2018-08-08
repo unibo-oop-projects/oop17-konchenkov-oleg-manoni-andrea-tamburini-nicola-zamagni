@@ -2,6 +2,7 @@ package view;
 
 import javafx.stage.Stage;
 import view.renderer.Renderer;
+import view.scene.SceneMainController;
 
 /**
  *
@@ -21,5 +22,11 @@ public interface View {
      *            primary stage
      */
     void startSceneMainController(Stage primaryStage);
+
+    /**
+     *
+     * @return scene main controller
+     */
+    SceneMainController getSceneMainController();
 
 }

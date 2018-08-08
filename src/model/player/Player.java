@@ -2,7 +2,6 @@ package model.player;
 
 import java.util.List;
 
-import javafx.scene.paint.Color;
 import javafx.util.Pair;
 import model.projectile.ProjectileType;
 import model.tank.Tank;
@@ -14,10 +13,11 @@ import model.tank.Tank;
  */
 public interface Player {
     /**
-    *
-    * @return tank
-    */
+     *
+     * @return tank
+     */
     Tank getTank();
+
     /**
      *
      * @return name
@@ -52,22 +52,16 @@ public interface Player {
 
     /**
      *
-     * @return position
+     * @return player's ranking
      */
-    int getPosition();
+    int getRanking();
 
     /**
      *
-     * @param position
-     *            position in ranking of the player
+     * @param ranking
+     *            ranking of the player
      */
-    void setPosition(int position);
-
-    /**
-     *
-     * @return color
-     */
-    Color getColor();
+    void setRanking(int ranking);
 
     /**
      *
@@ -82,14 +76,14 @@ public interface Player {
      * @param numberOfProjectiles
      *            number of projectiles of a specified type
      */
-    void addToInventory(ProjectileType projectileType, Integer numberOfProjectiles);
+    void addProjectile(ProjectileType projectileType, Integer numberOfProjectiles);
 
     /**
      *
      * @param projectileType
      *            type of projectileType
      */
-    void decreseNumberOfaProjectile(ProjectileType projectileType);
+    void removeProjectile(ProjectileType projectileType);
 
     /**
      *
@@ -104,16 +98,4 @@ public interface Player {
      */
     boolean isAlive();
 
-    /**
-     *
-     * @param shootPower
-     *            shoot power
-     */
-    void setShootPower(double shootPower);
-
-    /**
-     *
-     * @return last shoot power
-     */
-    double getShootPower();
 }

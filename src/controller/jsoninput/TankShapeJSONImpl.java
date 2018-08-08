@@ -46,9 +46,9 @@ public class TankShapeJSONImpl implements TankShapeJSON {
         try {
             final JSONObject myjson = new JSONObject(str);
 
-            final JSONArray outlinePointsJSON = myjson.getJSONArray("outline_points");
-            final JSONArray turretPointsJSON = myjson.getJSONArray("turret_points");
-            explosionRadius = myjson.getDouble("explosion_radius");
+            final JSONArray outlinePointsJSON = myjson.getJSONArray("outlinePoints");
+            final JSONArray turretPointsJSON = myjson.getJSONArray("turretPoints");
+            explosionRadius = myjson.getDouble("explosionRadius");
 
             int size = outlinePointsJSON.length();
 
