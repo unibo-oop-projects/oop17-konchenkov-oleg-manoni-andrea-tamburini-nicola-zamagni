@@ -18,10 +18,10 @@ import model.physics.particle.environment.GravityOnlyEnvironment;
 
 /**
  * Terrain.
- * 
+ *
  * @author Nicola Tamburini
  *
- * 
+ *
  */
 public final class TerrainImpl implements Terrain {
 
@@ -38,19 +38,22 @@ public final class TerrainImpl implements Terrain {
 
     private final Environment env;
 
-    private boolean polyUpdated = false;
+    private boolean polyUpdated;
     private Polycollider2D poly = new Polycollider2DImpl(new ArrayList<Vector2D>());
 
     private final long seed;
     private final double height;
     private final double waveLength;
+    private final double width;
 
     /**
-     * 
+     *
      * @param seed
      *            terrain generator seed
      * @param height
      *            terrain's height
+     * @param width
+     *            terrain's width
      * @param waveLength
      *            terrain's wave length
      * @param gravitationalAcceleration
@@ -58,14 +61,15 @@ public final class TerrainImpl implements Terrain {
      * @param sampling
      *            scale of terrain
      */
-    public TerrainImpl(final long seed, final double height, final double waveLength,
+    protected TerrainImpl(final long seed, final double height, final double width, final double waveLength,
             final Vector2D gravitationalAcceleration, final int sampling) {
         this.seed = seed;
         this.height = height;
         this.waveLength = waveLength;
         this.sampling = sampling;
+        this.width = width;
         predicate = i -> i % this.sampling == 0;
-        this.env = new GravityOnlyEnvironment.Builder().setGravitationalAcceleration(gravitationalAcceleration).build();
+        env = new GravityOnlyEnvironment.Builder().setGravitationalAcceleration(gravitationalAcceleration).build();
 
         fall = new ArrayList<>();
         generateTerrain();
@@ -74,7 +78,8 @@ public final class TerrainImpl implements Terrain {
 
     private void generateTerrain() {
         final Perlin1D perlin = new Perlin1DImpl(seed, height, waveLength);
-        surface = IntStream.rangeClosed(0, (int) waveLength).filter(i -> predicate.test(i) || i == waveLength)
+
+        surface = IntStream.rangeClosed(0, (int) width).filter(i -> predicate.test(i) || i == width)
                 .mapToObj(i -> new Vector2D(i, (int) perlin.noise(i))).collect(Collectors.toList());
 
         terrain = new ArrayList<>();
@@ -84,18 +89,25 @@ public final class TerrainImpl implements Terrain {
     }
 
     private List<Vector2D> getTerrainPointsFromPointToZero(final Vector2D p) {
-        return IntStream.rangeClosed(0, (int) p.getY()).boxed().map(i -> new Vector2D(p.getX(), i))
-                .collect(Collectors.toList());
+        return IntStream.rangeClosed(0, (int) p.getY()).boxed().filter(i -> predicate.test(i) || i == (int) p.getY())
+                .map(i -> new Vector2D(p.getX(), i)).collect(Collectors.toList());
     }
 
     @Override
     public boolean isStationary() {
-        return this.fall.isEmpty();
+        return fall.isEmpty();
     }
 
     @Override
     public Polycollider2D getPolycollider() {
-        return this.poly;
+        if (!isStationary()) {
+            throw new IllegalStateException();
+        }
+        if (!polyUpdated) {
+            updatePolycollider();
+            polyUpdated = true;
+        }
+        return poly;
     }
 
     private void updatePolycollider() {
@@ -107,12 +119,12 @@ public final class TerrainImpl implements Terrain {
 
     @Override
     public List<Vector2D> getTerrainPoints() {
-        return Collections.unmodifiableList(this.terrain);
+        return Collections.unmodifiableList(terrain);
     }
 
     @Override
     public List<Vector2D> getSurfacePoints() {
-        return Collections.unmodifiableList(this.surface);
+        return Collections.unmodifiableList(surface);
     }
 
     @Override
@@ -215,4 +227,79 @@ public final class TerrainImpl implements Terrain {
         return fall.stream().map(f -> f.getOutlinePoints()).collect(Collectors.toList());
     }
 
+    /**
+     * Builder class for TerrainImpl.
+     * 
+     * @author Nicola
+     *
+     */
+    public final class Builder {
+        private long seed;
+        private double height;
+        private double width;
+        private double waveLength;
+        private Vector2D gravitationalAcceleration;
+        private int sampling;
+
+        private Builder() {
+
+        }
+
+        /**
+         * @param seed
+         *            terrain generator seed
+         */
+        public void setSeed(final long seed) {
+            this.seed = seed;
+        }
+
+        /**
+         * @param height
+         *            terrain's height
+         */
+        public void setHeight(final double height) {
+            this.height = height;
+        }
+
+        /**
+         * @param width
+         *            terrain's width
+         */
+        public void setWidth(final double width) {
+            this.width = width;
+        }
+
+        /**
+         * @param waveLength
+         *            terrain's wave length
+         */
+        public void setWaveLenght(final double waveLength) {
+            this.waveLength = waveLength;
+        }
+
+        /**
+         * @param gravitationalAcceleration
+         *            gravitational acceleration present in the battlefield
+         */
+        public void setGravitationalAcceleration(final Vector2D gravitationalAcceleration) {
+            this.gravitationalAcceleration = gravitationalAcceleration;
+        }
+
+        /**
+         * @param sampling
+         *            scale of terrain
+         */
+        public void setSampling(final int sampling) {
+            this.sampling = sampling;
+        }
+
+        /**
+         * build terrain.
+         * 
+         * @return a istance of {@code TerrainImpl}
+         */
+        public TerrainImpl build() {
+            return new TerrainImpl(seed, height, width, waveLength, gravitationalAcceleration, sampling);
+        }
+    }
 }
