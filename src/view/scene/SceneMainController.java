@@ -90,6 +90,7 @@ public class SceneMainController extends Application {
         themeSongGame.setVolume(soundManager.getMusicVolume());
         sceneOn = "Menu.fxml";
         themeSong.play();
+
         sceneMenu();
     }
 
@@ -511,7 +512,7 @@ public class SceneMainController extends Application {
 
     /**
      * Location selected for the match.
-     * 
+     *
      * @return location
      */
     public Location getLocation() {
@@ -567,7 +568,8 @@ public class SceneMainController extends Application {
         if (sceneOn.equals("Game.fxml")) {
             return (int) controllerNewGame.getFluid().getMaxFluidSpeed();
         } else {
-            return (int) ((Fluid) controller.getLocationsJSON().getLocationList().get(0).getChild().get(0)).getMaxFluidSpeed();
+            return (int) ((Fluid) controller.getLocationsJSON().getLocationList().get(0).getChild().get(0))
+                    .getMaxFluidSpeed();
         }
     }
 
