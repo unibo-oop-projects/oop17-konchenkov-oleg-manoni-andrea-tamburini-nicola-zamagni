@@ -10,8 +10,6 @@ import java.util.stream.IntStream;
 
 import org.apache.commons.math3.geometry.euclidean.twod.Vector2D;
 
-import controller.Controller;
-import controller.GameStatus;
 import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
 import javafx.fxml.FXML;
@@ -24,9 +22,12 @@ import javafx.scene.control.TextField;
 import javafx.scene.control.ToggleGroup;
 import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
+import javafx.scene.input.KeyCode;
+import javafx.scene.input.KeyEvent;
 import javafx.scene.input.MouseEvent;
 import javafx.scene.layout.Background;
 import javafx.scene.layout.BackgroundFill;
+import javafx.scene.layout.Pane;
 import javafx.scene.paint.Color;
 import javafx.scene.shape.Rectangle;
 import javafx.util.Pair;
@@ -43,15 +44,16 @@ import model.battlefield.Location;
  */
 public class NewGameController extends AbstractController {
 
+    private static final String PANETOT = "paneTot";
     private SceneMainController mainController;
     private Vector2D gravitySelected;
-    private double densitySelected = 0;
+    private double densitySelected;
 
-    private long seedSelected = 0;
+    private long seedSelected;
 
     private boolean fluidStationary;
     private Color terrainColor;
-    private double maxFluidSpeed = 0;
+    private double maxFluidSpeed;
     private String backgroundImage;
 
     private final List<ColorType> colorList = new ArrayList<>();
@@ -72,7 +74,7 @@ public class NewGameController extends AbstractController {
     private List<BattlefieldComponent> locationList;
     private final ObservableList<String> comboLocationList = FXCollections.observableArrayList();
     private ObservableList<String> comboFluidList;
-    
+
     @FXML
     private ComboBox<ColorType> combo1;
     @FXML
@@ -111,25 +113,68 @@ public class NewGameController extends AbstractController {
     private Button buttonStart;
 
     private Button buttonQuit;
-    private Controller controller;
+    /* DIALOG */
+    @FXML
+    private Pane paneDialog;
+
+    @FXML
+    private Button btnYes;
+    @FXML
+    private Button btnNo;
+    @FXML
+    private ImageView yesButton;
+    @FXML
+    private ImageView noButton;
+    @FXML
+    private Rectangle rectExitScreen;
+    /* END DIALOG */
 
     @Override
     public final void setMainApp(final SceneMainController mainController) {
         this.mainController = mainController;
-        recPlayers = (Rectangle) getNodeNested(mainController, "recPlayers", "paneTot");
-        recData = (Rectangle) getNodeNested(mainController, "recData", "paneTot");
-        quitButton = (ImageView) getNodeNested(mainController, "quitButton", "paneTot");
-        startButton = (ImageView) getNodeNested(mainController, "startButton", "paneTot");
-        buttonQuit = (Button) getNodeNested(mainController, "buttonQuit", "paneTot");
-        buttonStart = (Button) getNodeNested(mainController, "buttonStart", "paneTot");
-        textSeed = (TextField) getNodeNested(mainController, "textSeed", "paneTot");
-
+        recPlayers = (Rectangle) getNodeNested(mainController, "recPlayers", PANETOT);
+        recData = (Rectangle) getNodeNested(mainController, "recData", PANETOT);
+        quitButton = (ImageView) getNodeNested(mainController, "quitButton", PANETOT);
+        startButton = (ImageView) getNodeNested(mainController, "startButton", PANETOT);
+        buttonQuit = (Button) getNodeNested(mainController, "buttonQuit", PANETOT);
+        buttonStart = (Button) getNodeNested(mainController, "buttonStart", PANETOT);
+        textSeed = (TextField) getNodeNested(mainController, "textSeed", PANETOT);
         setLists();
+        setImageViews();
         setImages();
         setComboBoxFirst();
         setListener();
         setRadioButtons();
+        setDialog();
+    }
 
+    private void setImageViews() {
+        tickList.add((ImageView) getNodeNested(mainController, "tick1", PANETOT));
+        tickList.add((ImageView) getNodeNested(mainController, "tick2", PANETOT));
+        tickList.add((ImageView) getNodeNested(mainController, "tick3", PANETOT));
+        tickList.add((ImageView) getNodeNested(mainController, "tick4", PANETOT));
+        tickList.add((ImageView) getNodeNested(mainController, "tick5", PANETOT));
+        tickList.add((ImageView) getNodeNested(mainController, "tick6", PANETOT));
+        tickList.add((ImageView) getNodeNested(mainController, "tick7", PANETOT));
+        tickList.add((ImageView) getNodeNested(mainController, "tick8", PANETOT));
+        tickList.add((ImageView) getNodeNested(mainController, "tick9", PANETOT));
+        tickList.add((ImageView) getNodeNested(mainController, "tick10", PANETOT));
+        plusImageList.add((ImageView) getNodeNested(mainController, "plusImage3", PANETOT));
+        plusImageList.add((ImageView) getNodeNested(mainController, "plusImage4", PANETOT));
+        plusImageList.add((ImageView) getNodeNested(mainController, "plusImage5", PANETOT));
+        plusImageList.add((ImageView) getNodeNested(mainController, "plusImage6", PANETOT));
+        plusImageList.add((ImageView) getNodeNested(mainController, "plusImage7", PANETOT));
+        plusImageList.add((ImageView) getNodeNested(mainController, "plusImage8", PANETOT));
+        plusImageList.add((ImageView) getNodeNested(mainController, "plusImage9", PANETOT));
+        plusImageList.add((ImageView) getNodeNested(mainController, "plusImage10", PANETOT));
+        lessImageList.add((ImageView) getNodeNested(mainController, "lessImage3", PANETOT));
+        lessImageList.add((ImageView) getNodeNested(mainController, "lessImage4", PANETOT));
+        lessImageList.add((ImageView) getNodeNested(mainController, "lessImage5", PANETOT));
+        lessImageList.add((ImageView) getNodeNested(mainController, "lessImage6", PANETOT));
+        lessImageList.add((ImageView) getNodeNested(mainController, "lessImage7", PANETOT));
+        lessImageList.add((ImageView) getNodeNested(mainController, "lessImage8", PANETOT));
+        lessImageList.add((ImageView) getNodeNested(mainController, "lessImage9", PANETOT));
+        lessImageList.add((ImageView) getNodeNested(mainController, "lessImage10", PANETOT));
     }
 
     private void setLists() {
@@ -143,45 +188,43 @@ public class NewGameController extends AbstractController {
         colorList.add(ColorType.PINK);
         colorList.add(ColorType.RED);
         colorList.add(ColorType.YELLOW);
-
         colorObsList = FXCollections.observableList(new ArrayList<>(Collections.unmodifiableList(colorList)));
-
-        labNameList.add((Label) getNodeNested(mainController, "labname3", "paneTot"));
-        labNameList.add((Label) getNodeNested(mainController, "labname4", "paneTot"));
-        labNameList.add((Label) getNodeNested(mainController, "labname5", "paneTot"));
-        labNameList.add((Label) getNodeNested(mainController, "labname6", "paneTot"));
-        labNameList.add((Label) getNodeNested(mainController, "labname7", "paneTot"));
-        labNameList.add((Label) getNodeNested(mainController, "labname8", "paneTot"));
-        labNameList.add((Label) getNodeNested(mainController, "labname9", "paneTot"));
-        labNameList.add((Label) getNodeNested(mainController, "labname10", "paneTot"));
-        labColourList.add((Label) getNodeNested(mainController, "labcol3", "paneTot"));
-        labColourList.add((Label) getNodeNested(mainController, "labcol4", "paneTot"));
-        labColourList.add((Label) getNodeNested(mainController, "labcol5", "paneTot"));
-        labColourList.add((Label) getNodeNested(mainController, "labcol6", "paneTot"));
-        labColourList.add((Label) getNodeNested(mainController, "labcol7", "paneTot"));
-        labColourList.add((Label) getNodeNested(mainController, "labcol8", "paneTot"));
-        labColourList.add((Label) getNodeNested(mainController, "labcol9", "paneTot"));
-        labColourList.add((Label) getNodeNested(mainController, "labcol10", "paneTot"));
-        textList.add((TextField) getNodeNested(mainController, "text1", "paneTot"));
-        textList.add((TextField) getNodeNested(mainController, "text2", "paneTot"));
-        textList.add((TextField) getNodeNested(mainController, "text3", "paneTot"));
-        textList.add((TextField) getNodeNested(mainController, "text4", "paneTot"));
-        textList.add((TextField) getNodeNested(mainController, "text5", "paneTot"));
-        textList.add((TextField) getNodeNested(mainController, "text6", "paneTot"));
-        textList.add((TextField) getNodeNested(mainController, "text7", "paneTot"));
-        textList.add((TextField) getNodeNested(mainController, "text8", "paneTot"));
-        textList.add((TextField) getNodeNested(mainController, "text9", "paneTot"));
-        textList.add((TextField) getNodeNested(mainController, "text10", "paneTot"));
-        recBlockList.add((Rectangle) getNodeNested(mainController, "recBlock1", "paneTot"));
-        recBlockList.add((Rectangle) getNodeNested(mainController, "recBlock2", "paneTot"));
-        recBlockList.add((Rectangle) getNodeNested(mainController, "recBlock3", "paneTot"));
-        recBlockList.add((Rectangle) getNodeNested(mainController, "recBlock4", "paneTot"));
-        recBlockList.add((Rectangle) getNodeNested(mainController, "recBlock5", "paneTot"));
-        recBlockList.add((Rectangle) getNodeNested(mainController, "recBlock6", "paneTot"));
-        recBlockList.add((Rectangle) getNodeNested(mainController, "recBlock7", "paneTot"));
-        recBlockList.add((Rectangle) getNodeNested(mainController, "recBlock8", "paneTot"));
-        recBlockList.add((Rectangle) getNodeNested(mainController, "recBlock9", "paneTot"));
-        recBlockList.add((Rectangle) getNodeNested(mainController, "recBlock10", "paneTot"));
+        labNameList.add((Label) getNodeNested(mainController, "labname3", PANETOT));
+        labNameList.add((Label) getNodeNested(mainController, "labname4", PANETOT));
+        labNameList.add((Label) getNodeNested(mainController, "labname5", PANETOT));
+        labNameList.add((Label) getNodeNested(mainController, "labname6", PANETOT));
+        labNameList.add((Label) getNodeNested(mainController, "labname7", PANETOT));
+        labNameList.add((Label) getNodeNested(mainController, "labname8", PANETOT));
+        labNameList.add((Label) getNodeNested(mainController, "labname9", PANETOT));
+        labNameList.add((Label) getNodeNested(mainController, "labname10", PANETOT));
+        labColourList.add((Label) getNodeNested(mainController, "labcol3", PANETOT));
+        labColourList.add((Label) getNodeNested(mainController, "labcol4", PANETOT));
+        labColourList.add((Label) getNodeNested(mainController, "labcol5", PANETOT));
+        labColourList.add((Label) getNodeNested(mainController, "labcol6", PANETOT));
+        labColourList.add((Label) getNodeNested(mainController, "labcol7", PANETOT));
+        labColourList.add((Label) getNodeNested(mainController, "labcol8", PANETOT));
+        labColourList.add((Label) getNodeNested(mainController, "labcol9", PANETOT));
+        labColourList.add((Label) getNodeNested(mainController, "labcol10", PANETOT));
+        textList.add((TextField) getNodeNested(mainController, "text1", PANETOT));
+        textList.add((TextField) getNodeNested(mainController, "text2", PANETOT));
+        textList.add((TextField) getNodeNested(mainController, "text3", PANETOT));
+        textList.add((TextField) getNodeNested(mainController, "text4", PANETOT));
+        textList.add((TextField) getNodeNested(mainController, "text5", PANETOT));
+        textList.add((TextField) getNodeNested(mainController, "text6", PANETOT));
+        textList.add((TextField) getNodeNested(mainController, "text7", PANETOT));
+        textList.add((TextField) getNodeNested(mainController, "text8", PANETOT));
+        textList.add((TextField) getNodeNested(mainController, "text9", PANETOT));
+        textList.add((TextField) getNodeNested(mainController, "text10", PANETOT));
+        recBlockList.add((Rectangle) getNodeNested(mainController, "recBlock1", PANETOT));
+        recBlockList.add((Rectangle) getNodeNested(mainController, "recBlock2", PANETOT));
+        recBlockList.add((Rectangle) getNodeNested(mainController, "recBlock3", PANETOT));
+        recBlockList.add((Rectangle) getNodeNested(mainController, "recBlock4", PANETOT));
+        recBlockList.add((Rectangle) getNodeNested(mainController, "recBlock5", PANETOT));
+        recBlockList.add((Rectangle) getNodeNested(mainController, "recBlock6", PANETOT));
+        recBlockList.add((Rectangle) getNodeNested(mainController, "recBlock7", PANETOT));
+        recBlockList.add((Rectangle) getNodeNested(mainController, "recBlock8", PANETOT));
+        recBlockList.add((Rectangle) getNodeNested(mainController, "recBlock9", PANETOT));
+        recBlockList.add((Rectangle) getNodeNested(mainController, "recBlock10", PANETOT));
         comboList.add(combo1);
         comboList.add(combo2);
         comboList.add(combo3);
@@ -192,48 +235,22 @@ public class NewGameController extends AbstractController {
         comboList.add(combo8);
         comboList.add(combo9);
         comboList.add(combo10);
-        lessList.add((Button) getNodeNested(mainController, "buttonless3", "paneTot"));
-        lessList.add((Button) getNodeNested(mainController, "buttonless4", "paneTot"));
-        lessList.add((Button) getNodeNested(mainController, "buttonless5", "paneTot"));
-        lessList.add((Button) getNodeNested(mainController, "buttonless6", "paneTot"));
-        lessList.add((Button) getNodeNested(mainController, "buttonless7", "paneTot"));
-        lessList.add((Button) getNodeNested(mainController, "buttonless8", "paneTot"));
-        lessList.add((Button) getNodeNested(mainController, "buttonless9", "paneTot"));
-        lessList.add((Button) getNodeNested(mainController, "buttonless10", "paneTot"));
-        plusList.add((Button) getNodeNested(mainController, "buttonplus3", "paneTot"));
-        plusList.add((Button) getNodeNested(mainController, "buttonplus4", "paneTot"));
-        plusList.add((Button) getNodeNested(mainController, "buttonplus5", "paneTot"));
-        plusList.add((Button) getNodeNested(mainController, "buttonplus6", "paneTot"));
-        plusList.add((Button) getNodeNested(mainController, "buttonplus7", "paneTot"));
-        plusList.add((Button) getNodeNested(mainController, "buttonplus8", "paneTot"));
-        plusList.add((Button) getNodeNested(mainController, "buttonplus9", "paneTot"));
-        plusList.add((Button) getNodeNested(mainController, "buttonplus10", "paneTot"));
-        tickList.add((ImageView) getNodeNested(mainController, "tick1", "paneTot"));
-        tickList.add((ImageView) getNodeNested(mainController, "tick2", "paneTot"));
-        tickList.add((ImageView) getNodeNested(mainController, "tick3", "paneTot"));
-        tickList.add((ImageView) getNodeNested(mainController, "tick4", "paneTot"));
-        tickList.add((ImageView) getNodeNested(mainController, "tick5", "paneTot"));
-        tickList.add((ImageView) getNodeNested(mainController, "tick6", "paneTot"));
-        tickList.add((ImageView) getNodeNested(mainController, "tick7", "paneTot"));
-        tickList.add((ImageView) getNodeNested(mainController, "tick8", "paneTot"));
-        tickList.add((ImageView) getNodeNested(mainController, "tick9", "paneTot"));
-        tickList.add((ImageView) getNodeNested(mainController, "tick10", "paneTot"));
-        plusImageList.add((ImageView) getNodeNested(mainController, "plusImage3", "paneTot"));
-        plusImageList.add((ImageView) getNodeNested(mainController, "plusImage4", "paneTot"));
-        plusImageList.add((ImageView) getNodeNested(mainController, "plusImage5", "paneTot"));
-        plusImageList.add((ImageView) getNodeNested(mainController, "plusImage6", "paneTot"));
-        plusImageList.add((ImageView) getNodeNested(mainController, "plusImage7", "paneTot"));
-        plusImageList.add((ImageView) getNodeNested(mainController, "plusImage8", "paneTot"));
-        plusImageList.add((ImageView) getNodeNested(mainController, "plusImage9", "paneTot"));
-        plusImageList.add((ImageView) getNodeNested(mainController, "plusImage10", "paneTot"));
-        lessImageList.add((ImageView) getNodeNested(mainController, "lessImage3", "paneTot"));
-        lessImageList.add((ImageView) getNodeNested(mainController, "lessImage4", "paneTot"));
-        lessImageList.add((ImageView) getNodeNested(mainController, "lessImage5", "paneTot"));
-        lessImageList.add((ImageView) getNodeNested(mainController, "lessImage6", "paneTot"));
-        lessImageList.add((ImageView) getNodeNested(mainController, "lessImage7", "paneTot"));
-        lessImageList.add((ImageView) getNodeNested(mainController, "lessImage8", "paneTot"));
-        lessImageList.add((ImageView) getNodeNested(mainController, "lessImage9", "paneTot"));
-        lessImageList.add((ImageView) getNodeNested(mainController, "lessImage10", "paneTot"));
+        lessList.add((Button) getNodeNested(mainController, "buttonless3", PANETOT));
+        lessList.add((Button) getNodeNested(mainController, "buttonless4", PANETOT));
+        lessList.add((Button) getNodeNested(mainController, "buttonless5", PANETOT));
+        lessList.add((Button) getNodeNested(mainController, "buttonless6", PANETOT));
+        lessList.add((Button) getNodeNested(mainController, "buttonless7", PANETOT));
+        lessList.add((Button) getNodeNested(mainController, "buttonless8", PANETOT));
+        lessList.add((Button) getNodeNested(mainController, "buttonless9", PANETOT));
+        lessList.add((Button) getNodeNested(mainController, "buttonless10", PANETOT));
+        plusList.add((Button) getNodeNested(mainController, "buttonplus3", PANETOT));
+        plusList.add((Button) getNodeNested(mainController, "buttonplus4", PANETOT));
+        plusList.add((Button) getNodeNested(mainController, "buttonplus5", PANETOT));
+        plusList.add((Button) getNodeNested(mainController, "buttonplus6", PANETOT));
+        plusList.add((Button) getNodeNested(mainController, "buttonplus7", PANETOT));
+        plusList.add((Button) getNodeNested(mainController, "buttonplus8", PANETOT));
+        plusList.add((Button) getNodeNested(mainController, "buttonplus9", PANETOT));
+        plusList.add((Button) getNodeNested(mainController, "buttonplus10", PANETOT));
         textList.forEach(t -> t.setStyle("-fx-text-fill: white; -fx-font-size: 15;"));
 
     }
@@ -332,16 +349,15 @@ public class NewGameController extends AbstractController {
                 .forEach(elem -> tickList.get(elem).setVisible(true));
         if (tickList.stream().filter(elem -> elem.isVisible()).count() >= 2 && comboLocation.getValue() != null
                 && comboFluid.getValue() != null) {
-            ((Button) getNodeNested(mainController, "buttonStart", "paneTot")).setDisable(false);
+            ((Button) getNodeNested(mainController, "buttonStart", PANETOT)).setDisable(false);
         } else {
-            ((Button) getNodeNested(mainController, "buttonStart", "paneTot")).setDisable(true);
+            ((Button) getNodeNested(mainController, "buttonStart", PANETOT)).setDisable(true);
         }
 
     }
 
-    private void changeComboFluid(final ComboBox<?> comboBox) {
-        final List<BattlefieldComponent> fluidList = new ArrayList<>(
-                locationList.get(comboBox.getSelectionModel().getSelectedIndex()).getChild());
+    private void changeComboFluid(final int locationIndex) {
+        final List<BattlefieldComponent> fluidList = new ArrayList<>(locationList.get(locationIndex).getChild());
         comboFluidList = FXCollections.observableArrayList();
         fluidList.forEach(fluid -> comboFluidList.add(fluid.getName()));
         comboFluid.setItems(comboFluidList);
@@ -349,79 +365,21 @@ public class NewGameController extends AbstractController {
     }
 
     private void setListener() {
-        buttonQuit.addEventFilter(MouseEvent.MOUSE_ENTERED, e -> {
-            if (quitButton != null) {
-                quitButton.setImage(new Image(File.separator + "newgame_back_on.png"));
-            }
-        });
-        buttonQuit.addEventFilter(MouseEvent.MOUSE_EXITED, e -> {
-            if (quitButton != null) {
-                quitButton.setImage(new Image(File.separator + "newgame_back_off.png"));
-            }
-        });
-        buttonStart.addEventFilter(MouseEvent.MOUSE_ENTERED, e -> {
-            if (startButton != null) {
-                startButton.setImage(new Image(File.separator + "newgame_start_on.png"));
-            }
-        });
-        buttonStart.addEventFilter(MouseEvent.MOUSE_EXITED, e -> {
-            if (startButton != null) {
-                startButton.setImage(new Image(File.separator + "newgame_start_off.png"));
-            }
-        });
+        buttonQuit.addEventFilter(MouseEvent.MOUSE_ENTERED,
+                e -> quitButton.setImage(new Image(File.separator + "newgame_back_on.png")));
+        buttonQuit.addEventFilter(MouseEvent.MOUSE_EXITED,
+                e -> quitButton.setImage(new Image(File.separator + "newgame_back_off.png")));
+        buttonQuit.addEventFilter(MouseEvent.MOUSE_CLICKED, e -> actionBack());
+        buttonStart.addEventFilter(MouseEvent.MOUSE_ENTERED,
+                e -> startButton.setImage(new Image(File.separator + "newgame_start_on.png")));
+        buttonStart.addEventFilter(MouseEvent.MOUSE_EXITED,
+                e -> startButton.setImage(new Image(File.separator + "newgame_start_off.png")));
+        buttonStart.addEventFilter(MouseEvent.MOUSE_CLICKED, e -> actionStart());
         recData.addEventFilter(MouseEvent.ANY, e -> {
             checkOk();
         });
-
-        comboList.forEach(comb -> comb.addEventFilter(MouseEvent.MOUSE_ENTERED, e -> {
-            comboList.forEach(c -> {
-
-                if (c.getSelectionModel().getSelectedItem() != null) {
-                    switch (c.getSelectionModel().getSelectedItem()) {
-                    case RED:
-                        c.setBackground(new Background(new BackgroundFill(ColorType.RED.getColor(), null, null)));
-                        break;
-                    case GREEN:
-                        c.setBackground(new Background(new BackgroundFill(ColorType.GREEN.getColor(), null, null)));
-                        break;
-                    case MAGENTA:
-                        c.setBackground(new Background(new BackgroundFill(ColorType.MAGENTA.getColor(), null, null)));
-                        break;
-                    case BLUE:
-                        c.setBackground(new Background(new BackgroundFill(ColorType.BLUE.getColor(), null, null)));
-                        break;
-                    case CYAN:
-                        c.setBackground(new Background(new BackgroundFill(ColorType.CYAN.getColor(), null, null)));
-                        break;
-                    case YELLOW:
-                        c.setBackground(new Background(new BackgroundFill(ColorType.YELLOW.getColor(), null, null)));
-                        break;
-                    case PINK:
-                        c.setBackground(new Background(new BackgroundFill(ColorType.PINK.getColor(), null, null)));
-                        break;
-                    case TEAL:
-                        c.setBackground(new Background(new BackgroundFill(ColorType.TEAL.getColor(), null, null)));
-                        break;
-                    case VIOLET:
-                        c.setBackground(new Background(new BackgroundFill(ColorType.VIOLET.getColor(), null, null)));
-                        break;
-                    case OLIVE:
-                        c.setBackground(new Background(new BackgroundFill(ColorType.OLIVE.getColor(), null, null)));
-                        break;
-                    default:
-                        c.setBackground(new Background(new BackgroundFill(Color.BLACK, null, null)));
-                        break;
-                    }
-                }
-                checkOk();
-                colorOnAction(c);
-                rechargeComboColor();
-            });
-
-        }));
         recPlayers.addEventHandler(MouseEvent.ANY, e -> {
             comboList.forEach(c -> {
-
                 if (c.getSelectionModel().getSelectedItem() != null) {
                     switch (c.getSelectionModel().getSelectedItem()) {
                     case RED:
@@ -485,7 +443,24 @@ public class NewGameController extends AbstractController {
         textList.forEach(elem -> elem.addEventFilter(MouseEvent.MOUSE_ENTERED, e -> checkOk()));
 
         comboLocation.setOnAction(e -> {
-            changeComboFluid((ComboBox<?>) e.getSource());
+            changeComboFluid(comboLocation.getSelectionModel().getSelectedIndex());
+        });
+        mainController.getPrimaryStage().addEventFilter(KeyEvent.KEY_PRESSED, e -> {
+            if (e.getCode().equals(KeyCode.ESCAPE)) {
+                if (paneDialog.isVisible()) {
+                    closeDialog();
+                    e.consume();
+
+                } else {
+                    openDialog();
+                    e.consume();
+
+                }
+            }
+        });
+        mainController.getPrimaryStage().setOnCloseRequest(e -> {
+            openDialog();
+            e.consume();
         });
     }
 
@@ -495,10 +470,6 @@ public class NewGameController extends AbstractController {
         comboList.forEach(elem -> elem.setItems(FXCollections.observableArrayList(colorObsList)));
         comboList.forEach(combo -> combo.setCellFactory(param -> {
             final ListCell<ColorType> cell = new ListCell<ColorType>() {
-                {
-                    super.setPrefWidth(100);
-                }
-
                 @Override
                 public void updateItem(final ColorType item, final boolean empty) {
                     super.updateItem(item, empty);
@@ -556,9 +527,9 @@ public class NewGameController extends AbstractController {
 
     private void setRadioButtons() {
         final ToggleGroup groupWind = new ToggleGroup();
-        ((RadioButton) getNodeNested(mainController, "radioWind1", "paneTot")).setToggleGroup(groupWind);
-        ((RadioButton) getNodeNested(mainController, "radioWind2", "paneTot")).setToggleGroup(groupWind);
-        ((RadioButton) getNodeNested(mainController, "radioWind1", "paneTot")).setSelected(true);
+        ((RadioButton) getNodeNested(mainController, "radioWind1", PANETOT)).setToggleGroup(groupWind);
+        ((RadioButton) getNodeNested(mainController, "radioWind2", PANETOT)).setToggleGroup(groupWind);
+        ((RadioButton) getNodeNested(mainController, "radioWind1", PANETOT)).setSelected(true);
     }
 
     private void setImages() {
@@ -601,7 +572,7 @@ public class NewGameController extends AbstractController {
             seedSelected = rnd.nextLong();
         }
         // Verifica se il vento è stato scelto o meno
-        if (((RadioButton) getNodeNested(mainController, "radioWind1", "paneTot")).isSelected()) {
+        if (((RadioButton) getNodeNested(mainController, "radioWind1", PANETOT)).isSelected()) {
             fluidStationary = true;
         } else {
             fluidStationary = false;
@@ -618,7 +589,7 @@ public class NewGameController extends AbstractController {
     }
 
     @FXML
-    private void actionQuit() {
+    private void actionBack() {
         mainController.sceneMenu();
     }
 
@@ -692,12 +663,53 @@ public class NewGameController extends AbstractController {
     }
 
     /**
-     *
-     * @param controller
-     *            controller
+     * Describes the action of pressing the button "Yes".
      */
-    public void setController(final Controller controller) {
-        this.controller = controller;
+    @FXML
+    public void actionYesDialog() {
+        mainController.closePrimaryStage();
+    }
+
+    /**
+     * Describes the action of pressing the button "No".
+     */
+    @FXML
+    public void actionNoDialog() {
+        paneDialog.setVisible(false);
+        rectExitScreen.setVisible(false);
+    }
+
+    private void setImagesDialog() {
+        yesButton.setImage(new Image(File.separator + "dialog_yes_off.png"));
+        noButton.setImage(new Image(File.separator + "dialog_no_off.png"));
+    }
+
+    private void setListenerDialog() {
+        btnYes.setOnAction(event -> actionYesDialog());
+        btnNo.setOnAction(event -> actionNoDialog());
+        btnYes.addEventFilter(MouseEvent.MOUSE_ENTERED,
+                event -> yesButton.setImage(new Image(File.separator + "dialog_yes_on.png")));
+        btnYes.addEventFilter(MouseEvent.MOUSE_EXITED,
+                event -> yesButton.setImage(new Image(File.separator + "dialog_yes_off.png")));
+        btnNo.addEventFilter(MouseEvent.MOUSE_ENTERED,
+                event -> noButton.setImage(new Image(File.separator + "dialog_no_on.png")));
+        btnNo.addEventFilter(MouseEvent.MOUSE_EXITED,
+                event -> noButton.setImage(new Image(File.separator + "dialog_no_off.png")));
+    }
+
+    private void setDialog() {
+        setImagesDialog();
+        setListenerDialog();
+    }
+
+    private void openDialog() {
+        paneDialog.setVisible(true);
+        rectExitScreen.setVisible(true);
+    }
+
+    private void closeDialog() {
+        paneDialog.setVisible(false);
+        rectExitScreen.setVisible(false);
     }
 
 }

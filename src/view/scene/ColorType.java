@@ -5,7 +5,7 @@ import javafx.scene.paint.Color;
 /**
  * ColorType.
  *
- * @author Mano
+ * @author Andrea Manoni
  *
  */
 public enum ColorType {
