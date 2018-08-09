@@ -272,8 +272,8 @@
                   <Image url="@../../../scorchalfa/res/buttons/-off.png" />
                </image>
             </ImageView>
-            <Button fx:id="buttonStart" focusTraversable="false" layoutX="768.0" layoutY="693.0" mnemonicParsing="false" onAction="#actionStart" prefHeight="41.0" prefWidth="94.0" text="Start" />
-            <Button fx:id="buttonQuit" layoutX="881.5" layoutY="692.5" mnemonicParsing="false" onAction="#actionQuit" prefHeight="41.0" prefWidth="100.0" text="Quit" />
+            <Button fx:id="buttonStart" focusTraversable="false" layoutX="767.0" layoutY="653.0" mnemonicParsing="false" onAction="#actionStart" prefHeight="41.0" prefWidth="94.0" text="Start" />
+            <Button fx:id="buttonQuit" layoutX="880.0" layoutY="653.0" mnemonicParsing="false" onAction="#actionBack" prefHeight="41.0" prefWidth="100.0" text="Quit" />
             <Label layoutX="609.0" layoutY="432.0" prefHeight="32.0" prefWidth="113.0" text="Location" textFill="WHITE">
                <font>
                   <Font size="14.0" />
@@ -307,12 +307,12 @@
                </font>
             </RadioButton>
             <TextField fx:id="textSeed" layoutX="731.0" layoutY="568.0" prefHeight="25.0" prefWidth="176.0" />
-            <ImageView fx:id="startButton" fitHeight="46.0" fitWidth="94.0" layoutX="768.0" layoutY="693.0" mouseTransparent="true" pickOnBounds="true" preserveRatio="true">
+            <ImageView fx:id="startButton" fitHeight="46.0" fitWidth="94.0" layoutX="767.0" layoutY="653.0" mouseTransparent="true" pickOnBounds="true" preserveRatio="true">
                <image>
                   <Image url="@../../../scorchalfa/res/buttons/newgamestartoff.png" />
                </image>
             </ImageView>
-            <ImageView fx:id="quitButton" fitHeight="46.0" fitWidth="102.0" layoutX="881.5" layoutY="692.5" mouseTransparent="true" pickOnBounds="true">
+            <ImageView fx:id="quitButton" fitHeight="46.0" fitWidth="102.0" layoutX="880.0" layoutY="653.0" mouseTransparent="true" pickOnBounds="true">
                <image>
                   <Image url="@../../../scorchalfa/res/buttons/newgamequitoff.png" />
                </image>
@@ -377,6 +377,34 @@
             <Rectangle fx:id="recBlock8" arcHeight="5.0" arcWidth="5.0" fill="DODGERBLUE" height="27.0" layoutX="342.0" layoutY="536.0" opacity="0.0" stroke="BLACK" strokeType="INSIDE" width="124.0" />
             <Rectangle fx:id="recBlock9" arcHeight="5.0" arcWidth="5.0" fill="DODGERBLUE" height="27.0" layoutX="342.0" layoutY="608.0" opacity="0.0" stroke="BLACK" strokeType="INSIDE" width="124.0" />
             <Rectangle fx:id="recBlock10" arcHeight="5.0" arcWidth="5.0" fill="DODGERBLUE" height="27.0" layoutX="342.0" layoutY="680.0" opacity="0.0" stroke="BLACK" strokeType="INSIDE" width="124.0" />
+         </children>
+      </Pane>
+      <Rectangle fx:id="rectExitScreen" arcHeight="5.0" arcWidth="5.0" height="768.0" opacity="0.51" stroke="BLACK" strokeType="INSIDE" visible="false" width="1024.0" />
+      <Pane fx:id="paneDialog" layoutX="331.0" layoutY="211.0" prefHeight="277.0" prefWidth="387.0" visible="false">
+         <children>
+            <Rectangle arcHeight="5.0" arcWidth="5.0" fill="#2c2c2c" height="277.0" stroke="BLACK" strokeType="INSIDE" width="387.0" />
+            <Label layoutX="147.0" layoutY="44.0" prefHeight="50.0" prefWidth="94.0" text="QUIT?" textFill="WHITE">
+               <font>
+                  <Font size="15.0" />
+               </font>
+            </Label>
+            <Label layoutX="16.0" layoutY="114.0" prefHeight="50.0" prefWidth="372.0" text="Are you sure you want to quit the game?" textFill="WHITE">
+               <font>
+                  <Font size="9.0" />
+               </font>
+            </Label>
+            <Button fx:id="btnYes" layoutX="62.0" layoutY="191.0" mnemonicParsing="false" prefHeight="42.0" prefWidth="85.0" text="Yes" />
+            <Button fx:id="btnNo" layoutX="241.0" layoutY="191.0" mnemonicParsing="false" prefHeight="42.0" prefWidth="85.0" text="No" />
+            <ImageView fx:id="yesButton" fitHeight="43.0" fitWidth="85.0" layoutX="62.0" layoutY="191.0" mouseTransparent="true" pickOnBounds="true">
+               <image>
+                  <Image url="@../../../scorchalfa/res/buttons/dialogyesoff.png" />
+               </image>
+            </ImageView>
+            <ImageView fx:id="noButton" fitHeight="43.0" fitWidth="85.0" layoutX="241.0" layoutY="191.0" mouseTransparent="true" pickOnBounds="true">
+               <image>
+                  <Image url="@../../../scorchalfa/res/buttons/dialognooff.png" />
+               </image>
+            </ImageView>
          </children>
       </Pane>
    </children>

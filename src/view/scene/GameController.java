@@ -13,8 +13,10 @@ import javafx.scene.control.Label;
 import javafx.scene.control.Slider;
 import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
+import javafx.scene.input.KeyCode;
 import javafx.scene.input.KeyEvent;
 import javafx.scene.input.MouseEvent;
+import javafx.scene.layout.Pane;
 import javafx.scene.shape.Rectangle;
 import model.player.Player;
 import model.projectile.ProjectileType;
@@ -25,6 +27,15 @@ import model.projectile.ProjectileType;
  *
  */
 public class GameController extends AbstractController {
+    private static final String PANETOT = "paneTot";
+    private static final int STARTINPOWERVALUE = 0;
+    private static final int STARTINGANGLEVALUE = 0;
+    private static final int MAXPOWERVALUE = 100;
+    private static final int MAXANGLEVALUE = 180;
+    private static final int MINPOWERVALUE = 0;
+    private static final int MINANGLEVALUE = 0;
+    private static final int INCREMENT = 1;
+    private static final int DECREMENT = -1;
 
     private SceneMainController mainController;
     @FXML
@@ -37,36 +48,56 @@ public class GameController extends AbstractController {
     private Button btnShoot;
     @FXML
     private ComboBox<ProjectileType> comboInventory;
+    @FXML
+    private Label lblPowerChange;
+    @FXML
+    private Label lblAngleChange;
     private ImageView shootButton;
     @FXML
     private Label lblWind;
-    private boolean disable = false;
-    private int angleValue = 0;
-    private int powerValue = 0;
-    private static final int STARTINPOWERVALUE = 0;
-    private static final int STARTINGANGLEVALUE = 0;
-    private static final int MAXPOWERVALUE = 100;
-    private static final int MAXANGLEVALUE = 180;
-    private static final int MINPOWERVALUE = 0;
-    private static final int MINANGLEVALUE = 0;
-    private static final int INCREMENT = 1;
-    private static final int DECREMENT = -1;
-
+    private boolean disable;
+    private int angleValue;
+    private int powerValue;
     private Controller controller;
+
+    /* DIALOG */
+    @FXML
+    private Button btnYes;
+    @FXML
+    private Button btnNo;
+    @FXML
+    private ImageView yesButton;
+    @FXML
+    private ImageView noButton;
+    @FXML
+    private Button btnQuit;
+    @FXML
+    private Button btnContinue;
+    @FXML
+    private ImageView quitButton;
+    @FXML
+    private ImageView continueButton;
+    @FXML
+    private Label textQuit;
+    private Pane paneDialog;
+    @FXML
+    private Rectangle rectExitScreen;
+    /* END DIALOG */
 
     @Override
     public final void setMainApp(final SceneMainController mainController) {
         this.mainController = mainController;
-        angleSlider = (Slider) getNodeNested(mainController, "angleSlider", "paneTot");
-        powerSlider = (Slider) getNodeNested(mainController, "powerSlider", "paneTot");
-        btnShoot = (Button) getNodeNested(mainController, "btnShoot", "paneTot");
+        angleSlider = (Slider) getNodeNested(mainController, "angleSlider", PANETOT);
+        powerSlider = (Slider) getNodeNested(mainController, "powerSlider", PANETOT);
+        btnShoot = (Button) getNodeNested(mainController, "btnShoot", PANETOT);
         angleValue = STARTINGANGLEVALUE;
         powerValue = STARTINPOWERVALUE;
         rectButtons = (Rectangle) getNode(mainController, "rectButtons");
-        shootButton = (ImageView) getNodeNested(mainController, "shootButton", "paneTot");
+        shootButton = (ImageView) getNodeNested(mainController, "shootButton", PANETOT);
         setListener();
         setKeyboardListener();
         setImages();
+        setDialog();
     }
 
     private void actionShoot() {
@@ -75,14 +106,12 @@ public class GameController extends AbstractController {
 
     private void balanceLabelPower() {
         powerSlider.setValue(powerValue);
-        ((Label) getNodeNested(mainController, "lblPowerChange", "paneTot"))
-                .setText(String.valueOf(getPowerValuePerc()) + "%");
+        lblPowerChange.setText(getPowerValuePerc() + "%");
     }
 
     private void balanceLabelAngle() {
         angleSlider.setValue(angleValue);
-        ((Label) getNodeNested(mainController, "lblAngleChange", "paneTot"))
-                .setText(String.valueOf(angleValue) + "\u00BA");
+        lblAngleChange.setText(angleValue + "\u00BA");
     }
 
     private void changedPowerMouse() {
@@ -127,8 +156,7 @@ public class GameController extends AbstractController {
         powerValue += value;
         changedPower();
         powerSlider.setValue(powerValue);
-        ((Label) getNodeNested(mainController, "lblPowerChange", "paneTot"))
-                .setText(String.valueOf(getPowerValuePerc() + "%"));
+        lblPowerChange.setText(String.valueOf(getPowerValuePerc() + "%"));
     }
 
     /**
@@ -141,8 +169,7 @@ public class GameController extends AbstractController {
         angleValue += value;
         changedAngle();
         angleSlider.setValue(angleValue);
-        ((Label) getNodeNested(mainController, "lblAngleChange", "paneTot"))
-                .setText(String.valueOf(angleValue) + "\u00BA");
+        lblAngleChange.setText(angleValue + "\u00BA");
     }
 
     /**
@@ -214,6 +241,14 @@ public class GameController extends AbstractController {
         disable = false;
     }
 
+    private void disableNodes() {
+        angleSlider.setDisable(true);
+        powerSlider.setDisable(true);
+        comboInventory.setDisable(true);
+        btnShoot.setDisable(true);
+        disable = true;
+    }
+
     /**
      * @param player
      *            player
@@ -228,8 +263,7 @@ public class GameController extends AbstractController {
         ((Label) getNodeNested(mainController, "lblName", "paneUp")).setText(player.getName());
         ((Label) getNodeNested(mainController, "lblName", "paneUp")).setTextFill(player.getTank().getColor());
 
-        ((Label) getNodeNested(mainController, "lblWind", "paneUp"))
-                .setText(String.valueOf(Math.abs(speed) + "% " + (speed < 0 ? "\u25c0" : speed > 0 ? "\u25b6" : "")));
+        lblWind.setText(String.valueOf(Math.abs(speed) + "% " + (speed < 0 ? "\u25c0" : speed > 0 ? "\u25b6" : "")));
     }
 
     private void setListener() {
@@ -257,6 +291,21 @@ public class GameController extends AbstractController {
                 e -> shootButton.setImage(new Image(File.separator + "game_fire_on.png")));
         btnShoot.addEventFilter(MouseEvent.MOUSE_EXITED,
                 e -> shootButton.setImage(new Image(File.separator + "game_fire_off.png")));
+        mainController.getPrimaryStage().addEventFilter(KeyEvent.KEY_PRESSED, e -> {
+            if (e.getCode().equals(KeyCode.ESCAPE)) {
+                if (!paneDialog.isVisible()) {
+                    sceneDialog();
+                    e.consume();
+                } else {
+                    actionContinueDialog();
+                    e.consume();
+                }
+            }
+            });
+        mainController.getPrimaryStage().setOnCloseRequest(e -> {
+            sceneDialog();
+            e.consume();
+        });
     }
 
     private void setKeyboardListener() {
@@ -323,6 +372,94 @@ public class GameController extends AbstractController {
      */
     public void setInventoryNewTurn(final ProjectileType projectile) {
         comboInventory.getSelectionModel().select(projectile);
+    }
+
+    /* DIALOG */
+    @FXML
+    private void actionYesDialog() {
+        enableNodes();
+        mainController.sceneMenu();
+
+    }
+
+    @FXML
+    private void actionNoDialog() {
+        btnYes.setVisible(false);
+        btnNo.setVisible(false);
+        textQuit.setVisible(false);
+        yesButton.setVisible(false);
+        noButton.setVisible(false);
+    }
+
+    @FXML
+    private void actionContinueDialog() {
+        paneDialog.setVisible(false);
+        rectExitScreen.setVisible(false);
+        enableNodes();
+    }
+
+    @FXML
+    private void actionQuitDialog() {
+        btnYes.setVisible(true);
+        btnNo.setVisible(true);
+        textQuit.setVisible(true);
+        yesButton.setVisible(true);
+        noButton.setVisible(true);
+    }
+
+    private void setImagesDialog() {
+        yesButton.setImage(new Image("/dialog_yes_off.png"));
+        noButton.setImage(new Image("/dialog_no_off.png"));
+        quitButton.setImage(new Image("/dialog_back_off.png"));
+        continueButton.setImage(new Image("/dialog_continue_off.png"));
+    }
+
+    private void setListenerDialog() {
+        btnYes.addEventFilter(MouseEvent.MOUSE_CLICKED, e -> actionYesDialog());
+        btnNo.addEventFilter(MouseEvent.MOUSE_CLICKED, e -> actionNoDialog());
+        btnContinue.addEventFilter(MouseEvent.MOUSE_CLICKED, e -> actionContinueDialog());
+        btnQuit.addEventFilter(MouseEvent.MOUSE_CLICKED, e -> actionQuitDialog());
+        btnYes.addEventFilter(MouseEvent.MOUSE_ENTERED, event -> yesButton.setImage(new Image("/dialog_yes_on.png")));
+        btnYes.addEventFilter(MouseEvent.MOUSE_EXITED, event -> yesButton.setImage(new Image("/dialog_yes_off.png")));
+        btnNo.addEventFilter(MouseEvent.MOUSE_ENTERED, event -> noButton.setImage(new Image("/dialog_no_on.png")));
+        btnNo.addEventFilter(MouseEvent.MOUSE_EXITED, event -> noButton.setImage(new Image("/dialog_no_off.png")));
+        btnContinue.addEventFilter(MouseEvent.MOUSE_ENTERED,
+                e -> continueButton.setImage(new Image("/dialog_continue_on.png")));
+        btnContinue.addEventFilter(MouseEvent.MOUSE_EXITED,
+                e -> continueButton.setImage(new Image("/dialog_continue_off.png")));
+        btnQuit.addEventFilter(MouseEvent.MOUSE_ENTERED, e -> quitButton.setImage(new Image("/dialog_back_on.png")));
+        btnQuit.addEventFilter(MouseEvent.MOUSE_EXITED, e -> quitButton.setImage(new Image("/dialog_back_off.png")));
+        btnYes.setVisible(false);
+        btnNo.setVisible(false);
+        yesButton.setVisible(false);
+        noButton.setVisible(false);
+    }
+
+    /**
+     * Sets the dialog for this Scene.
+     */
+    public void setDialog() {
+        paneDialog = (Pane) getNode(this.mainController, "paneDialog");
+        setListenerDialog();
+        setImagesDialog();
+    }
+
+    private void sceneDialog() {
+        if (mainController.getSceneOn().equals("Game.fxml") || mainController.getSceneOn().equals("Demo.fxml")) {
+            paneDialog.setVisible(true);
+            paneDialog.setOpacity(1);
+            if (!mainController.isFullScreen()) {
+                paneDialog.setLayoutX(mainController.getResolution().getX() / 2 - paneDialog.getPrefWidth() / 2);
+                paneDialog.setLayoutY(mainController.getResolution().getY() / 2 - paneDialog.getPrefHeight() / 2);
+            } else {
+                paneDialog.setLayoutX(mainController.getBounds().getWidth() / 2 - paneDialog.getPrefWidth() / 2);
+                paneDialog.setLayoutY(mainController.getBounds().getHeight() / 2 - paneDialog.getPrefHeight() / 2);
+            }
+        }
+        paneDialog.toFront();
+        rectExitScreen.setVisible(true);
+        disableNodes();
+
     }
 
 }

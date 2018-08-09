@@ -78,5 +78,40 @@
             </Label>
          </children>
       </Pane>
+      <Rectangle fx:id="rectExitScreen" arcHeight="5.0" arcWidth="5.0" height="768.0" opacity="0.51" stroke="BLACK" strokeType="INSIDE" visible="false" width="1024.0" />
+      <Pane fx:id="paneDialog" layoutY="660.0" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" opacity="0.0" prefHeight="284.0" prefWidth="394.0" style="-fx-background-color: #808080;" visible="false">
+         <children>
+            <Rectangle arcHeight="5.0" arcWidth="5.0" fill="#2c2c2c" height="284.0" stroke="BLACK" strokeType="INSIDE" width="394.0" />
+            <Button fx:id="btnContinue" layoutX="104.0" layoutY="36.0" mnemonicParsing="false" prefHeight="40.0" prefWidth="180.0" text="Continue" />
+            <Button fx:id="btnQuit" layoutX="104.0" layoutY="115.0" mnemonicParsing="false" prefHeight="40.0" prefWidth="180.0" text="Quit" />
+            <Button fx:id="btnNo" layoutX="238.0" layoutY="214.0" mnemonicParsing="false" prefHeight="40.0" prefWidth="85.0" text="No" />
+            <Button fx:id="btnYes" layoutX="59.0" layoutY="214.0" mnemonicParsing="false" prefHeight="40.0" prefWidth="85.0" text="Yes" />
+            <ImageView fx:id="yesButton" fitHeight="45.0" fitWidth="85.0" layoutX="59.0" layoutY="214.0" mouseTransparent="true" pickOnBounds="true">
+               <image>
+                  <Image url="@../../../scorchalfa/res/buttons/dialogyesoff.png" />
+               </image>
+            </ImageView>
+            <ImageView fx:id="noButton" fitHeight="45.0" fitWidth="85.0" layoutX="238.0" layoutY="214.0" mouseTransparent="true" pickOnBounds="true">
+               <image>
+                  <Image url="@../../../scorchalfa/res/buttons/dialognooff.png" />
+               </image>
+            </ImageView>
+            <ImageView fx:id="continueButton" fitHeight="45.0" fitWidth="180.0" layoutX="104.0" layoutY="36.0" mouseTransparent="true" pickOnBounds="true" preserveRatio="true">
+               <image>
+                  <Image url="@../../../scorchalfa/res/buttons/continuegameoff.png" />
+               </image>
+            </ImageView>
+            <ImageView fx:id="quitButton" fitHeight="45.0" fitWidth="180.0" layoutX="104.0" layoutY="115.0" mouseTransparent="true" pickOnBounds="true" preserveRatio="true">
+               <image>
+                  <Image url="@../../../scorchalfa/res/buttons/quitgameoff.png" />
+               </image>
+            </ImageView>
+            <Label fx:id="textQuit" layoutX="55.0" layoutY="180.0" text="Want to return to the main menu?" textFill="WHITE" visible="false">
+               <font>
+                  <Font size="9.0" />
+               </font>
+            </Label>
+         </children>
+      </Pane>
    </children>
 </AnchorPane>
