@@ -41,7 +41,7 @@ public final class TerrainImpl implements Terrain {
     private final Environment env;
 
     private boolean polyUpdated;
-    private Polycollider2D poly = new Polycollider2DImpl(new ArrayList<Vector2D>());
+    private Polycollider2D poly;
 
     private final long seed;
     private final double height;
