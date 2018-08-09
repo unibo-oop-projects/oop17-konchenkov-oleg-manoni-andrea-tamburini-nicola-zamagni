@@ -25,6 +25,7 @@ import model.projectile.ProjectileType;
 import model.tank.TankImpl;
 import model.tank.shape.TankShapeImpl;
 import model.terrain.Terrain;
+import model.terrain.TerrainImpl;
 import view.View;
 
 /**
@@ -34,11 +35,12 @@ import view.View;
  */
 public final class BasicGameManagerCreator implements GameManagerCreator {
 
-    private static final double FLUID_SPEED = 0;
     private static final double SLOT_AMPLITUDE_FACTOR = 3.0;
-    // private static final long SEED = (long) (1241334210 * Math.random());
+    private static final long SEED = (long) (1241334210 * Math.random());
     private static final int DEMO_SLOTS = 5;
     private static final int NUM_OF_PROJECTILES = 3;
+    private static final double WAVE_LENGHT = 100;
+    private static final int SAMPLING = 5;
 
     private Environment environment;
     private Terrain terrain;
@@ -50,13 +52,16 @@ public final class BasicGameManagerCreator implements GameManagerCreator {
     @Override
     public GameManager createGameMode(final GameModeType gameModeType, final Controller controller, final View view) {
 
-        final Location location = (Location) controller.getLocationsJSON().getLocationList().get(0);
         if (gameModeType == GameModeType.DEMO) {
 
-            environment = new QuadraticDragEnvironment.Builder().setGravitationalAcceleration(location.getGravity())
-                    .setFluidDensity(FLUID_SPEED).setFluidVelocity(new Vector2D(FLUID_SPEED, 0)).build();
+            final Location location = (Location) controller.getLocationsJSON().getLocationList().get(0);
 
-            // terrain builder
+            environment = new GravityOnlyEnvironment.Builder().setGravitationalAcceleration(location.getGravity())
+                    .build();
+
+            terrain = new TerrainImpl.Builder().setHeight(view.getSceneMainController().getBounds().getHeight())
+                    .setWidth(view.getSceneMainController().getBounds().getWidth()).setWaveLenght(WAVE_LENGHT)
+                    .setGravitationalAcceleration(location.getGravity()).setSeed(SEED).setSampling(SAMPLING).build();
 
             players = new ArrayList<>();
 
@@ -88,7 +93,10 @@ public final class BasicGameManagerCreator implements GameManagerCreator {
                         .build();
             }
 
-            // terrain builder
+            terrain = new TerrainImpl.Builder().setHeight(view.getSceneMainController().getBounds().getHeight())
+                    .setWidth(view.getSceneMainController().getBounds().getWidth()).setWaveLenght(WAVE_LENGHT)
+                    .setGravitationalAcceleration(view.getSceneMainController().getLocationGravity())
+                    .setSeed(view.getSceneMainController().getSeed()).setSampling(SAMPLING).build();
 
             slots = IntStream.range(0, view.getSceneMainController().getPlayersList().size()).mapToObj(i -> i)
                     .collect(Collectors.toList());
