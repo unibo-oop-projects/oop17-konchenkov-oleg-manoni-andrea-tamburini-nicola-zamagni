@@ -137,18 +137,22 @@ public final class TerrainImpl implements Terrain {
         poly = new Polycollider2DImpl(t);
     }
 
-    @Override
-    public List<Vector2D> getTerrainPoints() {
-        return Collections.unmodifiableList(terrain);
-    }
-
-    @Override
-    public List<Vector2D> getSurfacePoints() {
+    private List<Vector2D> getSurfacePoints() {
         return Collections.unmodifiableList(surface);
     }
 
     @Override
     public void update(final double timestep) {
+        if (!isStationary()) {
+            updatePolycollider();
+            fall.stream().peek(f -> f.update(timestep)).peek(f -> f.collide(poly, timestep, 0.0))
+                    .filter(f -> f.isStationary()).collect(Collectors.toList()).forEach(f -> {
+                        terrain.addAll(f.getAllPoints());
+                        updateSurface(f.getInitialPoint().getX(), f.getFinalPoint().getX());
+                        fall.remove(f);
+                    });
+
+        }
     }
 
     @Override
@@ -253,7 +257,7 @@ public final class TerrainImpl implements Terrain {
      * @author Nicola Tamburini
      *
      */
-    public final class Builder {
+    public static class Builder {
         private long seed;
         private double height;
         private double width;
@@ -261,65 +265,76 @@ public final class TerrainImpl implements Terrain {
         private Vector2D gravitationalAcceleration;
         private Optional<Integer> sampling;
 
-        private Builder() {
-
-        }
-
         /**
          * @param seed
          *            terrain generator seed
+         * @return builder
          */
-        public void setSeed(final long seed) {
+        public Builder setSeed(final long seed) {
             this.seed = seed;
+            return this;
         }
 
         /**
          * @param height
          *            terrain's height
+         * @return builder
          */
-        public void setHeight(final double height) {
+        public Builder setHeight(final double height) {
             this.height = height;
+            return this;
         }
 
         /**
          * @param width
          *            terrain's width
+         * @return builder
          */
-        public void setWidth(final double width) {
+        public Builder setWidth(final double width) {
             this.width = width;
+            return this;
         }
 
         /**
          * @param waveLength
          *            terrain's wave length
+         * @return builder
          */
-        public void setWaveLenght(final double waveLength) {
+        public Builder setWaveLenght(final double waveLength) {
             this.waveLength = waveLength;
+            return this;
         }
 
         /**
          * @param gravitationalAcceleration
          *            gravitational acceleration present in the battlefield
+         * @return builder
          */
-        public void setGravitationalAcceleration(final Vector2D gravitationalAcceleration) {
+        public Builder setGravitationalAcceleration(final Vector2D gravitationalAcceleration) {
             this.gravitationalAcceleration = gravitationalAcceleration;
+            return this;
         }
 
         /**
          * @param sampling
          *            scale of terrain
+         * @return builder
          */
-        public void setSampling(final int sampling) {
+        public Builder setSampling(final int sampling) {
             this.sampling = Optional.of(sampling);
+            return this;
         }
 
         /**
-         * build terrain.
+         * Build terrain.
          * 
          * @return a istance of {@code TerrainImpl}
          */
         public TerrainImpl build() {
 
+            if (gravitationalAcceleration == null) {
+                throw new IllegalArgumentException();
+            }
             return this.sampling.isPresent()
                     ? new TerrainImpl(seed, height, width, waveLength, gravitationalAcceleration, sampling.get())
                     : new TerrainImpl(seed, height, width, waveLength, gravitationalAcceleration);
