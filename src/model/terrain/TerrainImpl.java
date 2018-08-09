@@ -138,7 +138,10 @@ public final class TerrainImpl implements Terrain {
     }
 
     private List<Vector2D> getSurfacePoints() {
-        return Collections.unmodifiableList(surface);
+        final List<Vector2D> s = new ArrayList<>(surface);
+        s.add(new Vector2D(s.get(s.size() - 1).getX(), 0));
+        s.add(new Vector2D(0, 0));
+        return Collections.unmodifiableList(s);
     }
 
     @Override
