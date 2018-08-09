@@ -17,7 +17,6 @@ import javafx.fxml.FXMLLoader;
 import javafx.geometry.Rectangle2D;
 import javafx.scene.Scene;
 import javafx.scene.canvas.Canvas;
-import javafx.scene.canvas.GraphicsContext;
 import javafx.scene.control.Label;
 import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
@@ -47,9 +46,10 @@ import view.renderer.RendererImpl;
  */
 public class SceneMainController extends Application {
 
+    private static final double OFFSETRECTBUTTON = 150.0;
+    private static final double STARTING_VOLUME = 0.15;
+    private static final String CSS = "/all.css";
     private GameController gameController;
-    private GraphicsContext gc;
-    private Canvas canvas;
     private Stage primaryStage;
     private AnchorPane rootAnchorPane;
     private boolean fullScreen;
@@ -61,8 +61,6 @@ public class SceneMainController extends Application {
     private NewGameController controllerNewGame;
     private String sceneOn;
     private Renderer renderer;
-    private static final double OFFSETRECTBUTTON = 150.0;
-    private static final double STARTING_VOLUME = 0.15;
     private final SoundManager soundManager = new SoundManager();
     private MediaPlayer themeSong;
     private MediaPlayer themeSongGame;
@@ -149,7 +147,7 @@ public class SceneMainController extends Application {
             loader.setLocation(SceneMainController.class.getResource("/Menu.fxml"));
             rootAnchorPane = loader.load();
             final Scene scene = new Scene(rootAnchorPane);
-            scene.getStylesheets().add(getClass().getResource("/all.css").toExternalForm());
+            scene.getStylesheets().add(getClass().getResource(CSS).toExternalForm());
             primaryStage.setScene(scene);
             primaryStage.centerOnScreen();
             primaryStage.show();
@@ -198,7 +196,7 @@ public class SceneMainController extends Application {
             loader.setLocation(SceneMainController.class.getResource("/NewGame.fxml"));
             rootAnchorPane = loader.load();
             final Scene scene = new Scene(rootAnchorPane);
-            scene.getStylesheets().add(getClass().getResource("/all.css").toExternalForm());
+            scene.getStylesheets().add(getClass().getResource(CSS).toExternalForm());
             primaryStage.setScene(scene);
             setLayout(controllerNewGame);
             primaryStage.centerOnScreen();
@@ -225,7 +223,7 @@ public class SceneMainController extends Application {
             loader.setLocation(SceneMainController.class.getResource("/Game.fxml"));
             rootAnchorPane = loader.load();
             final Scene scene = new Scene(rootAnchorPane);
-            scene.getStylesheets().add(getClass().getResource("/all.css").toExternalForm());
+            scene.getStylesheets().add(getClass().getResource(CSS).toExternalForm());
             primaryStage.setScene(scene);
             setLayoutGame(gameController);
             primaryStage.centerOnScreen();
@@ -252,7 +250,7 @@ public class SceneMainController extends Application {
             loader.setLocation(SceneMainController.class.getResource("/Game.fxml"));
             rootAnchorPane = loader.load();
             final Scene scene = new Scene(rootAnchorPane);
-            scene.getStylesheets().add(getClass().getResource("/all.css").toExternalForm());
+            scene.getStylesheets().add(getClass().getResource(CSS).toExternalForm());
             primaryStage.setScene(scene);
             setLayoutGame(gameController);
             primaryStage.centerOnScreen();
@@ -281,7 +279,7 @@ public class SceneMainController extends Application {
             loader.setLocation(SceneMainController.class.getResource("/VictoryScreen.fxml"));
             rootAnchorPane = loader.load();
             final Scene scene = new Scene(rootAnchorPane);
-            scene.getStylesheets().add(getClass().getResource("/all.css").toExternalForm());
+            scene.getStylesheets().add(getClass().getResource(CSS).toExternalForm());
             primaryStage.setScene(scene);
             primaryStage.setWidth(getResolution().getX());
             primaryStage.setHeight(getResolution().getY());
@@ -299,6 +297,8 @@ public class SceneMainController extends Application {
         final Pane paneTot = (Pane) controller.getNode(this, "paneTot");
         final ImageView backgroundImage = (ImageView) controller.getNode(this, "backgroundImage");
         final Rectangle screenBackGround = (Rectangle) controller.getNode(this, "screenBackGround");
+        final Rectangle rectExitScreen = (Rectangle) controller.getNode(this, "rectExitScreen");
+        final Pane paneDialog = (Pane) controller.getNode(this, "paneDialog");
         if (!fullScreen) {
             paneTot.setScaleX(getResolution().getX() / getResolution().getX());
             paneTot.setScaleY(getResolution().getY() / getResolution().getY());
@@ -311,8 +311,12 @@ public class SceneMainController extends Application {
             paneTot.setLayoutY(0.0);
             paneTot.setTranslateX(getResolution().getX() / 2 - paneTot.getPrefWidth() / 2);
             paneTot.setTranslateY(getResolution().getY() / 2 - paneTot.getPrefHeight() / 2);
+            paneDialog.setLayoutX(getResolution().getX() / 2 - paneDialog.getPrefWidth() / 2);
+            paneDialog.setLayoutY(getResolution().getY() / 2 - paneDialog.getPrefHeight() / 2);
             screenBackGround.setWidth(getResolution().getX());
             screenBackGround.setHeight(getResolution().getY());
+            rectExitScreen.setWidth(getResolution().getX());
+            rectExitScreen.setHeight(getResolution().getY());
             primaryStage.centerOnScreen();
         } else {
             primaryStage.setFullScreen(true);
@@ -327,22 +331,24 @@ public class SceneMainController extends Application {
             paneTot.setScaleY(bounds.getHeight() / getResolution().getY());
             paneTot.setTranslateX(bounds.getWidth() / 2 - paneTot.getPrefWidth() / 2);
             paneTot.setTranslateY(bounds.getHeight() / 2 - paneTot.getPrefHeight() / 2);
+            paneDialog.setLayoutX(bounds.getWidth() / 2 - paneDialog.getPrefWidth() / 2);
+            paneDialog.setLayoutY(bounds.getHeight() / 2 - paneDialog.getPrefHeight() / 2);
             screenBackGround.setWidth(bounds.getWidth());
             screenBackGround.setHeight(bounds.getHeight());
+            rectExitScreen.setWidth(bounds.getWidth());
+            rectExitScreen.setHeight(bounds.getHeight());
         }
         backgroundImage.setImage(background);
     }
 
     private void setLayoutGame(final SceneController controller) {
 
-        canvas = (Canvas) controller.getNode(this, "canvasGame");
-
-        gc = canvas.getGraphicsContext2D();
-
+        final Canvas canvas = (Canvas) controller.getNode(this, "canvasGame");
         final Pane paneTot = (Pane) controller.getNode(this, "paneTot");
         final Rectangle rectButtons = (Rectangle) controller.getNode(this, "rectButtons");
         final Rectangle recInfo = (Rectangle) controller.getNodeNested(this, "recInfo", "paneUp");
         final Label lblWind = (Label) controller.getNodeNested(this, "lblWind", "paneUp");
+        final Rectangle rectExitScreen = (Rectangle) controller.getNode(this, "rectExitScreen");
 
         if (!fullScreen) {
             primaryStage.setWidth(getResolution().getX());
@@ -357,10 +363,10 @@ public class SceneMainController extends Application {
             paneTot.setLayoutX(getResolution().getX() - paneTot.getPrefWidth());
             paneTot.setLayoutY(getResolution().getY() - paneTot.getPrefHeight() - 10);
             lblWind.setLayoutX(getResolution().getX() - 100);
-
             lblWind.setLayoutX(getResolution().getX() - 100);
-
             lblWind.toFront();
+            rectExitScreen.setWidth(getResolution().getX());
+            rectExitScreen.setHeight(getResolution().getY());
 
             canvas.setWidth(getResolution().getX());
             canvas.setHeight(getResolution().getY() - rectButtons.getHeight() - recInfo.getHeight());
@@ -379,10 +385,10 @@ public class SceneMainController extends Application {
             recInfo.setWidth(bounds.getWidth());
             recInfo.setLayoutX(0.0);
             recInfo.setLayoutY(0.0);
-
             lblWind.setLayoutX(bounds.getWidth() - 100);
             lblWind.toFront();
-
+            rectExitScreen.setWidth(bounds.getWidth());
+            rectExitScreen.setHeight(bounds.getHeight());
             paneTot.setLayoutX(bounds.getWidth() / 2 - paneTot.getPrefWidth() / 2);
             paneTot.setLayoutY(bounds.getHeight() - paneTot.getPrefHeight() - 10);
             paneTot.toFront();
@@ -498,16 +504,6 @@ public class SceneMainController extends Application {
     }
 
     /**
-     * Returns the GraphicsContext of the canvas inside the Game.fxml scene.
-     *
-     * @return graphicsContext
-     */
-    public GraphicsContext getGraphicContext() {
-        return gc;
-
-    }
-
-    /**
      * Return the Renderer.
      *
      * @return renderer
@@ -553,12 +549,12 @@ public class SceneMainController extends Application {
     }
 
     /**
-     *
-     * @return list of players and colors
-     */
-    public List<Pair<String, Color>> getPlayersList() {
-        return controllerNewGame.getPlayersList();
-    }
+    *
+    * @return list of players and colors
+    */
+   public List<Pair<String, Color>> getPlayersList() {
+       return controllerNewGame.getPlayersList();
+   }
 
     /**
      * Returns the max fluid speed for the fluid selected.

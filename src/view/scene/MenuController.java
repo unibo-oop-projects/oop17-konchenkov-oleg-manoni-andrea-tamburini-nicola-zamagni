@@ -16,10 +16,12 @@ import javafx.scene.control.ListCell;
 import javafx.scene.control.Slider;
 import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
+import javafx.scene.input.KeyCode;
 import javafx.scene.input.KeyEvent;
 import javafx.scene.input.MouseEvent;
 import javafx.scene.layout.Background;
 import javafx.scene.layout.BackgroundFill;
+import javafx.scene.layout.Pane;
 import javafx.scene.paint.Color;
 import javafx.scene.shape.Rectangle;
 
@@ -29,7 +31,7 @@ import javafx.scene.shape.Rectangle;
  *
  */
 public class MenuController extends AbstractController {
-
+    private static final String PANETOT = "paneTot";
     private SceneMainController mainController;
     private final ObservableList<String> resList = FXCollections.observableArrayList();
     private final List<Node> visibleList = new ArrayList<>();
@@ -57,40 +59,58 @@ public class MenuController extends AbstractController {
     private Image demooff;
 
     private Image demoon;
-
+    @FXML
     private ImageView newGameButton;
-
+    @FXML
     private ImageView optionButton;
-
+    @FXML
     private ImageView quitButton;
-
+    @FXML
     private ImageView demoButton;
-
+    @FXML
     private ImageView backgroundImage;
-
+    @FXML
     private ImageView saveOptionButton;
-
+    @FXML
     private ImageView quitOptionButton;
-
+    @FXML
     private Button newGame;
-
+    @FXML
     private Button options;
-
+    @FXML
     private Button quit;
-
+    @FXML
     private Button demo;
-
+    @FXML
     private Button saveOption;
-
+    @FXML
     private Button quitOption;
     @FXML
     private ComboBox<String> optionCombo;
-
+    @FXML
     private Slider soundSlider;
+    @FXML
     private Slider musicSlider;
-
+    @FXML
     private Label lblChangeSound;
+    @FXML
     private Label lblChangeMusic;
+
+    /* DIALOG */
+    @FXML
+    private Pane paneDialog;
+
+    @FXML
+    private Button btnYes;
+    @FXML
+    private Button btnNo;
+    @FXML
+    private ImageView yesButton;
+    @FXML
+    private ImageView noButton;
+    @FXML
+    private Rectangle rectExitScreen;
+    /* END DIALOG */
 
     /**
      *
@@ -100,43 +120,40 @@ public class MenuController extends AbstractController {
     @Override
     public final void setMainApp(final SceneMainController mainController) {
         this.mainController = mainController;
-        newGame = (Button) getNodeNested(mainController, "newGame", "paneTot");
-        options = (Button) getNodeNested(mainController, "Options", "paneTot");
-        quit = (Button) getNodeNested(mainController, "Quit", "paneTot");
-        demo = (Button) getNodeNested(mainController, "Demo", "paneTot");
-        newGameButton = (ImageView) getNodeNested(mainController, "newGameButton", "paneTot");
-        optionButton = (ImageView) getNodeNested(mainController, "optionButton", "paneTot");
-        quitButton = (ImageView) getNodeNested(mainController, "quitButton", "paneTot");
-        demoButton = (ImageView) getNodeNested(mainController, "demoButton", "paneTot");
+        newGame = (Button) getNodeNested(mainController, "newGame", PANETOT);
+        options = (Button) getNodeNested(mainController, "Options", PANETOT);
+        quit = (Button) getNodeNested(mainController, "Quit", PANETOT);
+        demo = (Button) getNodeNested(mainController, "Demo", PANETOT);
+        newGameButton = (ImageView) getNodeNested(mainController, "newGameButton", PANETOT);
+        optionButton = (ImageView) getNodeNested(mainController, "optionButton", PANETOT);
+        quitButton = (ImageView) getNodeNested(mainController, "quitButton", PANETOT);
+        demoButton = (ImageView) getNodeNested(mainController, "demoButton", PANETOT);
         backgroundImage = (ImageView) getNode(mainController, "backgroundImage");
-        saveOptionButton = (ImageView) getNodeNested(mainController, "saveOptionButton", "paneTot");
-        quitOptionButton = (ImageView) getNodeNested(mainController, "quitOptionButton", "paneTot");
-        newGame = (Button) getNodeNested(mainController, "newGame", "paneTot");
-        options = (Button) getNodeNested(mainController, "Options", "paneTot");
-        quit = (Button) getNodeNested(mainController, "Quit", "paneTot");
-        demo = (Button) getNodeNested(mainController, "Demo", "paneTot");
-        saveOption = (Button) getNodeNested(mainController, "SaveOption", "paneTot");
-        quitOption = (Button) getNodeNested(mainController, "QuitOption", "paneTot");
-        lblChangeSound = (Label) getNodeNested(mainController, "lblChangeSound", "paneTot");
-        lblChangeMusic = (Label) getNodeNested(mainController, "lblChangeMusic", "paneTot");
-        musicSlider = (Slider) getNodeNested(mainController, "musicSlider", "paneTot");
-        soundSlider = (Slider) getNodeNested(mainController, "soundSlider", "paneTot");
+        saveOptionButton = (ImageView) getNodeNested(mainController, "saveOptionButton", PANETOT);
+        quitOptionButton = (ImageView) getNodeNested(mainController, "quitOptionButton", PANETOT);
+        saveOption = (Button) getNodeNested(mainController, "SaveOption", PANETOT);
+        quitOption = (Button) getNodeNested(mainController, "QuitOption", PANETOT);
+        lblChangeSound = (Label) getNodeNested(mainController, "lblChangeSound", PANETOT);
+        lblChangeMusic = (Label) getNodeNested(mainController, "lblChangeMusic", PANETOT);
+        musicSlider = (Slider) getNodeNested(mainController, "musicSlider", PANETOT);
+        soundSlider = (Slider) getNodeNested(mainController, "soundSlider", PANETOT);
 
         setVisibleList();
         setImages();
         setListener();
+        setDialog();
     }
 
     private void setVisibleList() {
 
-        visibleList.add(getNodeNested(mainController, "optionRect", "paneTot"));
-        visibleList.add(getNodeNested(mainController, "resolutionRect", "paneTot"));
-        visibleList.add(getNodeNested(mainController, "musicRect", "paneTot"));
-        visibleList.add(getNodeNested(mainController, "soundRect", "paneTot"));
+        visibleList.add(getNodeNested(mainController, "optionRect", PANETOT));
+        visibleList.add(getNodeNested(mainController, "resolutionRect", PANETOT));
+        visibleList.add(getNodeNested(mainController, "musicRect", PANETOT));
+        visibleList.add(getNodeNested(mainController, "soundRect", PANETOT));
 
-        visibleList.add(getNodeNested(mainController, "lblRes", "paneTot"));
-        visibleList.add(getNodeNested(mainController, "lblMusic", "paneTot"));
-        visibleList.add(getNodeNested(mainController, "lblSound", "paneTot"));
+        visibleList.add(getNodeNested(mainController, "lblRes", PANETOT));
+        visibleList.add(getNodeNested(mainController, "lblMusic", PANETOT));
+        visibleList.add(getNodeNested(mainController, "lblSound", PANETOT));
         visibleList.add(lblChangeSound);
         visibleList.add(lblChangeMusic);
         visibleList.add(optionCombo);
@@ -147,13 +164,10 @@ public class MenuController extends AbstractController {
         visibleList.add(saveOptionButton);
         visibleList.add(quitOptionButton);
         visibleList.add(getNode(mainController, "screenBackGround"));
-        visibleList.add(getNodeNested(mainController, "checkFull", "paneTot"));
+        visibleList.add(getNodeNested(mainController, "checkFull", PANETOT));
         optionCombo.setStyle("-fx-text-fill: white;  -fx-background-color: black;");
         optionCombo.setCellFactory(param -> {
             final ListCell<String> cell = new ListCell<String>() {
-                {
-                    super.setPrefWidth(100);
-                }
 
                 @Override
                 public void updateItem(final String item, final boolean empty) {
@@ -200,16 +214,22 @@ public class MenuController extends AbstractController {
 
         newGame.addEventFilter(MouseEvent.MOUSE_ENTERED, e -> newGameButton.setImage(newgameon));
         newGame.addEventFilter(MouseEvent.MOUSE_EXITED, e -> newGameButton.setImage(newgameoff));
-        options.addEventFilter(MouseEvent.MOUSE_ENTERED, e -> optionButton.setImage(optionon));
-        options.addEventFilter(MouseEvent.MOUSE_EXITED, e -> optionButton.setImage(optionoff));
-        quit.addEventFilter(MouseEvent.MOUSE_ENTERED, e -> quitButton.setImage(quiton));
-        quit.addEventFilter(MouseEvent.MOUSE_EXITED, e -> quitButton.setImage(quitoff));
+        newGame.addEventFilter(MouseEvent.MOUSE_CLICKED, e -> actionNewGame());
         demo.addEventFilter(MouseEvent.MOUSE_ENTERED, e -> demoButton.setImage(demoon));
         demo.addEventFilter(MouseEvent.MOUSE_EXITED, e -> demoButton.setImage(demooff));
+        demo.addEventFilter(MouseEvent.MOUSE_CLICKED, e -> actionDemo());
+        options.addEventFilter(MouseEvent.MOUSE_ENTERED, e -> optionButton.setImage(optionon));
+        options.addEventFilter(MouseEvent.MOUSE_EXITED, e -> optionButton.setImage(optionoff));
+        options.addEventFilter(MouseEvent.MOUSE_CLICKED, e -> actionOption());
+        quit.addEventFilter(MouseEvent.MOUSE_ENTERED, e -> quitButton.setImage(quiton));
+        quit.addEventFilter(MouseEvent.MOUSE_EXITED, e -> quitButton.setImage(quitoff));
+        quit.addEventFilter(MouseEvent.MOUSE_CLICKED, e -> actionQuit());
         saveOption.addEventFilter(MouseEvent.MOUSE_ENTERED, e -> saveOptionButton.setImage(saveoptionon));
         saveOption.addEventFilter(MouseEvent.MOUSE_EXITED, e -> saveOptionButton.setImage(saveoptionoff));
+        saveOption.addEventFilter(MouseEvent.MOUSE_CLICKED, e -> actionOptionSave());
         quitOption.addEventFilter(MouseEvent.MOUSE_ENTERED, e -> quitOptionButton.setImage(quitoptionon));
         quitOption.addEventFilter(MouseEvent.MOUSE_EXITED, e -> quitOptionButton.setImage(quitoptionoff));
+        quitOption.addEventFilter(MouseEvent.MOUSE_CLICKED, e -> actionOptionQuit());
 
         musicSlider.addEventFilter(MouseEvent.ANY, e -> {
             changedMusic();
@@ -223,6 +243,23 @@ public class MenuController extends AbstractController {
         soundSlider.addEventFilter(KeyEvent.ANY, e -> {
             changedSound();
         });
+        mainController.getPrimaryStage().addEventFilter(KeyEvent.KEY_PRESSED, e -> {
+            if (e.getCode().equals(KeyCode.ESCAPE)) {
+                if (paneDialog.isVisible()) {
+                    closeDialog();
+                    e.consume();
+
+                } else {
+                    openDialog();
+                    e.consume();
+
+                }
+            }
+        });
+        mainController.getPrimaryStage().setOnCloseRequest(e -> {
+            openDialog();
+            e.consume();
+        });
 
     }
 
@@ -233,11 +270,11 @@ public class MenuController extends AbstractController {
 
     @FXML
     private void changedSound() {
-        lblChangeSound.setText(String.valueOf(((int) Math.floor(soundSlider.getValue()))));
+        lblChangeSound.setText(String.valueOf((int) Math.floor(soundSlider.getValue())));
     }
 
     @FXML
-    private void sceneNewGame() {
+    private void actionNewGame() {
         mainController.sceneNewGame();
     }
 
@@ -257,11 +294,13 @@ public class MenuController extends AbstractController {
         optionCombo.setItems(resList);
         optionCombo.getSelectionModel().select(mainController.getResolution().getName());
         ((Rectangle) getNode(mainController, "screenBackGround")).setVisible(true);
-        ((CheckBox) getNodeNested(mainController, "checkFull", "paneTot")).setSelected(mainController.isFullScreen());
+        ((CheckBox) getNodeNested(mainController, "checkFull", PANETOT)).setSelected(mainController.isFullScreen());
         musicSlider.setValue(mainController.getSoundManager().getMusicVolume() * 100);
         soundSlider.setValue(mainController.getSoundManager().getSoundVolume() * 100);
-        lblChangeSound.setText(String.valueOf((int) Math.floor(mainController.getSoundManager().getSoundVolume() * 100)));
-        lblChangeMusic.setText(String.valueOf((int) Math.floor(mainController.getSoundManager().getMusicVolume() * 100)));
+        lblChangeSound
+                .setText(String.valueOf((int) Math.floor(mainController.getSoundManager().getSoundVolume() * 100)));
+        lblChangeMusic
+                .setText(String.valueOf((int) Math.floor(mainController.getSoundManager().getMusicVolume() * 100)));
     }
 
     @FXML
@@ -272,7 +311,8 @@ public class MenuController extends AbstractController {
         quit.setDisable(false);
         demo.setDisable(false);
         mainController.changeOptions(optionCombo.getSelectionModel().getSelectedItem(),
-                ((CheckBox) getNodeNested(mainController, "checkFull", "paneTot")).isSelected() ? true : false, Math.floor(musicSlider.getValue()), Math.floor(soundSlider.getValue()));
+                ((CheckBox) getNodeNested(mainController, "checkFull", PANETOT)).isSelected() ? true : false,
+                Math.floor(musicSlider.getValue()), Math.floor(soundSlider.getValue()));
     }
 
     @FXML
@@ -288,5 +328,56 @@ public class MenuController extends AbstractController {
     @FXML
     private void actionQuit() {
         mainController.closePrimaryStage();
+    }
+
+    /* DIALOG */
+    /**
+     * Describes the action of pressing the button "Yes".
+     */
+    @FXML
+    public void actionYesDialog() {
+        mainController.closePrimaryStage();
+    }
+
+    /**
+     * Describes the action of pressing the button "No".
+     */
+    @FXML
+    public void actionNoDialog() {
+        paneDialog.setVisible(false);
+        rectExitScreen.setVisible(false);
+    }
+
+    private void setImagesDialog() {
+        yesButton.setImage(new Image(File.separator + "dialog_yes_off.png"));
+        noButton.setImage(new Image(File.separator + "dialog_no_off.png"));
+    }
+
+    private void setListenerDialog() {
+        btnYes.setOnAction(event -> actionYesDialog());
+        btnNo.setOnAction(event -> actionNoDialog());
+        btnYes.addEventFilter(MouseEvent.MOUSE_ENTERED,
+                event -> yesButton.setImage(new Image(File.separator + "dialog_yes_on.png")));
+        btnYes.addEventFilter(MouseEvent.MOUSE_EXITED,
+                event -> yesButton.setImage(new Image(File.separator + "dialog_yes_off.png")));
+        btnNo.addEventFilter(MouseEvent.MOUSE_ENTERED,
+                event -> noButton.setImage(new Image(File.separator + "dialog_no_on.png")));
+        btnNo.addEventFilter(MouseEvent.MOUSE_EXITED,
+                event -> noButton.setImage(new Image(File.separator + "dialog_no_off.png")));
+    }
+
+    private void setDialog() {
+        setImagesDialog();
+        setListenerDialog();
+    }
+
+    private void openDialog() {
+        paneDialog.setVisible(true);
+        rectExitScreen.setVisible(true);
+    }
+
+    private void closeDialog() {
+        paneDialog.setVisible(false);
+        rectExitScreen.setVisible(false);
     }
 }

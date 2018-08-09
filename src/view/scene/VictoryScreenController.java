@@ -9,6 +9,8 @@ import javafx.fxml.FXML;
 import javafx.scene.control.Button;
 import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
+import javafx.scene.input.KeyCode;
+import javafx.scene.input.KeyEvent;
 import javafx.scene.input.MouseEvent;
 import javafx.scene.layout.Pane;
 import javafx.scene.shape.Rectangle;
@@ -21,16 +23,15 @@ import model.player.Player;
  */
 public class VictoryScreenController extends AbstractController {
 
+    private static final String PANETOT = "paneTot";
     private SceneMainController mainController;
-
     private ObservableList<Player> playersList = FXCollections.observableArrayList();
-
     private Button btnMenu;
-
     private ImageView menu;
-
+    /* DIALOG */
     @FXML
     private Pane paneDialog;
+
     @FXML
     private Button btnYes;
     @FXML
@@ -41,17 +42,19 @@ public class VictoryScreenController extends AbstractController {
     private ImageView noButton;
     @FXML
     private Rectangle rectExitScreen;
+    /* END DIALOG */
 
     @Override
     public final void setMainApp(final SceneMainController mainController) {
         this.mainController = mainController;
-        btnMenu = (Button) getNodeNested(mainController, "btnMenu", "paneTot");
-        menu = (ImageView) getNodeNested(mainController, "Menu", "paneTot");
+        btnMenu = (Button) getNodeNested(mainController, "btnMenu", PANETOT);
+        menu = (ImageView) getNodeNested(mainController, "Menu", PANETOT);
         btnMenu.setLayoutY(mainController.getResolution().getY() - btnMenu.getPrefHeight() - 10);
         menu.setLayoutY(btnMenu.getLayoutY());
         btnMenu.setLayoutX(menu.getLayoutX());
         setListener();
         setImages();
+        setDialog();
     }
 
     private void setListener() {
@@ -67,6 +70,23 @@ public class VictoryScreenController extends AbstractController {
                 menu.setImage(new Image(File.separator + "victory_back_off.png"));
             }
         });
+        mainController.getPrimaryStage().addEventFilter(KeyEvent.KEY_PRESSED, e -> {
+            if (e.getCode().equals(KeyCode.ESCAPE)) {
+                if (paneDialog.isVisible()) {
+                    closeDialog();
+                    e.consume();
+
+                } else {
+                    openDialog();
+                    e.consume();
+
+                }
+            }
+        });
+        mainController.getPrimaryStage().setOnCloseRequest(e -> {
+            openDialog();
+            e.consume();
+        });
     }
 
     /**
@@ -76,25 +96,67 @@ public class VictoryScreenController extends AbstractController {
      *            playerList
      */
     public VictoryScreenController(final List<Player> playersList) {
-        super();
         this.playersList = FXCollections.observableArrayList(playersList);
-    }
-
-    /**
-     * Basic Constructor.
-     */
-    public VictoryScreenController() {
-        super();
     }
 
     private void setImages() {
         menu.setImage(new Image(File.separator + "victory_back_off.png"));
 
-        ((ImageView) getNodeNested(mainController, "posto1", "paneTot"))
+        ((ImageView) getNodeNested(mainController, "posto1", PANETOT))
                 .setImage(new Image(File.separator + "victory_first.png"));
-        ((ImageView) getNodeNested(mainController, "posto2", "paneTot"))
+        ((ImageView) getNodeNested(mainController, "posto2", PANETOT))
                 .setImage(new Image(File.separator + "victory_second.png"));
-        ((ImageView) getNodeNested(mainController, "posto3", "paneTot"))
+        ((ImageView) getNodeNested(mainController, "posto3", PANETOT))
                 .setImage(new Image(File.separator + "victory_third.png"));
+    }
+    /* DIALOG */
+    /**
+     * Describes the action of pressing the button "Yes".
+     */
+    @FXML
+    public void actionYesDialog() {
+        mainController.closePrimaryStage();
+    }
+
+    /**
+     * Describes the action of pressing the button "No".
+     */
+    @FXML
+    public void actionNoDialog() {
+        paneDialog.setVisible(false);
+        rectExitScreen.setVisible(false);
+    }
+
+    private void setImagesDialog() {
+        yesButton.setImage(new Image(File.separator + "dialog_yes_off.png"));
+        noButton.setImage(new Image(File.separator + "dialog_no_off.png"));
+    }
+
+    private void setListenerDialog() {
+        btnYes.setOnAction(event -> actionYesDialog());
+        btnNo.setOnAction(event -> actionNoDialog());
+        btnYes.addEventFilter(MouseEvent.MOUSE_ENTERED,
+                event -> yesButton.setImage(new Image(File.separator + "dialog_yes_on.png")));
+        btnYes.addEventFilter(MouseEvent.MOUSE_EXITED,
+                event -> yesButton.setImage(new Image(File.separator + "dialog_yes_off.png")));
+        btnNo.addEventFilter(MouseEvent.MOUSE_ENTERED,
+                event -> noButton.setImage(new Image(File.separator + "dialog_no_on.png")));
+        btnNo.addEventFilter(MouseEvent.MOUSE_EXITED,
+                event -> noButton.setImage(new Image(File.separator + "dialog_no_off.png")));
+    }
+
+    private void setDialog() {
+        setImagesDialog();
+        setListenerDialog();
+    }
+
+    private void openDialog() {
+        paneDialog.setVisible(true);
+        rectExitScreen.setVisible(true);
+    }
+
+    private void closeDialog() {
+        paneDialog.setVisible(false);
+        rectExitScreen.setVisible(false);
     }
 }

@@ -26,7 +26,7 @@
       <Rectangle fx:id="screenBackGround" arcHeight="5.0" arcWidth="5.0" height="768.0" opacity="0.51" stroke="BLACK" strokeType="INSIDE" visible="false" width="1024.0" />
       <Pane fx:id="paneTot" layoutY="6.0" maxHeight="768.0" maxWidth="1024.0" minHeight="768.0" minWidth="1024.0" prefHeight="768.0" prefWidth="1024.0">
          <children>
-            <Button fx:id="newGame" focusTraversable="false" layoutX="387.0" layoutY="435.0" mnemonicParsing="false" onAction="#sceneNewGame" prefHeight="31.0" prefWidth="251.0" text="New Game" textAlignment="CENTER">
+            <Button fx:id="newGame" focusTraversable="false" layoutX="387.0" layoutY="435.0" mnemonicParsing="false" onAction="#actionNewGame" prefHeight="31.0" prefWidth="251.0" text="New Game" textAlignment="CENTER">
                <effect>
                   <Lighting>
                      <bumpInput>
@@ -166,6 +166,34 @@
                   <Font size="14.0" />
                </font>
             </Label>
+         </children>
+      </Pane>
+      <Rectangle fx:id="rectExitScreen" arcHeight="5.0" arcWidth="5.0" height="768.0" opacity="0.51" stroke="BLACK" strokeType="INSIDE" visible="false" width="1024.0" />
+      <Pane fx:id="paneDialog" layoutX="329.0" layoutY="211.0" prefHeight="277.0" prefWidth="387.0" visible="false">
+         <children>
+            <Rectangle arcHeight="5.0" arcWidth="5.0" fill="#2c2c2c" height="277.0" stroke="BLACK" strokeType="INSIDE" width="387.0" />
+            <Label id="labeldialog" layoutX="130.0" layoutY="44.0" prefHeight="50.0" prefWidth="117.0" text="QUIT?" textFill="WHITE">
+               <font>
+                  <Font size="20.0" />
+               </font>
+            </Label>
+            <Label id="labeldialog" layoutY="98.0" prefHeight="103.0" prefWidth="372.0" text="Are you sure you want to quit the game?" textFill="WHITE">
+               <font>
+                  <Font size="9.0" />
+               </font>
+            </Label>
+            <Button fx:id="btnYes" layoutX="62.0" layoutY="204.0" mnemonicParsing="false" prefHeight="42.0" prefWidth="85.0" text="Yes" />
+            <Button fx:id="btnNo" layoutX="241.0" layoutY="204.0" mnemonicParsing="false" prefHeight="42.0" prefWidth="85.0" text="No" />
+            <ImageView fx:id="yesButton" fitHeight="43.0" fitWidth="85.0" layoutX="62.0" layoutY="204.0" mouseTransparent="true" pickOnBounds="true">
+               <image>
+                  <Image url="@../../../scorchalfa/res/buttons/dialogyesoff.png" />
+               </image>
+            </ImageView>
+            <ImageView fx:id="noButton" fitHeight="43.0" fitWidth="85.0" layoutX="241.0" layoutY="204.0" mouseTransparent="true" pickOnBounds="true">
+               <image>
+                  <Image url="@../../../scorchalfa/res/buttons/dialognooff.png" />
+               </image>
+            </ImageView>
          </children>
       </Pane>
    </children>
