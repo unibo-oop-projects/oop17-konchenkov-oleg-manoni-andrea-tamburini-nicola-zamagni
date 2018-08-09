@@ -28,22 +28,6 @@ public interface Terrain {
     Polycollider2D getPolycollider();
 
     /**
-     *
-     * @return List of terrain points as Vector2D
-     */
-    @Deprecated
-    List<Vector2D> getTerrainPoints();
-
-    /**
-     * replace with getOutlinesPoints.
-     * 
-     * @return surface points
-     */
-    @Deprecated
-    List<Vector2D> getSurfacePoints();
-
-
-    /**
      * update terrain.
      *
      * @param timestep

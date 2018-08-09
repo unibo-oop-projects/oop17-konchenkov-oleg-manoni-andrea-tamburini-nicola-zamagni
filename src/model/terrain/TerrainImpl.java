@@ -137,18 +137,22 @@ public final class TerrainImpl implements Terrain {
         poly = new Polycollider2DImpl(t);
     }
 
-    @Override
-    public List<Vector2D> getTerrainPoints() {
-        return Collections.unmodifiableList(terrain);
-    }
-
-    @Override
-    public List<Vector2D> getSurfacePoints() {
+    private List<Vector2D> getSurfacePoints() {
         return Collections.unmodifiableList(surface);
     }
 
     @Override
     public void update(final double timestep) {
+        if (!isStationary()) {
+            updatePolycollider();
+            fall.stream().peek(f -> f.update(timestep)).peek(f -> f.collide(poly, timestep, 0.0))
+                    .filter(f -> f.isStationary()).collect(Collectors.toList()).forEach(f -> {
+                        terrain.addAll(f.getAllPoints());
+                        updateSurface(f.getInitialPoint().getX(), f.getFinalPoint().getX());
+                        fall.remove(f);
+                    });
+
+        }
     }
 
     @Override
