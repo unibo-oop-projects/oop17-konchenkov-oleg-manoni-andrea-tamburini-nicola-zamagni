@@ -3,6 +3,7 @@ package model.player;
 import java.util.List;
 
 import javafx.util.Pair;
+import model.match.ScoreManager;
 import model.projectile.ProjectileType;
 import model.tank.Tank;
 
@@ -55,7 +56,11 @@ public interface Player {
      * @return player's ranking
      */
     int getRanking();
-
+    /**
+     * 
+     * @return player's score manager
+     */
+    ScoreManager getScoreManager();
     /**
      *
      * @param ranking

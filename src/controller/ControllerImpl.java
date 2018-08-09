@@ -20,7 +20,7 @@ import view.View;
  */
 public final class ControllerImpl implements Controller {
 
-    private static final ControllerImpl CONTROLLER = null;
+    private static final ControllerImpl C = null;
     private View view;
     private GameManager gameManager;
     private LocationJSON locationJSON;
@@ -35,7 +35,7 @@ public final class ControllerImpl implements Controller {
      * @return instance of controller.
      */
     public static ControllerImpl getInstanceOf() {
-        return ControllerImpl.CONTROLLER == null ? new ControllerImpl() : ControllerImpl.CONTROLLER;
+        return ControllerImpl.C == null ? new ControllerImpl() : ControllerImpl.C;
     }
 
     @Override
@@ -58,6 +58,7 @@ public final class ControllerImpl implements Controller {
         case START_GAME:
 
             gameManager = new BasicGameManagerCreator().createGameMode(GameModeType.MATCH, this, view);
+            setGameManager(gameManager);
             gameManager.tankFall();
 
             break;
@@ -65,6 +66,7 @@ public final class ControllerImpl implements Controller {
         case START_DEMO:
 
             gameManager = new BasicGameManagerCreator().createGameMode(GameModeType.DEMO, this, view);
+            setGameManager(gameManager);
             gameManager.tankFall();
 
             break;
@@ -134,6 +136,10 @@ public final class ControllerImpl implements Controller {
     @Override
     public TankShapeJSON getTankShapeJSON() {
         return tankShapeJSON;
+    }
+
+    private void setGameManager(final GameManager gameManager) {
+        this.gameManager = gameManager;
     }
 
 }
