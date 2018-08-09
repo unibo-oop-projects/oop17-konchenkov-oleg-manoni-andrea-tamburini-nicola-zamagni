@@ -28,8 +28,7 @@ public final class ViewImpl implements View {
 
     @Override
     public Renderer getRenderer() {
-        // TODO Auto-generated method stub
-        return null;
+        return sceneMainController.getRenderer();
     }
 
     @Override
