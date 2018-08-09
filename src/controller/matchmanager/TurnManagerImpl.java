@@ -61,163 +61,58 @@ public final class TurnManagerImpl implements TurnManager {
             public void handle(final long now) {
                 switch (status) {
 
-                case PHASE0: /* projectile motion until landing, creation of an explosion list. */
-
-                    // UPDATE
-                    model.getFlyingProjectiles().get(PROJECTILE_INDEX).update(TIME_STEP);
-                    // COLLISION
-                    /* check collision projectile vs tank */
-                    model.getPlayers().stream().map(player -> player.getTank()).forEach(tank -> {
-                        if (model.getFlyingProjectiles().get(PROJECTILE_INDEX)
-                                .checkAnyFragmentCollision(tank.getPolycollider2D())) {
-                            model.getFlyingProjectiles().get(PROJECTILE_INDEX).collide(tank.getPolycollider2D(),
-                                    TIME_STEP, COR_PROJECTILE_VS_TANK);
-                            tank.setDestroyed(true);
-                            /* populates list of tank explosions */
-                            model.addTankExplosion(
-                                    new ExplosionImpl(tank.getPosition(), tank.getExplosionRadius(), EXPLOSION_TIME));
-                        }
-                    });
-                    /* check collision projectile vs terrain */
-                    if (model.getFlyingProjectiles().get(PROJECTILE_INDEX)
-                            .checkAnyFragmentCollision(model.getTerrain().getPolycollider())) {
-                        model.getFlyingProjectiles().get(PROJECTILE_INDEX).collide(model.getTerrain().getPolycollider(),
-                                TIME_STEP, COR_PROJECTILE_VS_TERRAIN);
-
-                    }
-
-                    // RENDER
-                    /* CHECK PROJECTILE REMOTION!! */
-                    view.getRenderer().clearScreen();
-                    view.getRenderer().renderTerrain(model.getTerrain());
-                    view.getRenderer().renderTankList(getAlivePlayersTank());
-                    view.getRenderer().renderProjectile(model.getFlyingProjectiles().get(PROJECTILE_INDEX));
-                    /* builds list of landing explosions */
-                    if (model.getFlyingProjectiles().get(PROJECTILE_INDEX).getNumberOfFragments() == model
-                            .getFlyingProjectiles().get(PROJECTILE_INDEX).getFragmentLandingPoint().size()) {
-                        model.getFlyingProjectiles().get(PROJECTILE_INDEX).getFragmentLandingPoint().stream()
-                                .map(p -> new ExplosionImpl(p,
-                                        model.getFlyingProjectiles().get(PROJECTILE_INDEX).getBlastRadius(),
-                                        EXPLOSION_TIME))
-                                .forEach(e -> model.addLandingExplosion(e));
-                        /* removing projectile from the battlefield after landing explosion creation */
-                        model.removeProjectilesFromBattelfield();
+                case PHASE0:
+                    projectileMotion();
+                    if (model.getFlyingProjectiles().isEmpty()) {
                         status = Status.PHASE1;
                     }
                     break;
 
-                case PHASE1: /* landing explosions */
-                    model.getLandingExplosion().forEach(e -> {
-                        e.update(TIME_STEP);
-                    });
-
-                    if (!terrainExplosionSound) {
-                        soundManager.getSoundExplosion().play();
-                        terrainExplosionSound = true;
-                    }
-                    view.getRenderer().clearScreen();
-                    /*
-                     * when explosion apex is reached, chunks of terrain must be removed from
-                     * terrain models
-                     */
-                    if (model.getLandingExplosion().stream().allMatch(e -> e.isApexTime(TIME_STEP))) {
-                        model.getTerrain().explode(model.getLandingExplosion());
-                    }
-                    view.getRenderer().renderTerrain(model.getTerrain());
-                    view.getRenderer().renderTankList(getAlivePlayersTank());
-                    view.getRenderer().renderExplosionList(model.getLandingExplosion());
+                case PHASE1:
+                    landingExplosions();
                     if (model.getLandingExplosion().stream().allMatch(e -> e.isExploded())) {
                         status = Status.PHASE2;
                     }
+
                     break;
 
-                case PHASE2: /* tank explosions */
-                    view.getRenderer().clearScreen();
-                    /*
-                     * when explosion apex is reached, chunks of terrain must be removed from
-                     * terrain models
-                     */
-                    model.getTankExplosion().forEach(e -> {
-                        e.update(TIME_STEP);
-                        if (model.getTankExplosion().stream().allMatch(ex -> ex.isApexTime(TIME_STEP))) {
-                            model.getTerrain().explode(model.getTankExplosion());
-                        }
-                    });
-                    if (!tankExplosionSound) {
-                        soundManager.getSoundExplosion().play();
-                        tankExplosionSound = true;
-                    }
-                    view.getRenderer().renderTerrain(model.getTerrain());
-                    /* render the right tanks */
-                    getMissedTank().forEach(t -> view.getRenderer().renderTank(t));
-                    getHittedTank().stream()
-                            .map(t -> IntStream.range(0, getExplosionApexNotReached().size())
-                                    .mapToObj(i -> getExplosionApexNotReached().get(i))
-                                    .filter(e -> e.getPosition().equals(t.getPosition())));
-                    getExplosionApexNotReached().stream()
-                            .map(e -> IntStream.range(0, getHittedTank().size()).mapToObj(i -> getHittedTank().get(i))
-                                    .filter(t -> t.getPosition().equals(e.getPosition())))
-                            .flatMap(Function.identity()).forEach(t -> view.getRenderer().renderTank(t));
-                    view.getRenderer().renderExplosionList(model.getTankExplosion());
+                case PHASE2:
+                    tanksExplosions();
                     if (model.getTankExplosion().stream().allMatch(e -> e.isExploded())) {
                         status = Status.PHASE3;
                     }
 
                     break;
 
-                case PHASE3: /*
-                              * sets destroyed tanks players to dead and removing explosions from the
-                              * battlefield
-                              */
-                    model.getPlayers().stream().filter(p -> p.getTank().isDestroyed()).forEach(p -> p.setAlive(false));
-                    model.removeLandingExplosions();
-                    model.removeTankExplosions();
+                case PHASE3:
+                    removeExplosions();
                     status = Status.PHASE4;
+
                     break;
 
-                case PHASE4: /* terrain settlement */
-                    if (!settlmentSound) {
-                        soundManager.getSoundFallingRocks().play();
-                        settlmentSound = true;
-                    }
-                    model.getTerrain().update(TIME_STEP);
-                    view.getRenderer().clearScreen();
-                    view.getRenderer().renderTerrain(model.getTerrain());
-                    view.getRenderer().renderTankList(getAlivePlayersTank());
+                case PHASE4:
+                    terrainSettlement();
                     if (model.getTerrain().isStationary()) {
                         status = Status.PHASE5;
                     }
                     break;
 
-                case PHASE5: /* tank settlement and so a player's turn ending */
-                    getAlivePlayersTank().forEach(t -> t.setFalling());
-                    getAlivePlayersTank().forEach(t -> t.update(TIME_STEP));
-                    getAlivePlayersTank().stream()
-                            .filter(t -> model.getTerrain().getPolycollider().isIntersected(t.getPreviousPosition(),
-                                    t.getPosition(), t.getVelocity()))
-                            .forEach(t -> t.collide(model.getTerrain().getPolycollider(), TIME_STEP,
-                                    COR_TANK_VS_TERRAIN));
-
+                case PHASE5:
+                    tankSettlement();
                     if (model.getPlayers().stream().map(p -> p.getTank()).allMatch(tank -> tank.isStationary())) {
                         model.getPlayers().stream().map(p -> p.getTank()).collect(Collectors.toList()).forEach(t -> {
                             gameManager.randomizeAngleIfProhibited();
                         });
                         status = Status.PHASE6;
                     }
-                    view.getRenderer().clearScreen();
-                    view.getRenderer().renderTerrain(model.getTerrain());
-                    view.getRenderer().renderTankList(getAlivePlayersTank());
+
                     break;
                 case PHASE6:
-                    turnStarted = false;
-                    sounds();
-                    view.getSceneMainController().enableGameNodes();
-                    stop();
-                    gameManager.isGameEnded();
+                    turnEnd();
                     status = Status.PHASE0;
+
                     break;
-                case PHASE7:
-                    break;
+
                 default:
                     break;
                 }
@@ -240,6 +135,163 @@ public final class TurnManagerImpl implements TurnManager {
     @Override
     public void setGameManger(final GameManager gameManager) {
         this.gameManager = gameManager;
+    }
+
+    /**
+     * projectile motion until landing and creation of an explosion list.
+     */
+    private void projectileMotion() {
+        // UPDATE
+        model.getFlyingProjectiles().get(PROJECTILE_INDEX).update(TIME_STEP);
+        // COLLISION
+        /* check collision projectile vs tank */
+        model.getPlayers().stream().map(player -> player.getTank()).forEach(tank -> {
+            if (model.getFlyingProjectiles().get(PROJECTILE_INDEX)
+                    .checkAnyFragmentCollision(tank.getPolycollider2D())) {
+                model.getFlyingProjectiles().get(PROJECTILE_INDEX).collide(tank.getPolycollider2D(), TIME_STEP,
+                        COR_PROJECTILE_VS_TANK);
+                tank.setDestroyed(true);
+                /* populates list of tank explosions */
+                model.addTankExplosion(
+                        new ExplosionImpl(tank.getPosition(), tank.getExplosionRadius(), EXPLOSION_TIME));
+            }
+        });
+        /* check collision projectile vs terrain */
+        if (model.getFlyingProjectiles().get(PROJECTILE_INDEX)
+                .checkAnyFragmentCollision(model.getTerrain().getPolycollider())) {
+            model.getFlyingProjectiles().get(PROJECTILE_INDEX).collide(model.getTerrain().getPolycollider(), TIME_STEP,
+                    COR_PROJECTILE_VS_TERRAIN);
+        }
+
+        // RENDER
+        /* CHECK PROJECTILE REMOTION!! */
+        renderTerrainAndTanks();
+        view.getRenderer().renderProjectile(model.getFlyingProjectiles().get(PROJECTILE_INDEX));
+        /* builds list of landing explosions */
+        if (model.getFlyingProjectiles().get(PROJECTILE_INDEX).getNumberOfFragments() == model.getFlyingProjectiles()
+                .get(PROJECTILE_INDEX).getFragmentLandingPoint().size()) {
+            model.getFlyingProjectiles().get(PROJECTILE_INDEX).getFragmentLandingPoint().stream()
+                    .map(p -> new ExplosionImpl(p, model.getFlyingProjectiles().get(PROJECTILE_INDEX).getBlastRadius(),
+                            EXPLOSION_TIME))
+                    .forEach(e -> model.addLandingExplosion(e));
+            /* removing projectile from the battlefield after landing explosion creation */
+            model.removeProjectilesFromBattelfield();
+        }
+    }
+
+    /**
+     * Projectiles explosions against the terrain.
+     */
+    private void landingExplosions() {
+        model.getLandingExplosion().forEach(e -> {
+            e.update(TIME_STEP);
+        });
+
+        if (!terrainExplosionSound) {
+            soundManager.getSoundExplosion().play();
+            terrainExplosionSound = true;
+        }
+        view.getRenderer().clearScreen();
+        /*
+         * when explosion apex is reached, chunks of terrain must be removed from
+         * terrain models
+         */
+        if (model.getLandingExplosion().stream().allMatch(e -> e.isApexTime(TIME_STEP))) {
+            model.getTerrain().explode(model.getLandingExplosion());
+        }
+        renderTerrainAndTanks();
+        view.getRenderer().renderExplosionList(model.getLandingExplosion());
+
+    }
+
+    /**
+     * hitted tanks explosion against the terrain.
+     */
+    private void tanksExplosions() {
+        view.getRenderer().clearScreen();
+        /*
+         * when explosion apex is reached, chunks of terrain must be removed from
+         * terrain models
+         */
+        model.getTankExplosion().forEach(e -> {
+            e.update(TIME_STEP);
+            if (model.getTankExplosion().stream().allMatch(ex -> ex.isApexTime(TIME_STEP))) {
+                model.getTerrain().explode(model.getTankExplosion());
+            }
+        });
+        if (!tankExplosionSound) {
+            soundManager.getSoundExplosion().play();
+            tankExplosionSound = true;
+        }
+        view.getRenderer().renderTerrain(model.getTerrain());
+        /* render the right tanks */
+        getMissedTank().forEach(t -> view.getRenderer().renderTank(t));
+        getHittedTank().stream()
+                .map(t -> IntStream.range(0, getExplosionApexNotReached().size())
+                        .mapToObj(i -> getExplosionApexNotReached().get(i))
+                        .filter(e -> e.getPosition().equals(t.getPosition())));
+        getExplosionApexNotReached().stream()
+                .map(e -> IntStream.range(0, getHittedTank().size()).mapToObj(i -> getHittedTank().get(i))
+                        .filter(t -> t.getPosition().equals(e.getPosition())))
+                .flatMap(Function.identity()).forEach(t -> view.getRenderer().renderTank(t));
+        view.getRenderer().renderExplosionList(model.getTankExplosion());
+    }
+
+    /**
+     * Players which tank was destroyed are set to dead, removing explosions from
+     * the battlefield.
+     */
+    private void removeExplosions() {
+        model.getPlayers().stream().filter(p -> p.getTank().isDestroyed()).forEach(p -> p.setAlive(false));
+        model.removeLandingExplosions();
+        model.removeTankExplosions();
+    }
+
+    /**
+     * Settlement of the terrain after projectiles or tanks explosions.
+     */
+    private void terrainSettlement() {
+        if (!settlmentSound) {
+            soundManager.getSoundFallingRocks().play();
+            settlmentSound = true;
+        }
+        model.getTerrain().update(TIME_STEP);
+        renderTerrainAndTanks();
+    }
+
+    /**
+     * If after terrain settlement the tanks is no more colliding whit the terrain,
+     * this is going to fall a settle himself.
+     */
+    private void tankSettlement() {
+        getAlivePlayersTank().forEach(t -> t.setFalling());
+        getAlivePlayersTank().forEach(t -> t.update(TIME_STEP));
+        getAlivePlayersTank().stream()
+                .filter(t -> model.getTerrain().getPolycollider().isIntersected(t.getPreviousPosition(),
+                        t.getPosition(), t.getVelocity()))
+                .forEach(t -> t.collide(model.getTerrain().getPolycollider(), TIME_STEP, COR_TANK_VS_TERRAIN));
+
+        renderTerrainAndTanks();
+    }
+
+    /**
+     * ends the current player turn.
+     */
+    private void turnEnd() {
+        turnStarted = false;
+        sounds();
+        view.getSceneMainController().enableGameNodes();
+        stop();
+        gameManager.isGameEnded();
+    }
+
+    /**
+     *
+     */
+    private void renderTerrainAndTanks() {
+        view.getRenderer().clearScreen();
+        view.getRenderer().renderTerrain(model.getTerrain());
+        view.getRenderer().renderTankList(getAlivePlayersTank());
     }
 
     /**
