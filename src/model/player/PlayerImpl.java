@@ -3,10 +3,10 @@ package model.player;
 import java.util.List;
 import java.util.stream.Collectors;
 
-import javafx.scene.paint.Color;
 import javafx.util.Pair;
 import model.projectile.ProjectileType;
 import model.tank.Tank;
+import model.tank.TankImpl;
 
 /**
  *
@@ -31,15 +31,12 @@ public final class PlayerImpl implements Player {
      *            tank
      * @param inventory
      *            inventory
-     * @param color
-     *            color
      *
      */
-    public PlayerImpl(final String name, final Tank tank, final List<Pair<ProjectileType, Integer>> inventory,
-            final Color color) {
+    public PlayerImpl(final String name, final Tank tank, final List<Pair<ProjectileType, Integer>> inventory) {
         super();
         this.name = name;
-        this.tank = tank; // TODO use copyconstructor
+        this.tank = new TankImpl(tank);
         kill = 0;
         score = 0;
         ranking = 0;

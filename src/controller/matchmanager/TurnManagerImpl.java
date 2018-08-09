@@ -216,8 +216,7 @@ public final class TurnManagerImpl implements TurnManager {
                     gameManager.isGameEnded();
                     status = Status.PHASE0;
                     break;
-                case PHASE7:
-                    break;
+
                 default:
                     break;
                 }

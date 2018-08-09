@@ -10,11 +10,14 @@ import java.util.stream.IntStream;
 import org.apache.commons.math3.geometry.euclidean.twod.Vector2D;
 
 import controller.Controller;
+import javafx.geometry.Rectangle2D;
 import javafx.scene.paint.Color;
 import javafx.util.Pair;
 import model.Model;
 import model.ModelImpl;
+import model.battlefield.Location;
 import model.physics.particle.environment.Environment;
+import model.physics.particle.environment.GravityOnlyEnvironment;
 import model.physics.particle.environment.QuadraticDragEnvironment;
 import model.player.Player;
 import model.player.PlayerImpl;
@@ -22,7 +25,6 @@ import model.projectile.ProjectileType;
 import model.tank.TankImpl;
 import model.tank.shape.TankShapeImpl;
 import model.terrain.Terrain;
-import model.terrain.TerrainImpl;
 import view.View;
 
 /**
@@ -32,56 +34,61 @@ import view.View;
  */
 public final class BasicGameManagerCreator implements GameManagerCreator {
 
-    private static final int WIDTH = 1000;
-    private static final int HEIGHT = 300;
-    private static final int WAVE_LENGHT = 100;
     private static final double FLUID_SPEED = 0;
     private static final double SLOT_AMPLITUDE_FACTOR = 3.0;
-    private static final Vector2D G = new Vector2D(0, -9.8);
-    private static final long SEED = 124133421;
+    // private static final long SEED = (long) (1241334210 * Math.random());
     private static final int DEMO_SLOTS = 5;
     private static final int NUM_OF_PROJECTILES = 3;
 
     private Environment environment;
     private Terrain terrain;
     private List<Player> players;
-    private List<Pair<ProjectileType, Integer>> inventory;
+
     private Model model;
     private List<Integer> slots;
-    private double fluidSpeed;
 
     @Override
     public GameManager createGameMode(final GameModeType gameModeType, final Controller controller, final View view) {
 
+        final Location location = (Location) controller.getLocationsJSON().getLocationList().get(0);
         if (gameModeType == GameModeType.DEMO) {
 
-            environment = new QuadraticDragEnvironment.Builder().setGravitationalAcceleration(G)
+            environment = new QuadraticDragEnvironment.Builder().setGravitationalAcceleration(location.getGravity())
                     .setFluidDensity(FLUID_SPEED).setFluidVelocity(new Vector2D(FLUID_SPEED, 0)).build();
 
-            terrain = new TerrainImpl(SEED, HEIGHT, WAVE_LENGHT);
+            // terrain builder
 
             players = new ArrayList<>();
 
-            players.add(new PlayerImpl("DEMO", new TankImpl(Color.RED, new TankShapeImpl(), 2,
-                    tankSpawnPosition(new Random().nextInt(DEMO_SLOTS), new Random().nextInt(DEMO_SLOTS)), environment),
-                    createInventory(), Color.RED));
+            players.add(new PlayerImpl("DEMO",
+                    new TankImpl(
+                            Color.RED, new TankShapeImpl(), 2, tankSpawnPosition(new Random().nextInt(DEMO_SLOTS),
+                                    new Random().nextInt(DEMO_SLOTS), view.getSceneMainController().getBounds()),
+                            environment),
+                    createInventory()));
 
             players.get(0).getTank().setElevationAngle(Math.PI / 2.0);
 
             model = new ModelImpl(environment, terrain, players);
 
-            view.getRenderer().setTerrainWidth(WIDTH);
+            view.getRenderer().setTerrainWidth(view.getSceneMainController().getBounds().getWidth());
 
             return new DemoGameManager(model, view, controller);
 
         } else if (gameModeType == GameModeType.MATCH) {
+            if (Double.compare(view.getSceneMainController().getFluidDensity(), 0.0) == 0) {
+                environment = new GravityOnlyEnvironment.Builder()
+                        .setGravitationalAcceleration(view.getSceneMainController().getLocationGravity()).build();
+            } else {
+                environment = new QuadraticDragEnvironment.Builder()
+                        .setGravitationalAcceleration(view.getSceneMainController().getLocationGravity())
+                        .setFluidDensity(view.getSceneMainController().getFluidDensity())
+                        .setFluidVelocity(
+                                new Vector2D(getFluidSpeed(view.getSceneMainController().getMaxFluidSpeed()), 0))
+                        .build();
+            }
 
-            environment = new QuadraticDragEnvironment.Builder()
-                    .setGravitationalAcceleration(view.getSceneMainController().getLocationGravity())
-                    .setFluidDensity(view.getSceneMainController().getFluidDensity())
-                    .setFluidVelocity(new Vector2D(getFluidSpeed(view), 0)).build();
-
-            terrain = new TerrainImpl(view.getSceneMainController().getSeed(), HEIGHT, WAVE_LENGHT);
+            // terrain builder
 
             slots = IntStream.range(0, view.getSceneMainController().getPlayersList().size()).mapToObj(i -> i)
                     .collect(Collectors.toList());
@@ -90,18 +97,18 @@ public final class BasicGameManagerCreator implements GameManagerCreator {
 
             players = new ArrayList<>();
 
-            players = IntStream.range(0, slots.size())
-                    .mapToObj(i -> new PlayerImpl(view.getSceneMainController().getPlayersList().get(i).getKey(),
-                            new TankImpl(view.getSceneMainController().getPlayersList().get(i).getValue(),
-                                    new TankShapeImpl(), 2, tankSpawnPosition(slots.get(i), slots.size()), environment),
-                            createInventory(), view.getSceneMainController().getPlayersList().get(i).getValue()))
-                    .collect(Collectors.toList());
+            players = IntStream.range(0, slots.size()).mapToObj(i -> new PlayerImpl(
+                    view.getSceneMainController().getPlayersList().get(i).getKey(),
+                    new TankImpl(view.getSceneMainController().getPlayersList().get(i).getValue(), new TankShapeImpl(),
+                            2, tankSpawnPosition(slots.get(i), slots.size(), view.getSceneMainController().getBounds()),
+                            environment),
+                    createInventory())).collect(Collectors.toList());
 
             players.forEach(p -> p.getTank().setElevationAngle(Math.PI / 2.0));
 
             model = new ModelImpl(environment, terrain, players);
 
-            view.getRenderer().setTerrainWidth(WIDTH);
+            view.getRenderer().setTerrainWidth(view.getSceneMainController().getBounds().getWidth());
 
             return new ClassicGameManager(model, view, controller);
         } else {
@@ -110,23 +117,21 @@ public final class BasicGameManagerCreator implements GameManagerCreator {
 
     }
 
-    private Vector2D tankSpawnPosition(final int slotIndex, final int numOfSlots) {
-        final double slotWidth = WIDTH / numOfSlots;
+    private Vector2D tankSpawnPosition(final int slotIndex, final int numOfSlots, final Rectangle2D rectangle) {
+        final double slotWidth = rectangle.getWidth() / numOfSlots;
         final double x = (slotIndex + 0.5) * slotWidth + Math.random() * slotWidth / SLOT_AMPLITUDE_FACTOR
                 - slotWidth / (SLOT_AMPLITUDE_FACTOR * 2.0);
-        return new Vector2D(x, HEIGHT);
+        return new Vector2D(x, rectangle.getHeight());
     }
 
-    private double getFluidSpeed(final View view) {
-        fluidSpeed = view.getSceneMainController().getMaxFluidSpeed() > 0
-                ? new Random().nextInt(view.getSceneMainController().getMaxFluidSpeed() + 1)
-                : 0;
+    private double getFluidSpeed(final int maxFluidSpeed) {
+        final double fluidSpeed = maxFluidSpeed > 0 ? new Random().nextInt(maxFluidSpeed + 1) : 0;
         return new Random().nextInt(2) > 0 ? fluidSpeed : -fluidSpeed;
     }
 
     private List<Pair<ProjectileType, Integer>> createInventory() {
 
-        inventory = new ArrayList<>();
+        final List<Pair<ProjectileType, Integer>> inventory = new ArrayList<>();
 
         inventory.add(new Pair<>(ProjectileType.EXPLOSIVE, NUM_OF_PROJECTILES));
         inventory.add(new Pair<>(ProjectileType.BOUNCY, NUM_OF_PROJECTILES));
