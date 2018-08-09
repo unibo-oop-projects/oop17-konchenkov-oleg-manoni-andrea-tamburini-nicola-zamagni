@@ -8,8 +8,6 @@ import java.util.Random;
 import java.util.stream.Collectors;
 import java.util.stream.IntStream;
 
-import org.apache.commons.math3.geometry.euclidean.twod.Vector2D;
-
 import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
 import javafx.fxml.FXML;
@@ -46,15 +44,10 @@ public class NewGameController extends AbstractController {
 
     private static final String PANETOT = "paneTot";
     private SceneMainController mainController;
-    private Vector2D gravitySelected;
-    private double densitySelected;
-
+    private Location selectedLocation;
+    private Fluid selectedFluid;
     private long seedSelected;
-
     private boolean fluidStationary;
-    private Color terrainColor;
-    private double maxFluidSpeed;
-    private String backgroundImage;
 
     private final List<ColorType> colorList = new ArrayList<>();
     private ObservableList<ColorType> colorObsList;
@@ -546,17 +539,12 @@ public class NewGameController extends AbstractController {
         final Random rnd = new Random();
         // Verifica Location e Fluid
         if (comboFluid.getSelectionModel().getSelectedItem() != null) {
-            final Location selectedLocation = (Location) locationList.stream()
+            selectedLocation = (Location) locationList.stream()
                     .filter(l -> l.getName().equals(comboLocation.getSelectionModel().getSelectedItem()))
                     .collect(Collectors.toList()).get(0);
-            gravitySelected = selectedLocation.getGravity();
-            final Fluid selectedFluid = (Fluid) selectedLocation.getChild().stream()
+            selectedFluid = (Fluid) selectedLocation.getChild().stream()
                     .filter(f -> f.getName().equals(comboFluid.getSelectionModel().getSelectedItem()))
                     .collect(Collectors.toList()).get(0);
-            densitySelected = selectedFluid.getDensity();
-            maxFluidSpeed = selectedFluid.getMaxFluidSpeed();
-            backgroundImage = selectedFluid.getBackgroundImage();
-            terrainColor = selectedFluid.getTerrainColor();
         }
 
         // Verifica Seed, se omesso verrà passato Random
@@ -594,32 +582,6 @@ public class NewGameController extends AbstractController {
     }
 
     /**
-     * Returns the density of the selected Fluid.
-     *
-     * @return density
-     */
-    public double getFluidDensity() {
-        return densitySelected;
-    }
-
-    /**
-     *
-     * @return maxFluidSpeed
-     */
-    public double getMaxFluidSpeed() {
-        return maxFluidSpeed;
-    }
-
-    /**
-     * Returns the gravity of the selected Location.
-     *
-     * @return gravity
-     */
-    public Vector2D getLocationGravity() {
-        return gravitySelected;
-    }
-
-    /**
      * Returns the seed selected or generated.
      *
      * @return seed
@@ -639,18 +601,18 @@ public class NewGameController extends AbstractController {
 
     /**
      *
-     * @return terrainColor
+     * @return selectedLocation
      */
-    public Color getTerrainColor() {
-        return terrainColor;
+    public Location getLocation() {
+        return selectedLocation;
     }
 
     /**
      *
-     * @return backgroundImage
+     * @return selectedFluid
      */
-    public String getBackgroundImage() {
-        return backgroundImage;
+    public Fluid getFluid() {
+        return selectedFluid;
     }
 
     /**

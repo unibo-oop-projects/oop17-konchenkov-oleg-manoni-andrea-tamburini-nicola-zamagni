@@ -7,8 +7,6 @@ import java.util.List;
 import java.util.stream.Collectors;
 import java.util.stream.IntStream;
 
-import org.apache.commons.math3.geometry.euclidean.twod.Vector2D;
-
 import controller.Controller;
 import controller.GameStatus;
 import controller.soundmanager.SoundManager;
@@ -32,6 +30,7 @@ import javafx.util.Duration;
 import javafx.util.Pair;
 import model.battlefield.BattlefieldComponent;
 import model.battlefield.Fluid;
+import model.battlefield.Location;
 import model.player.Player;
 import model.projectile.ProjectileType;
 import model.resolution.Resolution;
@@ -225,10 +224,10 @@ public class SceneMainController extends Application {
             final Scene scene = new Scene(rootAnchorPane);
             scene.getStylesheets().add(getClass().getResource(CSS).toExternalForm());
             primaryStage.setScene(scene);
+            sceneOn = "Game.fxml";
             setLayoutGame(gameController);
             primaryStage.centerOnScreen();
             primaryStage.show();
-            sceneOn = "Game.fxml";
             gameController.setMainApp(this);
             controller.update(GameStatus.START_GAME);
         } catch (final IOException e) {
@@ -252,10 +251,10 @@ public class SceneMainController extends Application {
             final Scene scene = new Scene(rootAnchorPane);
             scene.getStylesheets().add(getClass().getResource(CSS).toExternalForm());
             primaryStage.setScene(scene);
+            sceneOn = "Demo.fxml";
             setLayoutGame(gameController);
             primaryStage.centerOnScreen();
             primaryStage.show();
-            sceneOn = "Demo.fxml";
             gameController.setMainApp(this);
             controller.update(GameStatus.START_DEMO);
         } catch (final IOException e) {
@@ -392,7 +391,6 @@ public class SceneMainController extends Application {
             paneTot.setLayoutX(bounds.getWidth() / 2 - paneTot.getPrefWidth() / 2);
             paneTot.setLayoutY(bounds.getHeight() - paneTot.getPrefHeight() - 10);
             paneTot.toFront();
-
             canvas.setWidth(bounds.getWidth());
             canvas.setHeight(bounds.getHeight() - rectButtons.getHeight() - recInfo.getHeight());
             canvas.autosize();
@@ -403,8 +401,8 @@ public class SceneMainController extends Application {
             rectButtons.setHeight(OFFSETRECTBUTTON);
         }
         if (sceneOn.equals("Game.fxml")) {
-            renderer = new RendererImpl(canvas, new Image(File.separator + controllerNewGame.getBackgroundImage()),
-                    controllerNewGame.getTerrainColor());
+            renderer = new RendererImpl(canvas, new Image(File.separator + getFluid().getBackgroundImage()),
+                    getFluid().getTerrainColor());
         } else {
             renderer = new RendererImpl(canvas, new Image(File.separator + "earth_air.png"), Color.FORESTGREEN);
         }
@@ -471,7 +469,6 @@ public class SceneMainController extends Application {
      * @return selected type of projectile to shoot.
      */
     public ProjectileType getInventoryValue() {
-
         return gameController.getInventoryValue();
     }
 
@@ -513,21 +510,26 @@ public class SceneMainController extends Application {
     }
 
     /**
-     * Returns the density of the selected Fluid.
-     *
-     * @return density
+     * Location selected for the match.
+     * 
+     * @return location
      */
-    public double getFluidDensity() {
-        return controllerNewGame.getFluidDensity();
+    public Location getLocation() {
+        return new Location(controllerNewGame.getLocation().getName(), controllerNewGame.getLocation().getGravity(),
+                controllerNewGame.getLocation().getWidth(), controllerNewGame.getLocation().getHeigth(),
+                controllerNewGame.getLocation().getWavelength(), controllerNewGame.getLocation().getChild());
     }
 
     /**
-     * Returns the gravity of the selected Location.
+     * Fluid selected for the match.
      *
-     * @return gravity
+     * @return fluid
      */
-    public Vector2D getLocationGravity() {
-        return controllerNewGame.getLocationGravity();
+    public Fluid getFluid() {
+        return new Fluid(controllerNewGame.getFluid().getName(), controllerNewGame.getFluid().getDensity(),
+                controllerNewGame.getFluid().getTerrainColor(), controllerNewGame.getFluid().getMaxFluidSpeed(),
+                controllerNewGame.getFluid().getMaxProjectileInitialSpeed(),
+                controllerNewGame.getFluid().getBackgroundImage());
     }
 
     /**
@@ -549,12 +551,12 @@ public class SceneMainController extends Application {
     }
 
     /**
-    *
-    * @return list of players and colors
-    */
-   public List<Pair<String, Color>> getPlayersList() {
-       return controllerNewGame.getPlayersList();
-   }
+     *
+     * @return list of players and colors
+     */
+    public List<Pair<String, Color>> getPlayersList() {
+        return controllerNewGame.getPlayersList();
+    }
 
     /**
      * Returns the max fluid speed for the fluid selected.
@@ -563,10 +565,9 @@ public class SceneMainController extends Application {
      */
     public int getMaxFluidSpeed() {
         if (sceneOn.equals("Game.fxml")) {
-            return (int) controllerNewGame.getMaxFluidSpeed();
+            return (int) controllerNewGame.getFluid().getMaxFluidSpeed();
         } else {
-            return (int) ((Fluid) controller.getLocationsJSON().getLocationList().get(0).getChild().get(0))
-                    .getMaxFluidSpeed();
+            return (int) ((Fluid) controller.getLocationsJSON().getLocationList().get(0).getChild().get(0)).getMaxFluidSpeed();
         }
     }
 

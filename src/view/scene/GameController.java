@@ -377,6 +377,7 @@ public class GameController extends AbstractController {
     /* DIALOG */
     @FXML
     private void actionYesDialog() {
+        controller.update(GameStatus.STOP);
         enableNodes();
         mainController.sceneMenu();
 
@@ -446,6 +447,7 @@ public class GameController extends AbstractController {
 
     private void sceneDialog() {
         if (mainController.getSceneOn().equals("Game.fxml") || mainController.getSceneOn().equals("Demo.fxml")) {
+            controller.update(GameStatus.STOP);
             paneDialog.setVisible(true);
             paneDialog.setOpacity(1);
             if (!mainController.isFullScreen()) {

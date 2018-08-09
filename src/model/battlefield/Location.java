@@ -36,7 +36,7 @@ public class Location implements BattlefieldComponent {
      *            wavelength
      */
     public Location(final String name, final Vector2D gravity, final int width, final int heigth,
-            final int wavelength, final List<Fluid> fluids) {
+            final int wavelength, final List<BattlefieldComponent> fluids) {
         this.name = name;
         this.gravity = gravity;
         this.width = width;
