@@ -123,13 +123,4 @@ public class SoundManager {
     public double getSoundVolume() {
         return soundVolume;
     }
-
-    /**
-     * Constructor.
-     *
-     *
-     */
-    public SoundManager() {
-    }
-
 }
