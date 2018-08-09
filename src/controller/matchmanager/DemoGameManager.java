@@ -38,6 +38,7 @@ public final class DemoGameManager implements GameManager {
     private final TurnManager turnManager;
     private final Controller controller;
     private final List<Integer> tankAllowedAngles = new ArrayList<>();
+    private int suicideCounter;
 
     /**
      *
@@ -56,6 +57,7 @@ public final class DemoGameManager implements GameManager {
         this.controller = controller;
         turnManager = new TurnManagerImpl(view, model);
         turnManager.setGameManger(this);
+        suicideCounter = 0;
     }
 
     @Override
@@ -85,6 +87,9 @@ public final class DemoGameManager implements GameManager {
 
             @Override
             public void handle(final long now) {
+                if (suicideCounter != 0) {
+                    getTank().setFalling();
+                }
                 getTank().update(TIME_STEP);
                 if (model.getTerrain().getPolycollider().isIntersected(getTank().getPreviousPosition(),
                         getTank().getPosition(), getTank().getVelocity())) {
@@ -144,6 +149,12 @@ public final class DemoGameManager implements GameManager {
 
     @Override
     public void isGameEnded() {
+        if (!model.getPlayers().get(0).isAlive()) {
+            getTank().setDestroyed(false);
+            model.getPlayers().get(0).setAlive(true);
+            suicideCounter++;
+            tankFall();
+        }
     }
 
     @Override

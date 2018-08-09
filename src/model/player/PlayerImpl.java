@@ -4,6 +4,8 @@ import java.util.List;
 import java.util.stream.Collectors;
 
 import javafx.util.Pair;
+import model.match.ScoreManager;
+import model.match.ScoreManagerImpl;
 import model.projectile.ProjectileType;
 import model.tank.Tank;
 import model.tank.TankImpl;
@@ -22,6 +24,7 @@ public final class PlayerImpl implements Player {
     private final List<Pair<ProjectileType, Integer>> inventory;
     private boolean alive;
     private final Tank tank;
+    private final ScoreManager scoreManager;
 
     /**
      *
@@ -42,6 +45,7 @@ public final class PlayerImpl implements Player {
         ranking = 0;
         this.inventory = inventory.stream().collect(Collectors.toList());
         alive = true;
+        scoreManager = new ScoreManagerImpl();
     }
 
     @Override
@@ -77,6 +81,11 @@ public final class PlayerImpl implements Player {
     @Override
     public int getRanking() {
         return ranking;
+    }
+
+    @Override
+    public ScoreManager getScoreManager() {
+        return scoreManager;
     }
 
     @Override
