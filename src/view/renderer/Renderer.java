@@ -47,6 +47,7 @@ public interface Renderer {
      * @param points
      *            points
      */
+    @Deprecated
     void renderPolyline(List<Vector2D> points);
 
     /**
