@@ -37,7 +37,7 @@ public final class BasicGameManagerCreator implements GameManagerCreator {
 
     private static final double SLOT_AMPLITUDE_FACTOR = 3.0;
     private static final long SEED = (long) (1241334210 * Math.random());
-    private static final int DEMO_SLOTS = 5;
+    private static final int DEMO_SLOTS = 2;
     private static final int NUM_OF_PROJECTILES = 3;
     private static final double WAVE_LENGHT = 100;
     private static final int SAMPLING = 5;
