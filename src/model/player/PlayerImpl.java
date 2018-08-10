@@ -5,6 +5,7 @@ import java.util.Collections;
 import java.util.List;
 import java.util.stream.Collectors;
 
+import controller.matchmanager.GameModeType;
 import javafx.util.Pair;
 import model.match.ScoreManager;
 import model.match.ScoreManagerImpl;
@@ -20,13 +21,11 @@ import model.tank.TankImpl;
 public final class PlayerImpl implements Player {
 
     private final String name;
-    private int kill;
-    private int score;
-    private int ranking;
     private final List<Pair<ProjectileType, Integer>> inventory;
     private boolean alive;
     private final Tank tank;
     private final ScoreManager scoreManager;
+    private ProjectileType lastShotProjectyle;
 
     /**
      *
@@ -42,12 +41,10 @@ public final class PlayerImpl implements Player {
         super();
         this.name = name;
         this.tank = new TankImpl(tank);
-        kill = 0;
-        score = 0;
-        ranking = 0;
         this.inventory = inventory.stream().collect(Collectors.toList());
         alive = true;
         scoreManager = new ScoreManagerImpl();
+        lastShotProjectyle = ProjectileType.EXPLOSIVE;
     }
 
     @Override
@@ -61,38 +58,13 @@ public final class PlayerImpl implements Player {
     }
 
     @Override
-    public int getKill() {
-        return kill;
-    }
-
-    @Override
-    public void setKill(final int kill) {
-        this.kill = kill;
-    }
-
-    @Override
-    public int getScore() {
-        return score;
-    }
-
-    @Override
-    public void setScore(final int score) {
-        this.score = score;
-    }
-
-    @Override
-    public int getRanking() {
-        return ranking;
+    public ProjectileType getLastShotProjectile() {
+        return lastShotProjectyle;
     }
 
     @Override
     public ScoreManager getScoreManager() {
         return scoreManager;
-    }
-
-    @Override
-    public void setRanking(final int ranking) {
-        this.ranking = ranking;
     }
 
     @Override
@@ -107,7 +79,8 @@ public final class PlayerImpl implements Player {
 
     @Override
     public List<Pair<ProjectileType, Integer>> getInventory() {
-        return Collections.unmodifiableList(inventory.stream().filter(i -> i.getValue() != 0).collect(Collectors.toList()));
+        return Collections
+                .unmodifiableList(inventory.stream().filter(i -> i.getValue() != 0).collect(Collectors.toList()));
     }
 
     @Override
@@ -132,10 +105,19 @@ public final class PlayerImpl implements Player {
     }
 
     @Override
-    public void removeProjectile(final ProjectileType type) {
-        final Pair<ProjectileType, Integer> p = inventory.get(inventory
-                .indexOf(inventory.stream().filter(i -> i.getKey().equals(type)).collect(Collectors.toList()).get(0)));
-        inventory.set(inventory.indexOf(p), new Pair<>(p.getKey(), p.getValue() - 1));
+    public void removeProjectile(final ProjectileType projectieType, final GameModeType gameMode) {
+        /* remove the shoot projectile if it's not explosive */
+        if (!projectieType.equals(ProjectileType.EXPLOSIVE) && gameMode.equals(GameModeType.MATCH)) {
+            final Pair<ProjectileType, Integer> p = inventory.get(inventory.indexOf(inventory.stream()
+                    .filter(i -> i.getKey().equals(projectieType)).collect(Collectors.toList()).get(0)));
+            inventory.set(inventory.indexOf(p), new Pair<>(p.getKey(), p.getValue() - 1));
+            if (p.getValue() - 1 == 0) {
+                lastShotProjectyle = ProjectileType.EXPLOSIVE;
+            } else {
+                lastShotProjectyle = projectieType;
+            }
+        } else if (gameMode.equals(GameModeType.DEMO)) {
+            lastShotProjectyle = projectieType;
+        }
     }
-
 }
