@@ -88,7 +88,7 @@ public final class BasicGameManagerCreator implements GameManagerCreator {
             return new DemoGameManager(model, view, controller);
 
         } else if (gameModeType == GameModeType.MATCH) {
-            if (Double.compare(view.getSceneMainController().getFluid().getDensity(), 0.0) == 0) {
+            if (view.getSceneMainController().isFluidStationary()) {
                 environment = new GravityOnlyEnvironment.Builder()
                         .setGravitationalAcceleration(view.getSceneMainController().getLocation().getGravity()).build();
             } else {

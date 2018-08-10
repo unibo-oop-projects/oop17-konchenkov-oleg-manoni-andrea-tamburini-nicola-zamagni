@@ -104,6 +104,7 @@ public final class TurnManagerImpl implements TurnManager {
                         model.getPlayers().stream().map(p -> p.getTank()).collect(Collectors.toList()).forEach(t -> {
                             gameManager.randomizeAngleIfProhibited();
                         });
+                        renderTerrainAndTanks();
                         status = Status.PHASE6;
                     }
 
@@ -156,13 +157,11 @@ public final class TurnManagerImpl implements TurnManager {
                 /* populates list of tank explosions */
                 model.addTankExplosion(
                         new ExplosionImpl(tank.getPosition(), tank.getExplosionRadius(), EXPLOSION_TIME));
+                System.out.println("AAAA");
                 if (!model.getPlayers().get(gameManager.getTurn()).getTank().getPosition().equals(tank.getPosition())) {
                     specialProjectile = true;
                     model.getPlayers().get(gameManager.getTurn()).getScoreManager().setKill(1);
                 }
-
-            } else {
-                specialProjectile = false;
             }
         });
         /* check collision projectile vs terrain */
@@ -316,6 +315,7 @@ public final class TurnManagerImpl implements TurnManager {
         if (model.getPlayers().get(gameManager.getTurn()).isAlive()) {
             model.getPlayers().get(gameManager.getTurn()).addProjectile(specialProjectile);
         }
+        specialProjectile = false;
     }
 
     /**
