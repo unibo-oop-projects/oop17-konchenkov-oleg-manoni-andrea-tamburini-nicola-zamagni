@@ -76,9 +76,7 @@ public final class BasicGameManagerCreator implements GameManagerCreator {
 
             players.add(new PlayerImpl("DEMO",
                     new TankImpl(Color.RED, new TankShapeImpl(), TANK_SCALE_FACTOR,
-                            tankSpawnPosition(new Random().nextInt(DEMO_SLOTS), DEMO_SLOTS,
-                                    location),
-                            environment),
+                            tankSpawnPosition(new Random().nextInt(DEMO_SLOTS), DEMO_SLOTS, location), environment),
                     createInventory(gameModeType)));
 
             players.get(0).getTank().setElevationAngle(Math.PI / 2.0);

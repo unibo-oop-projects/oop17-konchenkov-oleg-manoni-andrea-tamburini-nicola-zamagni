@@ -154,6 +154,7 @@ public final class TurnManagerImpl implements TurnManager {
                 /* populates list of tank explosions */
                 model.addTankExplosion(
                         new ExplosionImpl(tank.getPosition(), tank.getExplosionRadius(), EXPLOSION_TIME));
+
             }
         });
         /* check collision projectile vs terrain */
@@ -238,12 +239,19 @@ public final class TurnManagerImpl implements TurnManager {
     }
 
     /**
-     * Players which tank was destroyed are set to dead, removing explosions from
-     * the battlefield.
+     * Players which tank was destroyed are set to dead, set player's kills and
+     * removing explosions from the battlefield.
      */
     private void removeExplosions() {
         model.getPlayers().stream().filter(p -> p.getTank().isDestroyed()).forEach(p -> p.setAlive(false));
         model.removeLandingExplosions();
+        /* calculate player's kills */
+        model.getPlayers().get(gameManager.getTurn()).getScoreManager()
+                .setKill(model.getTankExplosion().stream()
+                        .filter(t -> t.getPosition()
+                                .equals(model.getPlayers().get(gameManager.getTurn()).getTank().getPosition()))
+                        .collect(Collectors.toList()).size());
+
         model.removeTankExplosions();
     }
 
@@ -280,13 +288,31 @@ public final class TurnManagerImpl implements TurnManager {
     private void turnEnd() {
         turnStarted = false;
         sounds();
+        turnScore();
         view.getSceneMainController().enableGameNodes();
         stop();
         gameManager.isGameEnded();
     }
 
     /**
-     *
+     * sets player's score in the score manager.
+     */
+    private void turnScore() {
+
+        model.getPlayers().get(gameManager.getTurn()).getScoreManager().setKill(0);
+
+        if (model.getPlayers().get(gameManager.getTurn()).isAlive()) {
+            model.getPlayers().get(gameManager.getTurn()).getScoreManager().survivedNewTurn();
+        }
+
+        if (getAlivePlayersTank().size() == 1 && model.getPlayers().get(gameManager.getTurn()).isAlive()) {
+            model.getPlayers().get(gameManager.getTurn()).getScoreManager().wonMatch();
+        }
+
+    }
+
+    /**
+     * clear screen, render terrain and all alive players tanks.
      */
     private void renderTerrainAndTanks() {
         view.getRenderer().clearScreen();

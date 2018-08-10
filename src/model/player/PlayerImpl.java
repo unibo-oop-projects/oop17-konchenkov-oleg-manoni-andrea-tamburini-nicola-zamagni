@@ -105,7 +105,7 @@ public final class PlayerImpl implements Player {
 
     @Override
     public List<Pair<ProjectileType, Integer>> getInventory() {
-        return inventory;
+        return inventory.stream().filter(i -> i.getValue() != 0).collect(Collectors.toUnmodifiableList());
     }
 
     @Override
