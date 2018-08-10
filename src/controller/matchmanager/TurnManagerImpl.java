@@ -1,6 +1,9 @@
 package controller.matchmanager;
 
+import java.util.ArrayList;
+import java.util.Collections;
 import java.util.List;
+import java.util.Random;
 import java.util.function.Function;
 import java.util.stream.Collectors;
 import java.util.stream.IntStream;
@@ -10,6 +13,7 @@ import javafx.animation.AnimationTimer;
 import model.Model;
 import model.explosion.Explosion;
 import model.explosion.ExplosionImpl;
+import model.projectile.ProjectileType;
 import model.tank.Tank;
 import view.View;
 
@@ -35,6 +39,7 @@ public final class TurnManagerImpl implements TurnManager {
     private boolean terrainExplosionSound;
     private boolean tankExplosionSound;
     private boolean settlmentSound;
+    private boolean specialProjectile;
 
     /**
      *
@@ -252,6 +257,12 @@ public final class TurnManagerImpl implements TurnManager {
                                 .equals(model.getPlayers().get(gameManager.getTurn()).getTank().getPosition()))
                         .collect(Collectors.toList()).size());
 
+        /* if player get a kill he will recive a special projectile */
+        if (model.getTankExplosion().stream().filter(
+                t -> t.getPosition().equals(model.getPlayers().get(gameManager.getTurn()).getTank().getPosition()))
+                .collect(Collectors.toList()).size() != 0) {
+            specialProjectile = true;
+        }
         model.removeTankExplosions();
     }
 
@@ -289,6 +300,7 @@ public final class TurnManagerImpl implements TurnManager {
         turnStarted = false;
         sounds();
         turnScore();
+        addProjectile();
         view.getSceneMainController().enableGameNodes();
         stop();
         gameManager.isGameEnded();
@@ -298,9 +310,6 @@ public final class TurnManagerImpl implements TurnManager {
      * sets player's score in the score manager.
      */
     private void turnScore() {
-
-        model.getPlayers().get(gameManager.getTurn()).getScoreManager().setKill(0);
-
         if (model.getPlayers().get(gameManager.getTurn()).isAlive()) {
             model.getPlayers().get(gameManager.getTurn()).getScoreManager().survivedNewTurn();
         }
@@ -308,7 +317,34 @@ public final class TurnManagerImpl implements TurnManager {
         if (getAlivePlayersTank().size() == 1 && model.getPlayers().get(gameManager.getTurn()).isAlive()) {
             model.getPlayers().get(gameManager.getTurn()).getScoreManager().wonMatch();
         }
+    }
 
+    /**
+     * if player get a kill in this turn he will get a special projectile if he
+     * survived a normal one.
+     */
+    private void addProjectile() {
+        if (specialProjectile) {
+            /* add special projectile to inventory */
+            final List<ProjectileType> projList = new ArrayList<>();
+            projList.add(ProjectileType.CLUSTER_CLUSTER_BOUNCY);
+            projList.add(ProjectileType.CLUSTER_CLUSTER_EXPLOSIVE);
+            projList.add(ProjectileType.CLUSTER_BOUNCY);
+            Collections.shuffle(projList);
+            model.getPlayers().get(gameManager.getTurn())
+                    .addProjectile(projList.get(new Random().nextInt(projList.size())), 1);
+
+        } else if (model.getPlayers().get(gameManager.getTurn()).isAlive()) {
+            /* add projectile to inventory */
+            final List<ProjectileType> projList = new ArrayList<>();
+            projList.add(ProjectileType.BOUNCY);
+            projList.add(ProjectileType.CLUSTER_EXPLOSIVE);
+            projList.add(ProjectileType.FRAG);
+            Collections.shuffle(projList);
+
+            model.getPlayers().get(gameManager.getTurn())
+                    .addProjectile(projList.get(new Random().nextInt(projList.size())), 1);
+        }
     }
 
     /**
@@ -361,7 +397,7 @@ public final class TurnManagerImpl implements TurnManager {
      *
      */
     enum Status {
-        PHASE0, PHASE1, PHASE2, PHASE3, PHASE4, PHASE5, PHASE6, PHASE7, PHASE8, PHASE9;
+        PHASE0, PHASE1, PHASE2, PHASE3, PHASE4, PHASE5, PHASE6;
 
     }
 
