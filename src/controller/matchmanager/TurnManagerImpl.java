@@ -35,6 +35,7 @@ public final class TurnManagerImpl implements TurnManager {
     private boolean terrainExplosionSound;
     private boolean tankExplosionSound;
     private boolean settlmentSound;
+    private boolean specialProjectile;
 
     /**
      *
@@ -138,7 +139,8 @@ public final class TurnManagerImpl implements TurnManager {
     }
 
     /**
-     * projectile motion until landing and creation of an explosion list.
+     * projectile motion until landing, sets player's kills and creation of an
+     * explosion list.
      */
     private void projectileMotion() {
         // UPDATE
@@ -154,6 +156,13 @@ public final class TurnManagerImpl implements TurnManager {
                 /* populates list of tank explosions */
                 model.addTankExplosion(
                         new ExplosionImpl(tank.getPosition(), tank.getExplosionRadius(), EXPLOSION_TIME));
+                if (!model.getPlayers().get(gameManager.getTurn()).getTank().getPosition().equals(tank.getPosition())) {
+                    specialProjectile = true;
+                    model.getPlayers().get(gameManager.getTurn()).getScoreManager().setKill(1);
+                }
+
+            } else {
+                specialProjectile = false;
             }
         });
         /* check collision projectile vs terrain */
@@ -280,13 +289,37 @@ public final class TurnManagerImpl implements TurnManager {
     private void turnEnd() {
         turnStarted = false;
         sounds();
+        turnScore();
+        addProjectile();
         view.getSceneMainController().enableGameNodes();
         stop();
         gameManager.isGameEnded();
     }
 
     /**
-     *
+     * sets player's score in the score manager.
+     */
+    private void turnScore() {
+        if (model.getPlayers().get(gameManager.getTurn()).isAlive()) {
+            model.getPlayers().get(gameManager.getTurn()).getScoreManager().survivedNewTurn();
+        }
+        if (getAlivePlayersTank().size() == 1 && model.getPlayers().get(gameManager.getTurn()).isAlive()) {
+            model.getPlayers().get(gameManager.getTurn()).getScoreManager().wonMatch();
+        }
+    }
+
+    /**
+     * if player get a kill in this turn he will get a special projectile if he
+     * survived a normal one.
+     */
+    private void addProjectile() {
+        if (model.getPlayers().get(gameManager.getTurn()).isAlive()) {
+            model.getPlayers().get(gameManager.getTurn()).addProjectile(specialProjectile);
+        }
+    }
+
+    /**
+     * clear screen, render terrain and all alive players tanks.
      */
     private void renderTerrainAndTanks() {
         view.getRenderer().clearScreen();
@@ -335,7 +368,7 @@ public final class TurnManagerImpl implements TurnManager {
      *
      */
     enum Status {
-        PHASE0, PHASE1, PHASE2, PHASE3, PHASE4, PHASE5, PHASE6, PHASE7, PHASE8, PHASE9;
+        PHASE0, PHASE1, PHASE2, PHASE3, PHASE4, PHASE5, PHASE6;
 
     }
 

@@ -187,7 +187,8 @@ public final class DemoGameManager implements GameManager {
                                 .getKey(),
                         getTank().getTurretMuzzle(),
                         new Vector2D(Math.cos(getTank().getElevationAngle()), Math.sin(getTank().getElevationAngle()))
-                                .scalarMultiply(view.getSceneMainController().getGameController().getPowerValue()),
+                                .scalarMultiply(view.getSceneMainController().getPowerValuePerc()
+                                        ),
                         model.getEnviroment());
     }
 

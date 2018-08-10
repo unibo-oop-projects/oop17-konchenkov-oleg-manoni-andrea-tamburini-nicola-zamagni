@@ -1,5 +1,7 @@
 package model.player;
 
+import java.util.ArrayList;
+import java.util.Collections;
 import java.util.List;
 import java.util.stream.Collectors;
 
@@ -105,12 +107,28 @@ public final class PlayerImpl implements Player {
 
     @Override
     public List<Pair<ProjectileType, Integer>> getInventory() {
-        return inventory;
+        return inventory.stream().filter(i -> i.getValue() != 0).collect(Collectors.toUnmodifiableList());
     }
 
     @Override
-    public void addProjectile(final ProjectileType projectile, final Integer numberOfProjectiles) {
-        inventory.add(new Pair<>(projectile, numberOfProjectiles));
+    public void addProjectile(final boolean specialProjectyle) {
+
+        final List<ProjectileType> projList = new ArrayList<>();
+        if (specialProjectyle) {
+            /* add special projectile to inventory */
+            projList.add(ProjectileType.CLUSTER_CLUSTER_BOUNCY);
+            projList.add(ProjectileType.CLUSTER_CLUSTER_EXPLOSIVE);
+            projList.add(ProjectileType.CLUSTER_BOUNCY);
+        } else {
+            projList.add(ProjectileType.BOUNCY);
+            projList.add(ProjectileType.CLUSTER_EXPLOSIVE);
+            projList.add(ProjectileType.FRAG);
+        }
+        Collections.shuffle(projList);
+
+        final List<Pair<ProjectileType, Integer>> list = inventory.stream()
+                .filter(i -> i.getKey().equals(projList.get(0))).collect(Collectors.toList());
+        inventory.set(inventory.indexOf(list.get(0)), new Pair<>(projList.get(0), list.get(0).getValue() + 1));
     }
 
     @Override

@@ -56,11 +56,13 @@ public interface Player {
      * @return player's ranking
      */
     int getRanking();
+
     /**
-     * 
+     *
      * @return player's score manager
      */
     ScoreManager getScoreManager();
+
     /**
      *
      * @param ranking
@@ -76,12 +78,10 @@ public interface Player {
 
     /**
      *
-     * @param projectileType
-     *            projectileType
-     * @param numberOfProjectiles
-     *            number of projectiles of a specified type
+     * @param specialProjectyle
+     *            special projectyle
      */
-    void addProjectile(ProjectileType projectileType, Integer numberOfProjectiles);
+    void addProjectile(boolean specialProjectyle);
 
     /**
      *
