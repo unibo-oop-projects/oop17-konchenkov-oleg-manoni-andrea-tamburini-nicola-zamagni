@@ -2,6 +2,7 @@ package model.player;
 
 import java.util.List;
 
+import controller.matchmanager.GameModeType;
 import javafx.util.Pair;
 import model.match.ScoreManager;
 import model.projectile.ProjectileType;
@@ -27,48 +28,15 @@ public interface Player {
 
     /**
      *
-     * @return kill
+     * @return last shot projectyle by this player
      */
-    int getKill();
-
-    /**
-     *
-     * @param kill
-     *            number of kill of the player
-     */
-    void setKill(int kill);
-
-    /**
-     *
-     * @return score
-     */
-    int getScore();
-
-    /**
-     *
-     * @param score
-     *            score of the player
-     */
-    void setScore(int score);
-
-    /**
-     *
-     * @return player's ranking
-     */
-    int getRanking();
+    ProjectileType getLastShotProjectile();
 
     /**
      *
      * @return player's score manager
      */
     ScoreManager getScoreManager();
-
-    /**
-     *
-     * @param ranking
-     *            ranking of the player
-     */
-    void setRanking(int ranking);
 
     /**
      *
@@ -86,9 +54,11 @@ public interface Player {
     /**
      *
      * @param projectileType
-     *            type of projectileType
+     *            projectile type
+     * @param gameMode
+     *            game mode
      */
-    void removeProjectile(ProjectileType projectileType);
+    void removeProjectile(ProjectileType projectileType, GameModeType gameMode);
 
     /**
      *

@@ -32,6 +32,7 @@ public final class DemoGameManager implements GameManager {
      * cor tank vs terrain.
      */
     private static final double COR_TANK_VS_TERRAIN = 0.0;
+    private static final int INITIAL_POWER = 100;
     private final int turn;
     private final Model model;
     private final View view;
@@ -65,20 +66,16 @@ public final class DemoGameManager implements GameManager {
         if (!turnManager.isTurnStarted() && getTank().isStationary()) {
             getTank().setInitialSpeed(view.getSceneMainController().getGameController().getPowerValue());
             /* Creating a new projectile from user inputs parameters */
-
             model.addProjectile(createNewProjectile());
-
+            model.getPlayers().get(turn).removeProjectile(view.getSceneMainController().getInventoryValue(),
+                    GameModeType.DEMO);
             turnManager.start();
-
             controller.update(GameStatus.SET_COMBO_INVENTORY);
             controller.update(GameStatus.SET_POWER_AND_ANGLE_OF_SLIDER);
-
         } else {
             view.getSceneMainController().enableGameNodes();
         }
-
         controller.update(GameStatus.SET_POWER_AND_ANGLE_OF_SLIDER);
-
     }
 
     @Override
@@ -87,6 +84,7 @@ public final class DemoGameManager implements GameManager {
 
             @Override
             public void handle(final long now) {
+                view.getSceneMainController().setNameTurn(model.getPlayers().get(turn).getName(), model.getPlayers().get(turn).getTank().getColor());
                 if (suicideCounter != 0) {
                     getTank().setFalling();
                 }
@@ -95,12 +93,11 @@ public final class DemoGameManager implements GameManager {
                         getTank().getPosition(), getTank().getVelocity())) {
                     getTank().collide(model.getTerrain().getPolycollider(), TIME_STEP, COR_TANK_VS_TERRAIN);
                 }
-
                 if (getTank().isStationary()) {
                     findTanksAllowedAngles();
                     getTank().setElevationAngle(
                             Math.toRadians(tankAllowedAngles.get(new Random().nextInt(tankAllowedAngles.size()))));
-
+                    getTank().setInitialSpeed(new Random().nextInt(INITIAL_POWER));
                     controller.update(GameStatus.SET_COMBO_INVENTORY);
                     controller.update(GameStatus.SET_POWER_AND_ANGLE_OF_SLIDER);
                     view.getSceneMainController().enableGameNodes();
@@ -109,7 +106,6 @@ public final class DemoGameManager implements GameManager {
                 view.getRenderer().clearScreen();
                 view.getRenderer().renderTerrain(model.getTerrain());
                 view.getRenderer().renderTank(getTank());
-
             }
         };
         t.start();
@@ -135,7 +131,6 @@ public final class DemoGameManager implements GameManager {
             view.getRenderer().clearScreen();
             view.getRenderer().renderTerrain(model.getTerrain());
             view.getRenderer().renderTank(getTank());
-
         } else {
             controller.update(GameStatus.SET_POWER_AND_ANGLE_OF_SLIDER);
         }
@@ -187,8 +182,7 @@ public final class DemoGameManager implements GameManager {
                                 .getKey(),
                         getTank().getTurretMuzzle(),
                         new Vector2D(Math.cos(getTank().getElevationAngle()), Math.sin(getTank().getElevationAngle()))
-                                .scalarMultiply(view.getSceneMainController().getPowerValuePerc()
-                                        ),
+                                .scalarMultiply(view.getSceneMainController().getPowerValuePerc()),
                         model.getEnviroment());
     }
 

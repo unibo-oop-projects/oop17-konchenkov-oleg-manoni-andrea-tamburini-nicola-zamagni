@@ -76,8 +76,9 @@ public final class ControllerImpl implements Controller {
 
         case SET_COMBO_INVENTORY:
 
-            view.getSceneMainController()
-                    .setComboInventory(gameManager.getModel().getPlayers().get(gameManager.getTurn()).getInventory());
+            view.getSceneMainController().setComboInventory(
+                    gameManager.getModel().getPlayers().get(gameManager.getTurn()).getInventory(),
+                    gameManager.getModel().getPlayers().get(gameManager.getTurn()).getLastShotProjectile());
             break;
 
         case SET_POWER_AND_ANGLE_OF_SLIDER:
