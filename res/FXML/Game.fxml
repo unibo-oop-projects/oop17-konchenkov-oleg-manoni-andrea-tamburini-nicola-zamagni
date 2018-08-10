@@ -66,17 +66,17 @@
          <children>
             <Rectangle fx:id="recInfo" arcHeight="5.0" arcWidth="5.0" height="50.0" opacity="0.75" stroke="BLACK" strokeType="INSIDE" width="1024.0" />
             <ComboBox id="combospec" fx:id="comboInventory" focusTraversable="false" layoutX="275.0" layoutY="13.0" prefHeight="25.0" prefWidth="432.0" />
-            <Label fx:id="lblName" layoutX="14.0" layoutY="15.0" prefHeight="20.0" prefWidth="269.0" text="NAME" textFill="WHITE">
+            <Label fx:id="lblName" layoutX="14.0" layoutY="15.0" prefHeight="20.0" prefWidth="269.0" textFill="WHITE">
                <font>
                   <Font size="14.0" />
                </font>
             </Label>
-            <Label fx:id="lblWind" layoutX="880.0" layoutY="15.0" prefHeight="20.0" prefWidth="124.0" text="wind" textFill="WHITE">
+            <Label fx:id="lblWind" layoutX="880.0" layoutY="15.0" prefHeight="20.0" prefWidth="124.0" textFill="WHITE">
                <font>
                   <Font size="14.0" />
                </font>
             </Label>
-            <Label fx:id="lblProjectileNumber" layoutX="715.0" layoutY="6.0" prefHeight="40.0" prefWidth="95.0" text="Label" textFill="WHITE">
+            <Label fx:id="lblProjectileNumber" layoutX="715.0" layoutY="6.0" prefHeight="40.0" prefWidth="95.0" textFill="WHITE">
                <font>
                   <Font size="20.0" />
                </font>
