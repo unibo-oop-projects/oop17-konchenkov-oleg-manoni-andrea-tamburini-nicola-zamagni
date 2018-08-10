@@ -13,6 +13,7 @@ import model.physics.collider.Polycollider2D;
 import model.physics.particle.BasicParticleCreator;
 import model.physics.particle.Particle;
 import model.physics.particle.environment.Environment;
+import model.physics.particle.environment.GravityOnlyEnvironment;
 import model.physics.particle.shape.Sphere;
 
 /**
@@ -25,7 +26,6 @@ public final class FallingTerrainChunkImpl implements FallingTerrainChunk {
 
     private static final double RADIUS_TERRAIN_PARTICLE = 0.06;
 
-    // private final List<Vector2D> upperPoints;
     private final List<Particle> lowerPoints;
     private final List<Integer> distance;
 
@@ -35,13 +35,15 @@ public final class FallingTerrainChunkImpl implements FallingTerrainChunk {
      * 
      * @param points
      *            points, in metre
-     * @param env
-     *            environment
+     * @param gravitationalAcceleration
+     *            gravitational acceleration
      * @param sampling
      *            sampling, in metre
      */
-    public FallingTerrainChunkImpl(final List<Vector2D> points, final Environment env, final int sampling) {
+    public FallingTerrainChunkImpl(final List<Vector2D> points, final Vector2D gravitationalAcceleration, final int sampling) {
         this.sampling = sampling;
+
+        final Environment env = new GravityOnlyEnvironment.Builder().setGravitationalAcceleration(gravitationalAcceleration).build();
         this.lowerPoints = points.stream().map(p -> p.getX()).distinct().map(x -> getVector2DWhitMinY(points, x))
                 .map(v -> new BasicParticleCreator().createParticle(v, new Vector2D(0, 0), env, 10,
                         new Sphere(RADIUS_TERRAIN_PARTICLE)))

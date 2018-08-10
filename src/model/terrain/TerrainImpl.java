@@ -14,8 +14,6 @@ import org.apache.commons.math3.geometry.euclidean.twod.Vector2D;
 import model.explosion.Explosion;
 import model.physics.collider.Polycollider2D;
 import model.physics.collider.Polycollider2DImpl;
-import model.physics.particle.environment.Environment;
-import model.physics.particle.environment.GravityOnlyEnvironment;
 
 /**
  * Terrain.
@@ -38,15 +36,15 @@ public final class TerrainImpl implements Terrain {
     private List<Vector2D> allFallingPoints = new ArrayList<>();
     private final List<FallingTerrainChunk> fall;
 
-    private final Environment env;
+    private final Vector2D gravitationalAcceleration;
 
     private boolean polyUpdated;
     private Polycollider2D poly;
 
     private final long seed;
-    private final double height;
-    private final double waveLength;
-    private final double width;
+    private final int height;
+    private final int waveLength;
+    private final int width;
 
     /**
      *
@@ -63,7 +61,7 @@ public final class TerrainImpl implements Terrain {
      * @param sampling
      *            scale of terrain
      */
-    protected TerrainImpl(final long seed, final double height, final double width, final double waveLength,
+    protected TerrainImpl(final long seed, final int height, final int width, final int waveLength,
             final Vector2D gravitationalAcceleration, final int sampling) {
         this.seed = seed;
         this.height = height;
@@ -71,7 +69,7 @@ public final class TerrainImpl implements Terrain {
         this.sampling = sampling;
         this.width = width;
         predicate = sampling == 1 ? i -> true : i -> i % this.sampling == 0;
-        env = new GravityOnlyEnvironment.Builder().setGravitationalAcceleration(gravitationalAcceleration).build();
+        this.gravitationalAcceleration = gravitationalAcceleration;
 
         fall = new ArrayList<>();
         generateTerrain();
@@ -91,7 +89,7 @@ public final class TerrainImpl implements Terrain {
      * @param gravitationalAcceleration
      *            gravitational acceleration present in the battlefield
      */
-    protected TerrainImpl(final long seed, final double height, final double width, final double waveLength,
+    protected TerrainImpl(final long seed, final int height, final int width, final int waveLength,
             final Vector2D gravitationalAcceleration) {
         this(seed, height, width, waveLength, gravitationalAcceleration, DEFAULT_SAMPLING);
     }
@@ -99,8 +97,8 @@ public final class TerrainImpl implements Terrain {
     private void generateTerrain() {
         final Perlin1D perlin = new Perlin1DImpl(seed, height, waveLength);
 
-        surface = IntStream.rangeClosed(0, (int) width).filter(i -> predicate.test(i) || i == width)
-                .mapToObj(i -> new Vector2D(i, (int) perlin.noise(i))).collect(Collectors.toList());
+        surface = IntStream.rangeClosed(0, width).filter(i -> predicate.test(i) || i == width)
+                .mapToObj(i -> new Vector2D(i, dtoi(perlin.noise(i)))).collect(Collectors.toList());
 
         terrain = new ArrayList<>();
         surface.forEach(v -> {
@@ -109,8 +107,21 @@ public final class TerrainImpl implements Terrain {
     }
 
     private List<Vector2D> getTerrainPointsFromPointToZero(final Vector2D p) {
-        return IntStream.rangeClosed(0, (int) p.getY()).boxed().filter(i -> predicate.test(i) || i == (int) p.getY())
+        return IntStream.rangeClosed(0, dtoi(p.getY())).boxed().filter(i -> predicate.test(i) || i == dtoi(p.getY()))
                 .map(i -> new Vector2D(p.getX(), i)).collect(Collectors.toList());
+
+    }
+
+    /**
+     * Method for convert type double to int.
+     * 
+     * @param d
+     *            double number to convert
+     * @return Returns the closest long to the argument, with ties rounding to
+     *         positive infinity.
+     */
+    private int dtoi(final double d) {
+        return (int) Math.round(d);
     }
 
     @Override
@@ -175,19 +186,13 @@ public final class TerrainImpl implements Terrain {
 
             final int xi = pointsOverExp.stream().map(v -> v.getX()).mapToInt(Double::intValue).distinct().min()
                     .orElse((int) -1.0);
-            System.out.println("xi: " + xi);
-            System.out.println("position - blastradius: " + (ex.getPosition().getX() - ex.getBlastRadius()));
             final int xf = pointsOverExp.stream().map(v -> v.getX()).mapToInt(Double::intValue).distinct().max()
                     .orElse((int) -1.0);
-            System.out.println("xf: " + xf);
-            System.out.println("position - blastradius: " + (ex.getPosition().getX() + ex.getBlastRadius()));
             if (xi != -1 && xi <= ex.getPosition().getX() - ex.getBlastRadius() + sampling) {
-                // System.out.println("add xi");
                 surface.add(surface.indexOf(surface.stream().filter(v -> v.getX() == xi).findFirst().get()),
                         getVector2DWhitMaxY(pointsOverExp, xi));
             }
             if (xf != -1 && xf >= ex.getPosition().getX() + ex.getBlastRadius() - sampling) {
-                // System.out.println("add xf");
                 surface.add(surface.indexOf(surface.stream().filter(v -> v.getX() == xf).findFirst().get()) + 1,
                         getVector2DWhitMaxY(pointsOverExp, xf));
             }
@@ -195,14 +200,13 @@ public final class TerrainImpl implements Terrain {
 
         if (!allFallingPoints.isEmpty()) {
             final List<Vector2D> temp = new ArrayList<>();
-            // System.out.println("FALLING POINT: " + allFallingPoints);
             for (final Double x : allFallingPoints.stream().map(v -> v.getX()).distinct()
                     .collect(Collectors.toList())) {
                 if (allFallingPoints.stream().anyMatch(v -> Double.compare(v.getX(), x + sampling) == 0)) {
                     temp.addAll(consecutivePoints(allFallingPoints, x));
                 } else {
                     temp.addAll(consecutivePoints(allFallingPoints, x));
-                    fall.add(new FallingTerrainChunkImpl(temp, env, sampling));
+                    fall.add(new FallingTerrainChunkImpl(temp, gravitationalAcceleration, sampling));
                     temp.clear();
                 }
             }
@@ -228,6 +232,14 @@ public final class TerrainImpl implements Terrain {
                 .collect(Collectors.toList());
     }
 
+    /**
+     * Update Surface from initial point xIn to final point XFin.
+     * 
+     * @param xIn
+     *            x coordinate to initial point
+     * @param xFin
+     *            x coordinate to final point
+     */
     private void updateSurface(final double xIn, final double xFin) {
 
         surface.removeIf(v -> v.getX() >= xIn && v.getX() <= xFin);
@@ -262,9 +274,9 @@ public final class TerrainImpl implements Terrain {
      */
     public static class Builder {
         private long seed;
-        private double height;
-        private double width;
-        private double waveLength;
+        private int height;
+        private int width;
+        private int waveLength;
         private Vector2D gravitationalAcceleration;
         private Optional<Integer> sampling;
 
@@ -283,7 +295,7 @@ public final class TerrainImpl implements Terrain {
          *            terrain's height
          * @return builder
          */
-        public Builder setHeight(final double height) {
+        public Builder setHeight(final int height) {
             this.height = height;
             return this;
         }
@@ -293,7 +305,7 @@ public final class TerrainImpl implements Terrain {
          *            terrain's width
          * @return builder
          */
-        public Builder setWidth(final double width) {
+        public Builder setWidth(final int width) {
             this.width = width;
             return this;
         }
@@ -303,7 +315,7 @@ public final class TerrainImpl implements Terrain {
          *            terrain's wave length
          * @return builder
          */
-        public Builder setWaveLenght(final double waveLength) {
+        public Builder setWaveLenght(final int waveLength) {
             this.waveLength = waveLength;
             return this;
         }
