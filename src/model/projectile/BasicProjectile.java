@@ -43,7 +43,7 @@ public final class BasicProjectile extends AbstractProjectile {
      *             blast radius must be positive and the composition of the
      *             projectile (metal + charge) must be consistent
      */
-    public BasicProjectile(final Particle particle, final double blastRadius,
+    protected BasicProjectile(final Particle particle, final double blastRadius,
             final FragmentationParameters fragmentationParameters) throws IllegalArgumentException {
         super();
         particleList = new ArrayList<>(Arrays.asList(new BasicParticleCreator().createParticle(particle)));

@@ -23,7 +23,7 @@ public class Bouncy extends ProjectileDecorator {
      * @param bouncingTime
      *            time interval before the projectile stops bouncing
      */
-    public Bouncy(final AbstractProjectile projectile, final double bouncingTime) {
+    protected Bouncy(final AbstractProjectile projectile, final double bouncingTime) {
         super(projectile);
         this.bouncingTime = bouncingTime;
     }

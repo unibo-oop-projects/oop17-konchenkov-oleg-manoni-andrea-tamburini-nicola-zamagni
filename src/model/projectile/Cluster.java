@@ -25,7 +25,7 @@ public class Cluster extends ProjectileDecorator {
      * @param numberOfFragments
      *            number of fragment
      */
-    public Cluster(final AbstractProjectile projectile, final double fragmentTime, final int numberOfFragments) {
+    protected Cluster(final AbstractProjectile projectile, final double fragmentTime, final int numberOfFragments) {
         super(projectile);
         this.fragmentTime = fragmentTime;
         this.numberOfFragments = numberOfFragments;

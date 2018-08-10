@@ -23,7 +23,7 @@ public class Frag extends ProjectileDecorator {
      * @param numberOfFragments
      *            number of fragment
      */
-    public Frag(final AbstractProjectile projectile, final int numberOfFragments) {
+    protected Frag(final AbstractProjectile projectile, final int numberOfFragments) {
         super(projectile);
         this.numberOfFragments = numberOfFragments;
     }

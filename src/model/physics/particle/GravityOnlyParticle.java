@@ -44,7 +44,7 @@ public final class GravityOnlyParticle extends AbstractParticle {
      * @param particle
      *            particle
      */
-    protected GravityOnlyParticle(final Particle particle) {
+    public GravityOnlyParticle(final Particle particle) {
         super(particle);
         setAcceleration(((GravityOnlyEnvironment) getEnvironment()).getGravitationalAcceleration());
         setPrevious();
