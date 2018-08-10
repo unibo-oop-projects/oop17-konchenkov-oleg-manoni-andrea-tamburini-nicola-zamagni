@@ -46,6 +46,17 @@ public final class PlayerImpl implements Player {
         scoreManager = new ScoreManagerImpl();
         lastShotProjectyle = ProjectileType.EXPLOSIVE;
     }
+    
+    /**
+    *
+    * Copy Constructor.
+    *
+    * @param player
+    *            player
+    */
+   public PlayerImpl(final Player player) {
+       this(player.getName(), player.getTank(), player.getInventory());
+   }
 
     @Override
     public Tank getTank() {
