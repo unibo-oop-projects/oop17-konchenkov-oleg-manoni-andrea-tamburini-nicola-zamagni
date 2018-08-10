@@ -129,7 +129,6 @@ public final class PlayerImpl implements Player {
         final List<Pair<ProjectileType, Integer>> list = inventory.stream()
                 .filter(i -> i.getKey().equals(projList.get(0))).collect(Collectors.toList());
         inventory.set(inventory.indexOf(list.get(0)), new Pair<>(projList.get(0), list.get(0).getValue() + 1));
-        System.out.println(inventory);
     }
 
     @Override

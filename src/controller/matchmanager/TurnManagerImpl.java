@@ -161,7 +161,7 @@ public final class TurnManagerImpl implements TurnManager {
                     model.getPlayers().get(gameManager.getTurn()).getScoreManager().setKill(1);
                 }
 
-            }else {
+            } else {
                 specialProjectile = false;
             }
         });
