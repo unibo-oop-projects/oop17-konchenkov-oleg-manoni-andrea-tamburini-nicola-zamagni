@@ -90,11 +90,9 @@ public class VictoryScreenController extends AbstractController {
                 if (paneDialog.isVisible()) {
                     closeDialog();
                     e.consume();
-
                 } else {
                     openDialog();
                     e.consume();
-
                 }
             }
         });

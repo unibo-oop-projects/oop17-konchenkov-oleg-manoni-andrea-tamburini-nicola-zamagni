@@ -439,11 +439,18 @@ public class SceneMainController extends Application {
      * @param player
      *            player
      *
+     */
+    public void setNameTurn(final Player player) {
+        gameController.setNameTurn(player);
+    }
+
+    /**
+     *
      * @param fluidVelocity
      *            fluidVelocity
      */
-    public void setLabelsTurn(final Player player, final double fluidVelocity) {
-        gameController.setLabelsTurn(player, fluidVelocity);
+    public void setWindTurn(final double fluidVelocity) {
+        gameController.setWindTurn(fluidVelocity);
     }
 
     /**
@@ -459,9 +466,12 @@ public class SceneMainController extends Application {
      *
      * @param inventory
      *            inventory
+     * @param projectileSelected
+     *            projectileSelected
      */
-    public void setComboInventory(final List<ProjectileType> inventory) {
-        gameController.setComboInventory(inventory);
+    public void setComboInventory(final List<Pair<ProjectileType, Integer>> inventory,
+            final ProjectileType projectileSelected) {
+        gameController.setComboInventory(inventory, projectileSelected);
 
     }
 
