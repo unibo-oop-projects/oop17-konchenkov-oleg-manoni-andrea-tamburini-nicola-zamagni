@@ -101,21 +101,16 @@ public final class ControllerImpl implements Controller {
             break;
 
         case STOP:
-
             if (gameManager.getTurnManager().isTurnStarted()) {
                 gameManager.stopTurnManager();
             }
-
             break;
 
         case EXIT:
-
             break;
 
         default:
-
             break;
-
         }
     }
 

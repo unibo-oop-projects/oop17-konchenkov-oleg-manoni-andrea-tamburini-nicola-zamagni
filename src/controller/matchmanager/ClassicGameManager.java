@@ -108,7 +108,7 @@ public final class ClassicGameManager implements GameManager {
                         t.setElevationAngle(Math.toRadians(
                                 tanksAllowedAngles.get(turn).get(new Random().nextInt(tanksAllowedAngles.size()))));
                         t.setInitialSpeed(new Random().nextInt(INITIAL_POWER));
-                        //nextTurn();
+                        nextTurn();
                     });
                     controller.update(GameStatus.SET_COMBO_INVENTORY);
                     controller.update(GameStatus.SET_POWER_AND_ANGLE_OF_SLIDER);
@@ -131,7 +131,7 @@ public final class ClassicGameManager implements GameManager {
                 .anyMatch(i -> i == Math.toDegrees(model.getPlayers().get(turn).getTank().getElevationAngle()))) {
             model.getPlayers().get(turn).getTank().setElevationAngle(
                     Math.toRadians(tanksAllowedAngles.get(turn).get(new Random().nextInt(tanksAllowedAngles.size()))));
-            System.out.println(model.getPlayers().get(turn).getName());
+            System.out.println("stronzo");
         }
         nextTurn();
     }
@@ -190,7 +190,7 @@ public final class ClassicGameManager implements GameManager {
      */
     private void nextTurn() {
         turn = (turn + 1) % model.getPlayers().size();
-        if (!model.getPlayers().get(turn).isAlive()){
+        if (!model.getPlayers().get(turn).isAlive()) {
             nextTurn();
         }
     }
