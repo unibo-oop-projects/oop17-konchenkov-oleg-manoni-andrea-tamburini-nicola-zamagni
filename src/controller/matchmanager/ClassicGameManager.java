@@ -230,8 +230,9 @@ public final class ClassicGameManager implements GameManager {
                                 .getKey(),
                         model.getPlayers().get(turn).getTank().getTurretMuzzle(),
                         new Vector2D(Math.cos(model.getPlayers().get(turn).getTank().getElevationAngle()),
-                                Math.sin(model.getPlayers().get(turn).getTank().getElevationAngle())).scalarMultiply(
-                                        view.getSceneMainController().getGameController().getPowerValue()),
+                                Math.sin(model.getPlayers().get(turn).getTank().getElevationAngle()))
+                                        .scalarMultiply(view.getSceneMainController().getPowerValuePerc()
+                                                * view.getSceneMainController().getPowerValuePerc()),
                         model.getEnviroment());
     }
 
