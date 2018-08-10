@@ -1,7 +1,6 @@
 package view.scene;
 
 import java.io.File;
-import java.util.Collections;
 import java.util.List;
 
 import javafx.beans.property.SimpleIntegerProperty;
@@ -12,6 +11,7 @@ import javafx.fxml.FXML;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
 import javafx.scene.control.TableColumn;
+import javafx.scene.control.TableView;
 import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
 import javafx.scene.input.KeyCode;
@@ -34,6 +34,8 @@ public class VictoryScreenController extends AbstractController {
     private final ObservableList<Player> playersList;
     private Button btnMenu;
     private ImageView menu;
+    @FXML
+    private TableView<Player> tblViewScore;
     @FXML
     private TableColumn<Player, String> nameColumn;
     @FXML
@@ -162,6 +164,7 @@ public class VictoryScreenController extends AbstractController {
     private void initialize() {
 
         setRankingOfPlayers();
+        tblViewScore.setItems(playersList);
         nameColumn.setCellValueFactory(cellData -> new SimpleStringProperty(cellData.getValue().getName()));
         killColumn.setCellValueFactory(
                 cellData -> new SimpleIntegerProperty(cellData.getValue().getScoreManager().getKill()).asObject());
@@ -184,17 +187,16 @@ public class VictoryScreenController extends AbstractController {
     }
 
     private void setRankingOfPlayers() {
-        playersList.get(0).getScoreManager().setKill(1);
-        System.out.println(playersList);
-        Collections.sort(playersList,
-                (p1, p2) -> p1.getScoreManager().getScore() < p2.getScoreManager().getScore() ? -1 : 1);
-        System.out.println(playersList);
 
-        for (int i = 0; i <= playersList.size(); i++) {
+        playersList.sort((p1, p2) -> {
+            if (p1.getScoreManager().getScore() < p2.getScoreManager().getScore()) {
+                return p2.getScoreManager().getScore();
+            }
+            return 0;
+        });
+        for (int i = 0; i < playersList.size(); i++) {
             playersList.get(i).getScoreManager().setRanking(i + 1);
         }
-
-        System.out.println(playersList);
     }
 
     private void setDialog() {

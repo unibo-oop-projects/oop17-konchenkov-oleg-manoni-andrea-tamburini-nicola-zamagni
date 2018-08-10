@@ -24,13 +24,13 @@
             <Rectangle arcHeight="5.0" arcWidth="5.0" height="470.0" layoutX="27.0" layoutY="55.0" opacity="0.5" stroke="BLACK" strokeType="INSIDE" width="974.0" />
             <TableView fx:id="tblViewScore" layoutX="42.0" layoutY="71.0" prefHeight="430.0" prefWidth="542.0">
                <columns>
-                  <TableColumn fx:id="positionColumn" editable="false" maxWidth="150.0" prefWidth="87.0" resizable="false" text="Pos" />
+                  <TableColumn fx:id="rankingColumn" editable="false" maxWidth="150.0" prefWidth="87.0" resizable="false" text="Rank" />
                   <TableColumn fx:id="nameColumn" editable="false" maxWidth="231.0" prefWidth="160.0" resizable="false" text="Name" />
                   <TableColumn fx:id="killColumn" editable="false" maxWidth="169.0" prefWidth="144.0" resizable="false" text="Kills" />
                   <TableColumn fx:id="scoreColumn" editable="false" maxWidth="192.0" prefWidth="150.0" resizable="false" text="Score" />
                </columns>
             </TableView>
-            <Button fx:id="btnMenu" layoutX="882.0" layoutY="691.0" mnemonicParsing="false" prefHeight="46.0" prefWidth="121.0" text="Menù" />
+            <Button fx:id="btnMenu" layoutX="882.0" layoutY="691.0" mnemonicParsing="false" prefHeight="46.0" prefWidth="121.0" text="Menu" />
             <ImageView fx:id="Menu" fitHeight="54.0" fitWidth="121.0" layoutX="882.0" layoutY="691.0" mouseTransparent="true" pickOnBounds="true" preserveRatio="true">
                <image>
                   <Image url="@../../../scorchalfa/res/buttons/victoryMenuoff.png" />

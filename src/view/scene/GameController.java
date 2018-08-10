@@ -19,9 +19,9 @@ import javafx.scene.input.KeyCode;
 import javafx.scene.input.KeyEvent;
 import javafx.scene.input.MouseEvent;
 import javafx.scene.layout.Pane;
+import javafx.scene.paint.Color;
 import javafx.scene.shape.Rectangle;
 import javafx.util.Pair;
-import model.player.Player;
 import model.projectile.ProjectileType;
 
 /**
@@ -257,12 +257,14 @@ public class GameController extends AbstractController {
 
     /**
      *
-     * @param player
-     *            player
+     * @param name
+     *            name
+     * @param color
+     *            color
      */
-    public void setNameTurn(final Player player) {
-        ((Label) getNodeNested(mainController, "lblName", "paneUp")).setText(player.getName());
-        ((Label) getNodeNested(mainController, "lblName", "paneUp")).setTextFill(player.getTank().getColor());
+    public void setNameTurn(final String name, final Color color) {
+        ((Label) getNodeNested(mainController, "lblName", "paneUp")).setText(name);
+        ((Label) getNodeNested(mainController, "lblName", "paneUp")).setTextFill(color);
     }
 
     /**

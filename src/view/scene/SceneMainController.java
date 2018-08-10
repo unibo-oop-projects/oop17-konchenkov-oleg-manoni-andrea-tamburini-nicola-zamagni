@@ -90,7 +90,6 @@ public class SceneMainController extends Application {
         themeSongGame.setVolume(soundManager.getMusicVolume());
         sceneOn = "Menu.fxml";
         themeSong.play();
-
         sceneMenu();
     }
 
@@ -271,7 +270,8 @@ public class SceneMainController extends Application {
      */
     public void sceneVictoryScreen(final List<Player> playersList) {
         try {
-
+            themeSongGame.stop();
+            themeSong.play();
             final FXMLLoader loader = new FXMLLoader();
             final VictoryScreenController controllerVictoryScreen = new VictoryScreenController(playersList);
             sceneOn = "VictoryScreen.fxml";
@@ -436,12 +436,13 @@ public class SceneMainController extends Application {
     }
 
     /**
-     * @param player
-     *            player
-     *
+     * @param name
+     *            name
+     * @param color
+     *            color
      */
-    public void setNameTurn(final Player player) {
-        gameController.setNameTurn(player);
+    public void setNameTurn(final String name, final Color color) {
+        gameController.setNameTurn(name, color);
     }
 
     /**
