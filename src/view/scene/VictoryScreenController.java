@@ -187,7 +187,6 @@ public class VictoryScreenController extends AbstractController {
     }
 
     private void setRankingOfPlayers() {
-
         playersList.sort((p1, p2) -> {
             if (p1.getScoreManager().getScore() < p2.getScoreManager().getScore()) {
                 return p2.getScoreManager().getScore();

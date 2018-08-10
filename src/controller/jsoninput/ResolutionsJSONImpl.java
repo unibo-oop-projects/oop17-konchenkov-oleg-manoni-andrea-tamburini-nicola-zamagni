@@ -28,13 +28,19 @@ public class ResolutionsJSONImpl implements ResolutionsJSON {
     private final String fileName = "res" + File.separator + "JSON" + File.separator + "resolution_preset.json";
 
     private final List<Resolution> resolutionList = new ArrayList<>();
+    private boolean loadDone;
 
-    /**
-     * When initializing the Object via Constructor it automatically extract all the
-     * informations from the JSON file.
-     */
-    public ResolutionsJSONImpl() {
+    @Override
+    public final List<Resolution> getResolutionList() {
+        if (loadDone) {
+            return Collections.unmodifiableList(resolutionList);
+        } else {
+            throw new IllegalStateException();
+        }
+    }
 
+    @Override
+    public final void load() {
         final StringBuilder contentBuilder = new StringBuilder();
         try (Stream<String> stream = Files.lines(Paths.get(fileName), StandardCharsets.UTF_8)) {
             stream.forEach(s -> contentBuilder.append(s).append("\n"));
@@ -51,18 +57,15 @@ public class ResolutionsJSONImpl implements ResolutionsJSON {
             final int size = resolutionArray.length();
             for (int i = 0; i < size; i++) {
                 final JSONObject item = resolutionArray.getJSONObject(i);
-                resolutionList.add(new ResolutionImpl(item.getString("name"), item.getDouble("x"), item.getDouble("y")));
+                resolutionList
+                        .add(new ResolutionImpl(item.getString("name"), item.getDouble("x"), item.getDouble("y")));
 
             }
 
         } catch (final JSONException e) {
             e.printStackTrace();
         }
-    }
-
-    @Override
-    public final List<Resolution> getResolutionList() {
-        return Collections.unmodifiableList(resolutionList);
+        loadDone = true;
     }
 
 }

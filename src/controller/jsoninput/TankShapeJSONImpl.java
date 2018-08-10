@@ -29,12 +29,29 @@ public class TankShapeJSONImpl implements TankShapeJSON {
     private final List<Vector2D> outlinePoints = new ArrayList<>();
     private final List<Vector2D> turretPoints = new ArrayList<>();
     private double explosionRadius;
+    private boolean loadDone;
 
-    /**
-     * When initializing the Object via Constructor it automatically extract all the
-     * informations from the JSON file.
-     */
-    public TankShapeJSONImpl() {
+    @Override
+    public final List<Vector2D> getOutlinePoints() throws IllegalStateException {
+        if (loadDone) {
+            return Collections.unmodifiableList(outlinePoints);
+        } else {
+            throw new IllegalStateException();
+        }
+    }
+
+    @Override
+    public final List<Vector2D> getTurretPoints() throws IllegalStateException {
+        return Collections.unmodifiableList(turretPoints);
+    }
+
+    @Override
+    public final double getExplosionRadius() throws IllegalStateException {
+        return explosionRadius;
+    }
+
+    @Override
+    public final void load() {
         final StringBuilder contentBuilder = new StringBuilder();
         try (Stream<String> stream = Files.lines(Paths.get(FILE_NAME), StandardCharsets.UTF_8)) {
             stream.forEach(s -> contentBuilder.append(s).append("\n"));
@@ -69,21 +86,7 @@ public class TankShapeJSONImpl implements TankShapeJSON {
         } catch (final JSONException e) {
             e.printStackTrace();
         }
-    }
-
-    @Override
-    public final List<Vector2D> getOutlinePoints() {
-        return Collections.unmodifiableList(outlinePoints);
-    }
-
-    @Override
-    public final List<Vector2D> getTurretPoints() {
-        return Collections.unmodifiableList(turretPoints);
-    }
-
-    @Override
-    public final double getExplosionRadius() {
-        return explosionRadius;
+        loadDone = true;
     }
 
 }

@@ -28,10 +28,15 @@ public interface TankShapeJSON {
     List<Vector2D> getTurretPoints();
 
     /**
-     * 
+     *
      * Returns the explosion radius of the tank.
-     * 
+     *
      * @return explosion radius
      */
     double getExplosionRadius();
+
+    /**
+     * Load all the data from the JSON file.
+     */
+    void load();
 }

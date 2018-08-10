@@ -560,7 +560,7 @@ public class NewGameController extends AbstractController {
             seedSelected = rnd.nextLong();
         }
         // Verifica se il vento è stato scelto o meno
-        if (((RadioButton) getNodeNested(mainController, "radioWind1", PANETOT)).isSelected()) {
+        if (!((RadioButton) getNodeNested(mainController, "radioWind1", PANETOT)).isSelected()) {
             fluidStationary = true;
         } else {
             fluidStationary = false;
