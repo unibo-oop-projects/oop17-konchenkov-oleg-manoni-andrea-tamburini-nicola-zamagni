@@ -54,42 +54,37 @@ public final class BasicGameManagerCreator implements GameManagerCreator {
     public GameManager createGameMode(final GameModeType gameModeType, final Controller controller, final View view) {
 
         if (gameModeType == GameModeType.DEMO) {
-
             final Location location = (Location) controller.getLocationsJSON().getLocationList().get(0);
             final Fluid fluid = (Fluid) location.getChild().get(LOCATIONS);
 
             if (Double.compare(fluid.getDensity(), 0.0) == 0) {
                 environment = new GravityOnlyEnvironment.Builder().setGravitationalAcceleration(location.getGravity())
                         .build();
+                view.getSceneMainController().setWindTurn(0.0);
             } else {
                 environment = new QuadraticDragEnvironment.Builder().setGravitationalAcceleration(location.getGravity())
                         .setFluidDensity(fluid.getDensity())
                         .setFluidVelocity(new Vector2D(getFluidSpeed((int) fluid.getMaxFluidSpeed()), 0)).build();
+                view.getSceneMainController().setWindTurn(getFluidSpeed((int) fluid.getMaxFluidSpeed()));
             }
-
             terrain = new TerrainImpl.Builder().setHeight(location.getHeigth()).setWidth(location.getWidth())
                     .setWaveLenght(location.getWavelength()).setGravitationalAcceleration(location.getGravity())
                     .setSeed(SEED).setSampling(SAMPLING).build();
-
             players = new ArrayList<>();
-
             players.add(new PlayerImpl("DEMO",
                     new TankImpl(Color.RED, new TankShapeImpl(controller.getTankShapeJSON()), TANK_SCALE_FACTOR,
                             tankSpawnPosition(new Random().nextInt(DEMO_SLOTS), DEMO_SLOTS, location), environment),
                     createInventory(gameModeType)));
-
             players.get(0).getTank().setElevationAngle(Math.PI / 2.0);
-
             model = new ModelImpl(environment, terrain, players);
-
             view.getRenderer().setTerrainWidth(location.getWidth());
-
             return new DemoGameManager(model, view, controller);
 
         } else if (gameModeType == GameModeType.MATCH) {
             if (view.getSceneMainController().isFluidStationary()) {
                 environment = new GravityOnlyEnvironment.Builder()
                         .setGravitationalAcceleration(view.getSceneMainController().getLocation().getGravity()).build();
+                view.getSceneMainController().setWindTurn(0.0);
             } else {
                 environment = new QuadraticDragEnvironment.Builder()
                         .setGravitationalAcceleration(view.getSceneMainController().getLocation().getGravity())
@@ -97,21 +92,18 @@ public final class BasicGameManagerCreator implements GameManagerCreator {
                         .setFluidVelocity(
                                 new Vector2D(getFluidSpeed(view.getSceneMainController().getMaxFluidSpeed()), 0))
                         .build();
+                view.getSceneMainController()
+                        .setWindTurn(getFluidSpeed(view.getSceneMainController().getMaxFluidSpeed()));
             }
-
             terrain = new TerrainImpl.Builder().setHeight(view.getSceneMainController().getLocation().getHeigth())
                     .setWidth(view.getSceneMainController().getLocation().getWidth())
                     .setWaveLenght(view.getSceneMainController().getLocation().getWavelength())
                     .setGravitationalAcceleration(view.getSceneMainController().getLocation().getGravity())
                     .setSeed(view.getSceneMainController().getSeed()).setSampling(SAMPLING).build();
-
             slots = IntStream.range(0, view.getSceneMainController().getPlayersList().size()).mapToObj(i -> i)
                     .collect(Collectors.toList());
-
             Collections.shuffle(slots);
-
             players = new ArrayList<>();
-
             players = IntStream.range(0, slots.size())
                     .mapToObj(i -> new PlayerImpl(view.getSceneMainController().getPlayersList().get(i).getKey(),
                             new TankImpl(view.getSceneMainController().getPlayersList().get(i).getValue(),
@@ -121,13 +113,9 @@ public final class BasicGameManagerCreator implements GameManagerCreator {
                                     environment),
                             createInventory(gameModeType)))
                     .collect(Collectors.toList());
-
             players.forEach(p -> p.getTank().setElevationAngle(Math.PI / 2.0));
-
             model = new ModelImpl(environment, terrain, players);
-
             view.getRenderer().setTerrainWidth(view.getSceneMainController().getLocation().getWidth());
-
             return new ClassicGameManager(model, view, controller);
         } else {
             throw new IllegalArgumentException("Invalid Game type");
@@ -190,7 +178,6 @@ public final class BasicGameManagerCreator implements GameManagerCreator {
             inventory.add(new Pair<>(ProjectileType.CLUSTER_CLUSTER_EXPLOSIVE, Integer.MAX_VALUE));
             inventory.add(new Pair<>(ProjectileType.CLUSTER_BOUNCY, Integer.MAX_VALUE));
         }
-
         return inventory;
     }
 }

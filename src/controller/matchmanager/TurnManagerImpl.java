@@ -74,7 +74,6 @@ public final class TurnManagerImpl implements TurnManager {
                     if (model.getLandingExplosion().stream().allMatch(e -> e.isExploded())) {
                         status = Status.PHASE2;
                     }
-
                     break;
 
                 case PHASE2:
@@ -82,13 +81,11 @@ public final class TurnManagerImpl implements TurnManager {
                     if (model.getTankExplosion().stream().allMatch(e -> e.isExploded())) {
                         status = Status.PHASE3;
                     }
-
                     break;
 
                 case PHASE3:
                     removeExplosions();
                     status = Status.PHASE4;
-
                     break;
 
                 case PHASE4:
@@ -107,12 +104,11 @@ public final class TurnManagerImpl implements TurnManager {
                         renderTerrainAndTanks();
                         status = Status.PHASE6;
                     }
-
                     break;
+
                 case PHASE6:
                     turnEnd();
                     status = Status.PHASE0;
-
                     break;
 
                 default:
@@ -157,7 +153,6 @@ public final class TurnManagerImpl implements TurnManager {
                 /* populates list of tank explosions */
                 model.addTankExplosion(
                         new ExplosionImpl(tank.getPosition(), tank.getExplosionRadius(), EXPLOSION_TIME));
-                System.out.println("AAAA");
                 if (!model.getPlayers().get(gameManager.getTurn()).getTank().getPosition().equals(tank.getPosition())) {
                     specialProjectile = true;
                     model.getPlayers().get(gameManager.getTurn()).getScoreManager().setKill(1);
@@ -363,6 +358,15 @@ public final class TurnManagerImpl implements TurnManager {
     }
 
     /**
+     * resets sounds.
+     */
+    private void sounds() {
+        terrainExplosionSound = false;
+        tankExplosionSound = false;
+        settlmentSound = false;
+    }
+
+    /**
      *
      * @author Oleg
      *
@@ -370,14 +374,5 @@ public final class TurnManagerImpl implements TurnManager {
     enum Status {
         PHASE0, PHASE1, PHASE2, PHASE3, PHASE4, PHASE5, PHASE6;
 
-    }
-
-    /**
-     * resets sounds.
-     */
-    private void sounds() {
-        terrainExplosionSound = false;
-        tankExplosionSound = false;
-        settlmentSound = false;
     }
 }

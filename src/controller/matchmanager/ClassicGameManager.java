@@ -18,7 +18,6 @@ import model.Model;
 import model.player.Player;
 import model.projectile.Projectile;
 import model.projectile.ProjectileCreatorImpl;
-import model.projectile.ProjectileType;
 import model.tank.Tank;
 import view.View;
 
@@ -36,6 +35,7 @@ public final class ClassicGameManager implements GameManager {
      * cor tank vs terrain.
      */
     private static final double COR_TANK_VS_TERRAIN = 0.0;
+    private static final int INITIAL_POWER = 100;
     private int turn;
     private final Model model;
     private final View view;
@@ -76,15 +76,11 @@ public final class ClassicGameManager implements GameManager {
                                     .filter(i -> i.getKey().equals(view.getSceneMainController().getInventoryValue()))
                                     .collect(Collectors.toList()).get(0)))
                     .getValue().equals(0)) {
-
                 model.addProjectile(createNewProjectile());
-                /* remove the shoot projectile if it's not explosive */
-                if (!view.getSceneMainController().getInventoryValue().equals(ProjectileType.EXPLOSIVE)) {
-                    model.getPlayers().get(turn).removeProjectile(view.getSceneMainController().getInventoryValue());
-                }
+                model.getPlayers().get(turn).removeProjectile(view.getSceneMainController().getInventoryValue(),
+                        GameModeType.MATCH);
                 /* start turn manager */
                 turnManager.start();
-
             } else {
                 view.getSceneMainController().enableGameNodes();
             }
@@ -99,6 +95,7 @@ public final class ClassicGameManager implements GameManager {
 
             @Override
             public void handle(final long now) {
+                view.getSceneMainController().setNameTurn(model.getPlayers().get(turn).getName(), model.getPlayers().get(turn).getTank().getColor());
                 getAllTank().forEach(t -> t.update(TIME_STEP));
                 getAllTank().stream()
                         .filter(t -> model.getTerrain().getPolycollider().isIntersected(t.getPreviousPosition(),
@@ -111,6 +108,7 @@ public final class ClassicGameManager implements GameManager {
                         findTanksAllowedAngles();
                         t.setElevationAngle(Math.toRadians(
                                 tanksAllowedAngles.get(turn).get(random.nextInt(tanksAllowedAngles.size()))));
+                        t.setInitialSpeed(new Random().nextInt(INITIAL_POWER));
                         turn++;
                         checkTurn();
                     });
@@ -175,6 +173,7 @@ public final class ClassicGameManager implements GameManager {
             checkTurn();
             controller.update(GameStatus.SET_COMBO_INVENTORY);
             controller.update(GameStatus.SET_POWER_AND_ANGLE_OF_SLIDER);
+            view.getSceneMainController().setNameTurn(model.getPlayers().get(turn).getName(), model.getPlayers().get(turn).getTank().getColor());
         }
     }
 
