@@ -1,7 +1,5 @@
 package controller;
 
-import java.util.stream.Collectors;
-
 import controller.jsoninput.LocationJSON;
 import controller.jsoninput.LocationJSONImpl;
 import controller.jsoninput.ResolutionsJSON;

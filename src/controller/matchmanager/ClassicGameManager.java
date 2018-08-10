@@ -84,10 +84,6 @@ public final class ClassicGameManager implements GameManager {
                 }
                 /* start turn manager */
                 turnManager.start();
-                turn++;
-                checkTurn();
-                controller.update(GameStatus.SET_COMBO_INVENTORY);
-                controller.update(GameStatus.SET_POWER_AND_ANGLE_OF_SLIDER);
 
             } else {
                 view.getSceneMainController().enableGameNodes();
@@ -134,16 +130,16 @@ public final class ClassicGameManager implements GameManager {
 
     @Override
     public void randomizeAngleIfProhibited() {
-        findTanksAllowedAngles();
-        if (!tanksAllowedAngles.get(turn).stream()
-                .anyMatch(i -> i == Math.toDegrees(model.getPlayers().get(turn).getTank().getElevationAngle()))) {
-            final Random random = new Random();
-            model.getPlayers().get(turn).getTank().setElevationAngle(
-                    Math.toRadians(tanksAllowedAngles.get(turn).get(random.nextInt(tanksAllowedAngles.size()))));
-            System.out.println("RANDOM" + model.getPlayers().get(turn).getTank().getElevationAngle());
-        }
-        turn++;
-        checkTurn();
+        model.getPlayers().stream().filter(p -> p.isAlive()).forEach(p -> {
+            findTanksAllowedAngles();
+            if (!tanksAllowedAngles.get(turn).stream()
+                    .anyMatch(i -> i == Math.toDegrees(model.getPlayers().get(turn).getTank().getElevationAngle()))) {
+                final Random random = new Random();
+                model.getPlayers().get(turn).getTank().setElevationAngle(
+                        Math.toRadians(tanksAllowedAngles.get(turn).get(random.nextInt(tanksAllowedAngles.size()))));
+                System.out.println("RANDOM" + model.getPlayers().get(turn).getTank().getElevationAngle());
+            }
+        });
     }
 
     @Override
@@ -174,6 +170,11 @@ public final class ClassicGameManager implements GameManager {
     public void isGameEnded() {
         if (getAlivePlayers().size() == 1 || model.getPlayers().stream().allMatch(p -> !p.isAlive())) {
             controller.update(GameStatus.GAMEOVER);
+        } else {
+            turn++;
+            checkTurn();
+            controller.update(GameStatus.SET_COMBO_INVENTORY);
+            controller.update(GameStatus.SET_POWER_AND_ANGLE_OF_SLIDER);
         }
     }
 
