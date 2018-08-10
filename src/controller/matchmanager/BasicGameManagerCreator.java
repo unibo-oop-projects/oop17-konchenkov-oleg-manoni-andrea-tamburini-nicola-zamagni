@@ -39,7 +39,6 @@ public final class BasicGameManagerCreator implements GameManagerCreator {
     private static final long SEED = (long) (1241334210 * Math.random());
     private static final int DEMO_SLOTS = 10;
     private static final int NUM_OF_PROJECTILES = 1;
-    private static final double WAVE_LENGHT = 100;
     private static final int SAMPLING = 5;
     private static final int TANK_SCALE_FACTOR = 3;
     private static final int LOCATIONS = 0;
@@ -75,7 +74,7 @@ public final class BasicGameManagerCreator implements GameManagerCreator {
             players = new ArrayList<>();
 
             players.add(new PlayerImpl("DEMO",
-                    new TankImpl(Color.RED, new TankShapeImpl(), TANK_SCALE_FACTOR,
+                    new TankImpl(Color.RED, new TankShapeImpl(controller.getTankShapeJSON()), TANK_SCALE_FACTOR,
                             tankSpawnPosition(new Random().nextInt(DEMO_SLOTS), DEMO_SLOTS, location), environment),
                     createInventory(gameModeType)));
 
@@ -101,7 +100,8 @@ public final class BasicGameManagerCreator implements GameManagerCreator {
             }
 
             terrain = new TerrainImpl.Builder().setHeight(view.getSceneMainController().getLocation().getHeigth())
-                    .setWidth(view.getSceneMainController().getLocation().getWidth()).setWaveLenght(WAVE_LENGHT)
+                    .setWidth(view.getSceneMainController().getLocation().getWidth())
+                    .setWaveLenght(view.getSceneMainController().getLocation().getWavelength())
                     .setGravitationalAcceleration(view.getSceneMainController().getLocation().getGravity())
                     .setSeed(view.getSceneMainController().getSeed()).setSampling(SAMPLING).build();
 
@@ -115,7 +115,7 @@ public final class BasicGameManagerCreator implements GameManagerCreator {
             players = IntStream.range(0, slots.size())
                     .mapToObj(i -> new PlayerImpl(view.getSceneMainController().getPlayersList().get(i).getKey(),
                             new TankImpl(view.getSceneMainController().getPlayersList().get(i).getValue(),
-                                    new TankShapeImpl(), TANK_SCALE_FACTOR,
+                                    new TankShapeImpl(controller.getTankShapeJSON()), TANK_SCALE_FACTOR,
                                     tankSpawnPosition(slots.get(i), slots.size(),
                                             view.getSceneMainController().getLocation()),
                                     environment),
