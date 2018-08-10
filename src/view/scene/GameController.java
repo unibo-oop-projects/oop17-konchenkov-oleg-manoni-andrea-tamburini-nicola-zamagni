@@ -107,6 +107,7 @@ public class GameController extends AbstractController {
     }
 
     private void actionShoot() {
+        disableNodes();
         controller.update(GameStatus.SHOOT_PROJECTILE);
         mainController.getSoundShoot().play();
     }
