@@ -2,6 +2,8 @@ package view.scene;
 
 import java.io.File;
 import java.util.List;
+import java.util.Optional;
+import java.util.stream.Collectors;
 
 import controller.Controller;
 import controller.GameStatus;
@@ -18,6 +20,7 @@ import javafx.scene.input.KeyEvent;
 import javafx.scene.input.MouseEvent;
 import javafx.scene.layout.Pane;
 import javafx.scene.shape.Rectangle;
+import javafx.util.Pair;
 import model.player.Player;
 import model.projectile.ProjectileType;
 
@@ -36,6 +39,7 @@ public class GameController extends AbstractController {
     private static final int MINANGLEVALUE = 0;
     private static final int INCREMENT = 1;
     private static final int DECREMENT = -1;
+    private static final int MAX_VALUE = Integer.MAX_VALUE;
 
     private SceneMainController mainController;
     @FXML
@@ -52,6 +56,8 @@ public class GameController extends AbstractController {
     private Label lblPowerChange;
     @FXML
     private Label lblAngleChange;
+    @FXML
+    private Label lblProjectileNumber;
     private ImageView shootButton;
     @FXML
     private Label lblWind;
@@ -250,19 +256,24 @@ public class GameController extends AbstractController {
     }
 
     /**
+     *
      * @param player
      *            player
+     */
+    public void setNameTurn(final Player player) {
+        ((Label) getNodeNested(mainController, "lblName", "paneUp")).setText(player.getName());
+        ((Label) getNodeNested(mainController, "lblName", "paneUp")).setTextFill(player.getTank().getColor());
+    }
+
+    /**
      *
      * @param fluidVelocity
      *            fluidVelocity
      */
-    public void setLabelsTurn(final Player player, final double fluidVelocity) {
+    public void setWindTurn(final double fluidVelocity) {
         final double currentSpeed = fluidVelocity;
         final double maxspeed = mainController.getMaxFluidSpeed();
         final int speed = maxspeed > 0 ? (int) Math.round(currentSpeed / maxspeed * 100.0) : 0;
-        ((Label) getNodeNested(mainController, "lblName", "paneUp")).setText(player.getName());
-        ((Label) getNodeNested(mainController, "lblName", "paneUp")).setTextFill(player.getTank().getColor());
-
         lblWind.setText(String.valueOf(Math.abs(speed) + "% " + (speed < 0 ? "\u25c0" : speed > 0 ? "\u25b6" : "")));
     }
 
@@ -301,7 +312,7 @@ public class GameController extends AbstractController {
                     e.consume();
                 }
             }
-            });
+        });
         mainController.getPrimaryStage().setOnCloseRequest(e -> {
             sceneDialog();
             e.consume();
@@ -353,13 +364,30 @@ public class GameController extends AbstractController {
      *
      * @param inventory
      *            inventory
+     * @param projectileSelected
+     *            projectileSelected
      */
-    public void setComboInventory(final List<ProjectileType> inventory) {
-        comboInventory.setItems(FXCollections.observableArrayList(inventory));
-        comboInventory.getSelectionModel().select(0);
+    public void setComboInventory(final List<Pair<ProjectileType, Integer>> inventory,
+            final ProjectileType projectileSelected) {
+        comboInventory.setItems(FXCollections
+                .observableArrayList(inventory.stream().map(p -> p.getKey()).collect(Collectors.toList())));
         comboInventory.setOnAction(e -> {
             if (!comboInventory.isDisable()) {
                 rectButtons.requestFocus();
+                mainController.getSoundReload().play();
+            }
+        });
+        setLabelProjectile(inventory);
+        comboInventory.getSelectionModel().select(projectileSelected);
+    }
+
+    private void setLabelProjectile(final List<Pair<ProjectileType, Integer>> inventory) {
+        comboInventory.setOnAction(e -> {
+            final Optional<Pair<ProjectileType, Integer>> projectile = inventory.stream()
+                    .filter(p -> p.getKey().equals(comboInventory.getSelectionModel().getSelectedItem())).findFirst();
+            if (projectile.isPresent()) {
+                lblProjectileNumber.setText(projectile.get().getValue().equals(MAX_VALUE) ? "\u221E"
+                        : projectile.get().getValue().toString());
             }
         });
     }
@@ -440,7 +468,7 @@ public class GameController extends AbstractController {
      * Sets the dialog for this Scene.
      */
     public void setDialog() {
-        paneDialog = (Pane) getNode(this.mainController, "paneDialog");
+        paneDialog = (Pane) getNode(mainController, "paneDialog");
         setListenerDialog();
         setImagesDialog();
     }
