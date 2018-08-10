@@ -18,7 +18,7 @@ public class Explosive extends ProjectileDecorator {
      * @param projectile
      *            projectile
      */
-    public Explosive(final AbstractProjectile projectile) {
+    protected Explosive(final AbstractProjectile projectile) {
         super(projectile);
     }
 

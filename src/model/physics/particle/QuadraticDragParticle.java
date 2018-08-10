@@ -49,7 +49,7 @@ public final class QuadraticDragParticle extends AbstractParticle {
      * @param particle
      *            particle
      */
-    protected QuadraticDragParticle(final Particle particle) {
+    public QuadraticDragParticle(final Particle particle) {
         super(particle);
         setAcceleration(getNetGravitationalAcceleration(
                 ((QuadraticDragEnvironment) getEnvironment()).getGravitationalAcceleration()));
