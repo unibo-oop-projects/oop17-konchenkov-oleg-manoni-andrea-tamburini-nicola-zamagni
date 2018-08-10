@@ -31,13 +31,19 @@ public class LocationJSONImpl implements LocationJSON {
 
     private final String fileName = "res" + File.separator + "JSON" + File.separator + "location_preset.json";
     private final List<BattlefieldComponent> locationList = new ArrayList<>();
+    private boolean loadDone;
 
-    /**
-     * When initializing the Object via Constructor it automatically extract all the
-     * informations from the JSON file.
-     */
-    public LocationJSONImpl() {
+    @Override
+    public final List<BattlefieldComponent> getLocationList() throws IllegalStateException {
+        if (loadDone) {
+            return Collections.unmodifiableList(locationList);
+        } else {
+            throw new IllegalStateException();
+        }
+    }
 
+    @Override
+    public final void load() {
         final StringBuilder contentBuilder = new StringBuilder();
         try (Stream<String> stream = Files.lines(Paths.get(fileName), StandardCharsets.UTF_8)) {
             stream.forEach(s -> contentBuilder.append(s).append("\n"));
@@ -89,17 +95,14 @@ public class LocationJSONImpl implements LocationJSON {
                         new Vector2D(0, -locations.getJSONObject(i).getDouble("surfaceGravity")),
                         locations.getJSONObject(i).getInt("battlefieldWidth"),
                         locations.getJSONObject(i).getInt("battlefieldHeight"),
-                        locations.getJSONObject(i).getInt("battlefieldWaveLength"), Collections.unmodifiableList(fluidList)));
+                        locations.getJSONObject(i).getInt("battlefieldWaveLength"),
+                        Collections.unmodifiableList(fluidList)));
+                loadDone = true;
 
             }
         } catch (final JSONException e) {
             e.printStackTrace();
         }
-    }
-
-    @Override
-    public final List<BattlefieldComponent> getLocationList() {
-        return Collections.unmodifiableList(locationList);
     }
 
 }

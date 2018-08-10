@@ -18,4 +18,9 @@ public interface ResolutionsJSON {
      * @return locationList
      */
     List<Resolution> getResolutionList();
+
+    /**
+     * Load all the data from the JSON file.
+     */
+    void load();
 }

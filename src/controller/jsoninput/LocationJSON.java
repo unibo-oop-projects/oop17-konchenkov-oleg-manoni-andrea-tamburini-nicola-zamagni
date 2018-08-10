@@ -18,4 +18,9 @@ public interface LocationJSON {
      * @return locationList
      */
     List<BattlefieldComponent> getLocationList();
+
+    /**
+     * Load all the data from the JSON file.
+     */
+    void load();
 }

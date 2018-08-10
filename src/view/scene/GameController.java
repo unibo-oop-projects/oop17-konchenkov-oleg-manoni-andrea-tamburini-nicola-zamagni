@@ -107,7 +107,9 @@ public class GameController extends AbstractController {
     }
 
     private void actionShoot() {
+        disableNodes();
         controller.update(GameStatus.SHOOT_PROJECTILE);
+        mainController.getSoundShoot().play();
     }
 
     private void balanceLabelPower() {
@@ -391,6 +393,7 @@ public class GameController extends AbstractController {
                 lblProjectileNumber.setText(projectile.get().getValue().equals(MAX_VALUE) ? "\u221E"
                         : projectile.get().getValue().toString());
             }
+            mainController.getSoundReload().play();
         });
     }
 
