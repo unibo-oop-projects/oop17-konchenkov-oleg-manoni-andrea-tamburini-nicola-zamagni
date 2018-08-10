@@ -1,10 +1,11 @@
 package model.tank.shape;
 
-import java.util.Arrays;
 import java.util.Collections;
 import java.util.List;
 
 import org.apache.commons.math3.geometry.euclidean.twod.Vector2D;
+
+import controller.jsoninput.TankShapeJSON;
 
 /**
  * Represents a tank shape.
@@ -14,12 +15,22 @@ import org.apache.commons.math3.geometry.euclidean.twod.Vector2D;
  */
 public final class TankShapeImpl implements TankShape {
 
-    private final List<Vector2D> outlinePoints = Arrays.asList(new Vector2D(-3.0, 0.0), new Vector2D(-5.0, .0),
-            new Vector2D(-5.0, 1.5), new Vector2D(-4.5, 2.0), new Vector2D(-2.0, 2.0), new Vector2D(-2.5, 2.5),
-            new Vector2D(-2.0, 3.0), new Vector2D(2.0, 3.0), new Vector2D(2.5, 2.5), new Vector2D(2.0, 2.0),
-            new Vector2D(4.5, 2.0), new Vector2D(5.0, 1.5), new Vector2D(5.0, 1.0), new Vector2D(3.0, 0.0), new Vector2D(-3.0, 0.0));
-    private final List<Vector2D> turretPoints = Arrays.asList(new Vector2D(0.0, 3.0), new Vector2D(5.0, 3.0));
-    private static final  double EXPLOSIONRADIUS = 9.0;
+    private final List<Vector2D> outlinePoints;
+    private final List<Vector2D> turretPoints;
+    private final double explosionRadius;
+
+    /**
+     * * Constructor.
+     *
+     * @param tankJSON
+     *            an object containing the information gathered from a JSON file
+     */
+    public TankShapeImpl(final TankShapeJSON tankJSON) {
+        super();
+        outlinePoints = tankJSON.getOutlinePoints();
+        turretPoints = tankJSON.getTurretPoints();
+        explosionRadius = tankJSON.getExplosionRadius();
+    }
 
     @Override
     public List<Vector2D> getOutlinePoints() {
@@ -33,6 +44,6 @@ public final class TankShapeImpl implements TankShape {
 
     @Override
     public double getExplosionRadius() {
-        return EXPLOSIONRADIUS;
+        return this.explosionRadius;
     }
 }
