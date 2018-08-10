@@ -398,6 +398,14 @@ public class GameController extends AbstractController {
     }
 
     /**
+     * 
+     * @return comboInventory
+     */
+    public ComboBox<ProjectileType> getComboInventory() {
+        return this.comboInventory;
+    }
+
+    /**
      * Sets comboInventory every turn.
      *
      * @param projectile

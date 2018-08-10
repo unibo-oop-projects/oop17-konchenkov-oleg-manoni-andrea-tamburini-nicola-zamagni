@@ -46,6 +46,7 @@ import view.renderer.RendererImpl;
 public class SceneMainController extends Application {
 
     private static final double OFFSETRECTBUTTON = 150.0;
+    private static final double OFFSETLBLPROJECTILE = 15.0;
     private static final double STARTING_VOLUME = 0.15;
     private static final String CSS = "/all.css";
     private GameController gameController;
@@ -350,6 +351,8 @@ public class SceneMainController extends Application {
         final Label lblWind = (Label) controller.getNodeNested(this, "lblWind", "paneUp");
         final Rectangle rectExitScreen = (Rectangle) controller.getNode(this, "rectExitScreen");
 
+        final Label lblProjectileNumber = (Label) controller.getNodeNested(this, "lblProjectileNumber", "paneUp");
+
         if (!fullScreen) {
             primaryStage.setWidth(getResolution().getX());
             primaryStage.setHeight(getResolution().getY());
@@ -360,8 +363,12 @@ public class SceneMainController extends Application {
             recInfo.setWidth(getResolution().getX());
             recInfo.setLayoutX(0.0);
             recInfo.setLayoutY(0.0);
-            paneTot.setLayoutX(getResolution().getX() - paneTot.getPrefWidth());
+            paneTot.setLayoutX(rectButtons.getWidth() / 2 - paneTot.getPrefWidth() / 2);
             paneTot.setLayoutY(getResolution().getY() - paneTot.getPrefHeight() - 10);
+            gameController.getComboInventory()
+                    .setLayoutX(recInfo.getWidth() / 2 - gameController.getComboInventory().getPrefWidth() / 2);
+            lblProjectileNumber.setLayoutX(gameController.getComboInventory().getLayoutX()
+                    + gameController.getComboInventory().getPrefWidth() + OFFSETLBLPROJECTILE);
             lblWind.setLayoutX(getResolution().getX() - 100);
             lblWind.setLayoutX(getResolution().getX() - 100);
             lblWind.toFront();
@@ -385,11 +392,15 @@ public class SceneMainController extends Application {
             recInfo.setWidth(bounds.getWidth());
             recInfo.setLayoutX(0.0);
             recInfo.setLayoutY(0.0);
+            gameController.getComboInventory()
+                    .setLayoutX(recInfo.getWidth() / 2 - gameController.getComboInventory().getWidth() / 2);
+            lblProjectileNumber.setLayoutX(gameController.getComboInventory().getLayoutX()
+                    + gameController.getComboInventory().getWidth() + OFFSETLBLPROJECTILE);
             lblWind.setLayoutX(bounds.getWidth() - 100);
             lblWind.toFront();
             rectExitScreen.setWidth(bounds.getWidth());
             rectExitScreen.setHeight(bounds.getHeight());
-            paneTot.setLayoutX(bounds.getWidth() / 2 - paneTot.getPrefWidth() / 2);
+            paneTot.setLayoutX(rectButtons.getWidth() / 2 - paneTot.getPrefWidth() / 2);
             paneTot.setLayoutY(bounds.getHeight() - paneTot.getPrefHeight() - 10);
             paneTot.toFront();
             canvas.setWidth(bounds.getWidth());
