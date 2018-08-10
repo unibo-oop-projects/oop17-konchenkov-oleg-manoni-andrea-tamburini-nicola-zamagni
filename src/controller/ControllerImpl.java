@@ -1,5 +1,8 @@
 package controller;
 
+import java.util.ArrayList;
+import java.util.List;
+
 import controller.jsoninput.LocationJSON;
 import controller.jsoninput.LocationJSONImpl;
 import controller.jsoninput.ResolutionsJSON;
@@ -9,6 +12,8 @@ import controller.jsoninput.TankShapeJSONImpl;
 import controller.matchmanager.BasicGameManagerCreator;
 import controller.matchmanager.GameManager;
 import controller.matchmanager.GameModeType;
+import model.player.Player;
+import model.player.PlayerImpl;
 import view.View;
 
 /**
@@ -97,8 +102,11 @@ public final class ControllerImpl implements Controller {
             break;
 
         case GAMEOVER:
-
-            view.getSceneMainController().sceneVictoryScreen(gameManager.getModel().getPlayers());
+            final List<Player> players = new ArrayList<>();
+            gameManager.getModel().getPlayers().forEach(p -> {
+                players.add(new PlayerImpl(p));
+            });
+            view.getSceneMainController().sceneVictoryScreen(java.util.Collections.unmodifiableList(players));
 
             break;
 
