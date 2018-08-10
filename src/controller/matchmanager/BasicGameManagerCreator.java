@@ -38,7 +38,6 @@ public final class BasicGameManagerCreator implements GameManagerCreator {
     private static final double SLOT_AMPLITUDE_FACTOR = 3.0;
     private static final long SEED = (long) (1241334210 * Math.random());
     private static final int DEMO_SLOTS = 10;
-    private static final int NUM_OF_PROJECTILES = 1;
     private static final int SAMPLING = 5;
     private static final int TANK_SCALE_FACTOR = 3;
     private static final int LOCATIONS = 0;
@@ -163,9 +162,9 @@ public final class BasicGameManagerCreator implements GameManagerCreator {
 
         if (gamoModeType.equals(GameModeType.MATCH)) {
             inventory.add(new Pair<>(ProjectileType.EXPLOSIVE, Integer.MAX_VALUE));
-            inventory.add(new Pair<>(ProjectileType.BOUNCY, NUM_OF_PROJECTILES));
-            inventory.add(new Pair<>(ProjectileType.FRAG, NUM_OF_PROJECTILES));
-            inventory.add(new Pair<>(ProjectileType.CLUSTER_EXPLOSIVE, NUM_OF_PROJECTILES));
+            inventory.add(new Pair<>(ProjectileType.BOUNCY, 0));
+            inventory.add(new Pair<>(ProjectileType.FRAG, 0));
+            inventory.add(new Pair<>(ProjectileType.CLUSTER_EXPLOSIVE, 0));
             inventory.add(new Pair<>(ProjectileType.CLUSTER_CLUSTER_BOUNCY, 0));
             inventory.add(new Pair<>(ProjectileType.CLUSTER_CLUSTER_EXPLOSIVE, 0));
             inventory.add(new Pair<>(ProjectileType.CLUSTER_BOUNCY, 0));

@@ -66,7 +66,6 @@ public final class ClassicGameManager implements GameManager {
     public void startNewTurn() {
         if (!turnManager.isTurnStarted()
                 && model.getPlayers().stream().map(p -> p.getTank()).allMatch(tank -> tank.isStationary())) {
-            nextTurn();
             model.getPlayers().get(turn).getTank()
                     .setInitialSpeed(view.getSceneMainController().getGameController().getPowerValue());
             /* Creating a new projectile from user inputs parameters */
@@ -95,7 +94,8 @@ public final class ClassicGameManager implements GameManager {
 
             @Override
             public void handle(final long now) {
-                view.getSceneMainController().setNameTurn(model.getPlayers().get(turn).getName(), model.getPlayers().get(turn).getTank().getColor());
+                view.getSceneMainController().setNameTurn(model.getPlayers().get(turn).getName(),
+                        model.getPlayers().get(turn).getTank().getColor());
                 getAllTank().forEach(t -> t.update(TIME_STEP));
                 getAllTank().stream()
                         .filter(t -> model.getTerrain().getPolycollider().isIntersected(t.getPreviousPosition(),
@@ -104,13 +104,11 @@ public final class ClassicGameManager implements GameManager {
                 /* check if all tanks collide whit terrain and sets their turrets angles */
                 if (model.getPlayers().stream().map(p -> p.getTank()).allMatch(tank -> tank.isStationary())) {
                     getAllTank().forEach(t -> {
-                        final Random random = new Random();
                         findTanksAllowedAngles();
                         t.setElevationAngle(Math.toRadians(
-                                tanksAllowedAngles.get(turn).get(random.nextInt(tanksAllowedAngles.size()))));
+                                tanksAllowedAngles.get(turn).get(new Random().nextInt(tanksAllowedAngles.size()))));
                         t.setInitialSpeed(new Random().nextInt(INITIAL_POWER));
-                        turn++;
-                        checkTurn();
+                        nextTurn();
                     });
                     controller.update(GameStatus.SET_COMBO_INVENTORY);
                     controller.update(GameStatus.SET_POWER_AND_ANGLE_OF_SLIDER);
@@ -128,22 +126,18 @@ public final class ClassicGameManager implements GameManager {
 
     @Override
     public void randomizeAngleIfProhibited() {
-        model.getPlayers().stream().filter(p -> p.isAlive()).forEach(p -> {
-            findTanksAllowedAngles();
-            if (!tanksAllowedAngles.get(turn).stream()
-                    .anyMatch(i -> i == Math.toDegrees(model.getPlayers().get(turn).getTank().getElevationAngle()))) {
-                final Random random = new Random();
-                model.getPlayers().get(turn).getTank().setElevationAngle(
-                        Math.toRadians(tanksAllowedAngles.get(turn).get(random.nextInt(tanksAllowedAngles.size()))));
-                System.out.println("RANDOM" + model.getPlayers().get(turn).getTank().getElevationAngle());
-            }
-        });
+        findTanksAllowedAngles();
+        if (!tanksAllowedAngles.get(turn).stream()
+                .anyMatch(i -> i == Math.toDegrees(model.getPlayers().get(turn).getTank().getElevationAngle()))) {
+            model.getPlayers().get(turn).getTank().setElevationAngle(
+                    Math.toRadians(tanksAllowedAngles.get(turn).get(new Random().nextInt(tanksAllowedAngles.size()))));
+            System.out.println("stronzo");
+        }
+        nextTurn();
     }
 
     @Override
     public void turretAngle() {
-        nextTurn();
-        findTanksAllowedAngles();
         if (tanksAllowedAngles.get(turn).stream().anyMatch(
                 i -> Double.compare(i, view.getSceneMainController().getGameController().getAngleValue()) == 0)) {
             model.getPlayers().get(turn).getTank().setElevationAngle(
@@ -160,7 +154,6 @@ public final class ClassicGameManager implements GameManager {
 
     @Override
     public int getTurn() {
-        nextTurn();
         return turn;
     }
 
@@ -169,11 +162,11 @@ public final class ClassicGameManager implements GameManager {
         if (getAlivePlayers().size() == 1 || model.getPlayers().stream().allMatch(p -> !p.isAlive())) {
             controller.update(GameStatus.GAMEOVER);
         } else {
-            turn++;
-            checkTurn();
+            nextTurn();
             controller.update(GameStatus.SET_COMBO_INVENTORY);
             controller.update(GameStatus.SET_POWER_AND_ANGLE_OF_SLIDER);
-            view.getSceneMainController().setNameTurn(model.getPlayers().get(turn).getName(), model.getPlayers().get(turn).getTank().getColor());
+            view.getSceneMainController().setNameTurn(model.getPlayers().get(turn).getName(),
+                    model.getPlayers().get(turn).getTank().getColor());
         }
     }
 
@@ -196,22 +189,9 @@ public final class ClassicGameManager implements GameManager {
      * skips the dead players turn.
      */
     private void nextTurn() {
-        if (!model.getPlayers().get(turn).isAlive()
-                && model.getPlayers().stream().filter(p -> p.isAlive()).collect(Collectors.toList()).size() != 0) {
-            turn++;
-            checkTurn();
-            isGameEnded();
+        turn = (turn + 1) % model.getPlayers().size();
+        if (!model.getPlayers().get(turn).isAlive()) {
             nextTurn();
-
-        }
-    }
-
-    /**
-     * checks if it's last player's turn and sets turn to the first player.
-     */
-    private void checkTurn() {
-        if (model.getPlayers().size() == turn) {
-            turn = 0;
         }
     }
 
@@ -250,8 +230,9 @@ public final class ClassicGameManager implements GameManager {
             }
         });
         model.getPlayers().get(turn).getTank().setElevationAngle(tankAngle);
+        Collections.shuffle(allowedAngles);
         tanksAllowedAngles.put(turn, allowedAngles);
-        Collections.shuffle(tanksAllowedAngles.get(turn));
+
     }
 
     /**

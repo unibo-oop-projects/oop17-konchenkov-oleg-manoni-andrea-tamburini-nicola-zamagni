@@ -31,6 +31,9 @@ public final class ControllerImpl implements Controller {
     private TankShapeJSON tankShapeJSON;
 
     private ControllerImpl() {
+        locationJSON = new LocationJSONImpl();
+        resolutionsJSON = new ResolutionsJSONImpl();
+        tankShapeJSON = new TankShapeJSONImpl();
     }
 
     /**
@@ -51,54 +54,41 @@ public final class ControllerImpl implements Controller {
         switch (status) {
 
         case LOAD:
-
-            locationJSON = new LocationJSONImpl();
-            resolutionsJSON = new ResolutionsJSONImpl();
-            tankShapeJSON = new TankShapeJSONImpl();
-
+            locationJSON.load();
+            resolutionsJSON.load();
+            tankShapeJSON.load();
             break;
 
         case START_GAME:
-
             gameManager = new BasicGameManagerCreator().createGameMode(GameModeType.MATCH, this, view);
             setGameManager(gameManager);
             gameManager.tankFall();
-
             break;
 
         case START_DEMO:
-
             gameManager = new BasicGameManagerCreator().createGameMode(GameModeType.DEMO, this, view);
             setGameManager(gameManager);
             gameManager.tankFall();
-
             break;
         case SET_PROJECTILE_ELEVATION_ANGLE:
-
             gameManager.turretAngle();
-
             break;
 
         case SET_COMBO_INVENTORY:
-
             view.getSceneMainController().setComboInventory(
                     gameManager.getModel().getPlayers().get(gameManager.getTurn()).getInventory(),
                     gameManager.getModel().getPlayers().get(gameManager.getTurn()).getLastShotProjectile());
             break;
 
         case SET_POWER_AND_ANGLE_OF_SLIDER:
-
             view.getSceneMainController().setSliders(
                     gameManager.getModel().getPlayers().get(gameManager.getTurn()).getTank().getInitialSpeed(),
                     Math.toDegrees(gameManager.getModel().getPlayers().get(gameManager.getTurn()).getTank()
                             .getElevationAngle()));
-
             break;
 
         case SHOOT_PROJECTILE:
-
             gameManager.startNewTurn();
-
             break;
 
         case GAMEOVER:
@@ -111,21 +101,16 @@ public final class ControllerImpl implements Controller {
             break;
 
         case STOP:
-
             if (gameManager.getTurnManager().isTurnStarted()) {
                 gameManager.stopTurnManager();
             }
-
             break;
 
         case EXIT:
-
             break;
 
         default:
-
             break;
-
         }
     }
 

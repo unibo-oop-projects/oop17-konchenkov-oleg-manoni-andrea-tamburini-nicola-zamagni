@@ -97,8 +97,8 @@ public final class TurnManagerImpl implements TurnManager {
 
                 case PHASE5:
                     tankSettlement();
-                    if (model.getPlayers().stream().map(p -> p.getTank()).allMatch(tank -> tank.isStationary())) {
-                        model.getPlayers().stream().map(p -> p.getTank()).collect(Collectors.toList()).forEach(t -> {
+                    if (getAlivePlayersTank().stream().allMatch(tank -> tank.isStationary())) {
+                        model.getPlayers().stream().filter(p -> p.isAlive()).forEach(p -> {
                             gameManager.randomizeAngleIfProhibited();
                         });
                         renderTerrainAndTanks();
@@ -144,7 +144,7 @@ public final class TurnManagerImpl implements TurnManager {
         model.getFlyingProjectiles().get(PROJECTILE_INDEX).update(TIME_STEP);
         // COLLISION
         /* check collision projectile vs tank */
-        model.getPlayers().stream().map(player -> player.getTank()).forEach(tank -> {
+        model.getPlayers().stream().map(player -> player.getTank()).filter(t -> !t.isDestroyed()).forEach(tank -> {
             if (model.getFlyingProjectiles().get(PROJECTILE_INDEX)
                     .checkAnyFragmentCollision(tank.getPolycollider2D())) {
                 model.getFlyingProjectiles().get(PROJECTILE_INDEX).collide(tank.getPolycollider2D(), TIME_STEP,
@@ -285,9 +285,9 @@ public final class TurnManagerImpl implements TurnManager {
         sounds();
         turnScore();
         addProjectile();
-        view.getSceneMainController().enableGameNodes();
-        stop();
         gameManager.isGameEnded();
+        view.getSceneMainController().enableGameNodes();
+        stop(); 
     }
 
     /**
