@@ -1,9 +1,6 @@
 package controller.matchmanager;
 
-import java.util.ArrayList;
-import java.util.Collections;
 import java.util.List;
-import java.util.Random;
 import java.util.function.Function;
 import java.util.stream.Collectors;
 import java.util.stream.IntStream;
@@ -13,7 +10,6 @@ import javafx.animation.AnimationTimer;
 import model.Model;
 import model.explosion.Explosion;
 import model.explosion.ExplosionImpl;
-import model.projectile.ProjectileType;
 import model.tank.Tank;
 import view.View;
 
@@ -143,7 +139,8 @@ public final class TurnManagerImpl implements TurnManager {
     }
 
     /**
-     * projectile motion until landing and creation of an explosion list.
+     * projectile motion until landing, sets player's kills and creation of an
+     * explosion list.
      */
     private void projectileMotion() {
         // UPDATE
@@ -159,7 +156,13 @@ public final class TurnManagerImpl implements TurnManager {
                 /* populates list of tank explosions */
                 model.addTankExplosion(
                         new ExplosionImpl(tank.getPosition(), tank.getExplosionRadius(), EXPLOSION_TIME));
+                if (!model.getPlayers().get(gameManager.getTurn()).getTank().getPosition().equals(tank.getPosition())) {
+                    specialProjectile = true;
+                    model.getPlayers().get(gameManager.getTurn()).getScoreManager().setKill(1);
+                }
 
+            }else {
+                specialProjectile = false;
             }
         });
         /* check collision projectile vs terrain */
@@ -244,25 +247,12 @@ public final class TurnManagerImpl implements TurnManager {
     }
 
     /**
-     * Players which tank was destroyed are set to dead, set player's kills and
-     * removing explosions from the battlefield.
+     * Players which tank was destroyed are set to dead, removing explosions from
+     * the battlefield.
      */
     private void removeExplosions() {
         model.getPlayers().stream().filter(p -> p.getTank().isDestroyed()).forEach(p -> p.setAlive(false));
         model.removeLandingExplosions();
-        /* calculate player's kills */
-        model.getPlayers().get(gameManager.getTurn()).getScoreManager()
-                .setKill(model.getTankExplosion().stream()
-                        .filter(t -> t.getPosition()
-                                .equals(model.getPlayers().get(gameManager.getTurn()).getTank().getPosition()))
-                        .collect(Collectors.toList()).size());
-
-        /* if player get a kill he will recive a special projectile */
-        if (model.getTankExplosion().stream().filter(
-                t -> t.getPosition().equals(model.getPlayers().get(gameManager.getTurn()).getTank().getPosition()))
-                .collect(Collectors.toList()).size() != 0) {
-            specialProjectile = true;
-        }
         model.removeTankExplosions();
     }
 
@@ -313,7 +303,6 @@ public final class TurnManagerImpl implements TurnManager {
         if (model.getPlayers().get(gameManager.getTurn()).isAlive()) {
             model.getPlayers().get(gameManager.getTurn()).getScoreManager().survivedNewTurn();
         }
-
         if (getAlivePlayersTank().size() == 1 && model.getPlayers().get(gameManager.getTurn()).isAlive()) {
             model.getPlayers().get(gameManager.getTurn()).getScoreManager().wonMatch();
         }
@@ -324,26 +313,8 @@ public final class TurnManagerImpl implements TurnManager {
      * survived a normal one.
      */
     private void addProjectile() {
-        if (specialProjectile) {
-            /* add special projectile to inventory */
-            final List<ProjectileType> projList = new ArrayList<>();
-            projList.add(ProjectileType.CLUSTER_CLUSTER_BOUNCY);
-            projList.add(ProjectileType.CLUSTER_CLUSTER_EXPLOSIVE);
-            projList.add(ProjectileType.CLUSTER_BOUNCY);
-            Collections.shuffle(projList);
-            model.getPlayers().get(gameManager.getTurn())
-                    .addProjectile(projList.get(new Random().nextInt(projList.size())), 1);
-
-        } else if (model.getPlayers().get(gameManager.getTurn()).isAlive()) {
-            /* add projectile to inventory */
-            final List<ProjectileType> projList = new ArrayList<>();
-            projList.add(ProjectileType.BOUNCY);
-            projList.add(ProjectileType.CLUSTER_EXPLOSIVE);
-            projList.add(ProjectileType.FRAG);
-            Collections.shuffle(projList);
-
-            model.getPlayers().get(gameManager.getTurn())
-                    .addProjectile(projList.get(new Random().nextInt(projList.size())), 1);
+        if (model.getPlayers().get(gameManager.getTurn()).isAlive()) {
+            model.getPlayers().get(gameManager.getTurn()).addProjectile(specialProjectile);
         }
     }
 
