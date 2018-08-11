@@ -586,11 +586,11 @@ public class SceneMainController extends Application {
      *
      * @return fluidspeed
      */
-    public int getMaxFluidSpeed() {
+    public double getMaxFluidSpeed() {
         if (sceneOn.equals("Game.fxml")) {
-            return (int) controllerNewGame.getFluid().getMaxFluidSpeed();
+            return  controllerNewGame.getFluid().getMaxFluidSpeed();
         } else {
-            return (int) ((Fluid) controller.getLocationsJSON().getLocationList().get(0).getChild().get(0))
+            return   ((Fluid) controller.getLocationsJSON().getLocationList().get(0).getChild().get(0))
                     .getMaxFluidSpeed();
         }
     }
