@@ -13,9 +13,9 @@ import controller.Controller;
 import controller.GameStatus;
 import javafx.animation.AnimationTimer;
 import model.Model;
+import model.collidable.tank.Tank;
 import model.projectile.Projectile;
 import model.projectile.ProjectileCreatorImpl;
-import model.tank.Tank;
 import view.View;
 
 /**

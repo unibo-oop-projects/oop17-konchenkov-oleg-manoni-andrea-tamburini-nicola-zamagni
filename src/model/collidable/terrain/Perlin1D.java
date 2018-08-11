@@ -1,4 +1,4 @@
-package model.terrain;
+package model.collidable.terrain;
 
 /**
  * Perlin noise 1D.

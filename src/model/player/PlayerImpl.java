@@ -7,11 +7,11 @@ import java.util.stream.Collectors;
 
 import controller.matchmanager.GameModeType;
 import javafx.util.Pair;
+import model.collidable.tank.Tank;
+import model.collidable.tank.TankImpl;
 import model.match.ScoreManager;
 import model.match.ScoreManagerImpl;
 import model.projectile.ProjectileType;
-import model.tank.Tank;
-import model.tank.TankImpl;
 
 /**
  *

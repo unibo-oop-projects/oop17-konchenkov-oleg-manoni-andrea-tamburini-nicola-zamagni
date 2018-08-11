@@ -4,10 +4,10 @@ import java.util.List;
 
 import org.apache.commons.math3.geometry.euclidean.twod.Vector2D;
 
+import model.collidable.tank.Tank;
+import model.collidable.terrain.Terrain;
 import model.explosion.Explosion;
 import model.projectile.Projectile;
-import model.tank.Tank;
-import model.terrain.Terrain;
 
 /**
  * Represents renderer.

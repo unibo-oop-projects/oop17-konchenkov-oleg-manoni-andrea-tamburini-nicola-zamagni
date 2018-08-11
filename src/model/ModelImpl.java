@@ -5,11 +5,11 @@ import java.util.Collections;
 import java.util.List;
 import java.util.stream.Collectors;
 
+import model.collidable.terrain.Terrain;
 import model.explosion.Explosion;
 import model.physics.particle.environment.Environment;
 import model.player.Player;
 import model.projectile.Projectile;
-import model.terrain.Terrain;
 
 /**
  *

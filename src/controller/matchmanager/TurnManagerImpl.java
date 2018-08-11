@@ -8,9 +8,9 @@ import java.util.stream.IntStream;
 import controller.soundmanager.SoundManager;
 import javafx.animation.AnimationTimer;
 import model.Model;
+import model.collidable.tank.Tank;
 import model.explosion.Explosion;
 import model.explosion.ExplosionImpl;
-import model.tank.Tank;
 import view.View;
 
 /**

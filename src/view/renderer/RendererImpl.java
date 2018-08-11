@@ -12,10 +12,10 @@ import javafx.scene.paint.Color;
 import javafx.scene.paint.CycleMethod;
 import javafx.scene.paint.RadialGradient;
 import javafx.scene.paint.Stop;
+import model.collidable.tank.Tank;
+import model.collidable.terrain.Terrain;
 import model.explosion.Explosion;
 import model.projectile.Projectile;
-import model.tank.Tank;
-import model.terrain.Terrain;
 
 /**
  *

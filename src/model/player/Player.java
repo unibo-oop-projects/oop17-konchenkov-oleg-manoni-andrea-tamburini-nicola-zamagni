@@ -4,9 +4,9 @@ import java.util.List;
 
 import controller.matchmanager.GameModeType;
 import javafx.util.Pair;
+import model.collidable.tank.Tank;
 import model.match.ScoreManager;
 import model.projectile.ProjectileType;
-import model.tank.Tank;
 
 /**
  *

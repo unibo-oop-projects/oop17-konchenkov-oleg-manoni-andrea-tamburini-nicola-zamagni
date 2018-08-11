@@ -1,4 +1,4 @@
-package model.terrain;
+package model.collidable.terrain;
 
 import java.util.ArrayList;
 import java.util.Comparator;

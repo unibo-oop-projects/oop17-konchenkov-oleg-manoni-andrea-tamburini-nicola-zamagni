@@ -16,16 +16,16 @@ import model.Model;
 import model.ModelImpl;
 import model.battlefield.Fluid;
 import model.battlefield.Location;
+import model.collidable.tank.TankImpl;
+import model.collidable.terrain.Terrain;
+import model.collidable.terrain.TerrainImpl;
 import model.physics.particle.environment.Environment;
 import model.physics.particle.environment.GravityOnlyEnvironment;
 import model.physics.particle.environment.QuadraticDragEnvironment;
 import model.player.Player;
 import model.player.PlayerImpl;
 import model.projectile.ProjectileType;
-import model.tank.TankImpl;
 import model.tank.shape.TankShapeImpl;
-import model.terrain.Terrain;
-import model.terrain.TerrainImpl;
 import view.View;
 
 /**

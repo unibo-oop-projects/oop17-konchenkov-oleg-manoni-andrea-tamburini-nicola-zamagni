@@ -1,4 +1,4 @@
-package model.tank;
+package model.collidable.tank;
 
 import java.util.List;
 
