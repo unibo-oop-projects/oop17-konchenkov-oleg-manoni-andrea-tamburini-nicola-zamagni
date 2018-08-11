@@ -26,9 +26,9 @@ public final class ControllerImpl implements Controller {
     private static final ControllerImpl C = null;
     private View view;
     private GameManager gameManager;
-    private LocationJSON locationJSON;
-    private ResolutionsJSON resolutionsJSON;
-    private TankShapeJSON tankShapeJSON;
+    private final LocationJSON locationJSON;
+    private final ResolutionsJSON resolutionsJSON;
+    private final TankShapeJSON tankShapeJSON;
 
     private ControllerImpl() {
         locationJSON = new LocationJSONImpl();
