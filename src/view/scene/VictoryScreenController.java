@@ -191,7 +191,7 @@ public class VictoryScreenController extends AbstractController {
             if (p1.getScoreManager().getScore() < p2.getScoreManager().getScore()) {
                 return p2.getScoreManager().getScore();
             }
-            return 0;
+            return p1.getScoreManager().getScore();
         });
         for (int i = 0; i < playersList.size(); i++) {
             playersList.get(i).getScoreManager().setRanking(i + 1);
