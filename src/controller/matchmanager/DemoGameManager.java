@@ -64,7 +64,7 @@ public final class DemoGameManager implements GameManager {
     @Override
     public void startNewTurn() {
         if (!turnManager.isTurnStarted() && getTank().isStationary()) {
-            getTank().setInitialSpeed(view.getSceneMainController().getGameController().getPowerValue());
+            getTank().setProjectileInitialSpeed(view.getSceneMainController().getGameController().getPowerValue());
             /* Creating a new projectile from user inputs parameters */
             model.addProjectile(createNewProjectile());
             model.getPlayers().get(turn).removeProjectile(view.getSceneMainController().getInventoryValue(),
@@ -97,7 +97,7 @@ public final class DemoGameManager implements GameManager {
                     findTanksAllowedAngles();
                     getTank().setElevationAngle(
                             Math.toRadians(tankAllowedAngles.get(new Random().nextInt(tankAllowedAngles.size()))));
-                    getTank().setInitialSpeed(new Random().nextInt(INITIAL_POWER));
+                    getTank().setProjectileInitialSpeed(new Random().nextInt(INITIAL_POWER));
                     controller.update(GameStatus.SET_COMBO_INVENTORY);
                     controller.update(GameStatus.SET_POWER_AND_ANGLE_OF_SLIDER);
                     view.getSceneMainController().enableGameNodes();

@@ -22,7 +22,7 @@ import model.physics.particle.shape.Sphere;
  * @author Nicola Tamburini
  *
  */
-public final class FallingTerrainChunkImpl implements FallingTerrainChunk {
+public final class FallingChunkImpl implements FallingChunk {
 
     private static final double RADIUS_TERRAIN_PARTICLE = 0.06;
 
@@ -40,7 +40,7 @@ public final class FallingTerrainChunkImpl implements FallingTerrainChunk {
      * @param sampling
      *            sampling, in metre
      */
-    public FallingTerrainChunkImpl(final List<Vector2D> points, final Vector2D gravitationalAcceleration, final int sampling) {
+    public FallingChunkImpl(final List<Vector2D> points, final Vector2D gravitationalAcceleration, final int sampling) {
         this.sampling = sampling;
 
         final Environment env = new GravityOnlyEnvironment.Builder().setGravitationalAcceleration(gravitationalAcceleration).build();

@@ -12,7 +12,7 @@ import model.physics.collider.Polycollider2D;
  * @author Nicola Tamburini
  *
  */
-public interface FallingTerrainChunk {
+public interface FallingChunk {
 
     /**
      * 

@@ -67,7 +67,7 @@ public final class ClassicGameManager implements GameManager {
         if (!turnManager.isTurnStarted()
                 && model.getPlayers().stream().map(p -> p.getTank()).allMatch(tank -> tank.isStationary())) {
             model.getPlayers().get(turn).getTank()
-                    .setInitialSpeed(view.getSceneMainController().getGameController().getPowerValue());
+                    .setProjectileInitialSpeed(view.getSceneMainController().getGameController().getPowerValue());
             /* Creating a new projectile from user inputs parameters */
             if (!model.getPlayers().get(turn).getInventory()
                     .get(model.getPlayers().get(turn).getInventory()
@@ -107,7 +107,7 @@ public final class ClassicGameManager implements GameManager {
                         findTanksAllowedAngles();
                         t.setElevationAngle(Math.toRadians(
                                 tanksAllowedAngles.get(turn).get(new Random().nextInt(tanksAllowedAngles.size()))));
-                        t.setInitialSpeed(new Random().nextInt(INITIAL_POWER));
+                        t.setProjectileInitialSpeed(new Random().nextInt(INITIAL_POWER));
                         nextTurn();
                     });
                     controller.update(GameStatus.SET_COMBO_INVENTORY);

@@ -8,6 +8,7 @@ import java.util.stream.Collectors;
 import org.apache.commons.math3.geometry.euclidean.twod.Vector2D;
 
 import javafx.scene.paint.Color;
+import model.collidable.tank.shape.TankShape;
 import model.physics.collider.Polycollider2D;
 import model.physics.collider.Polycollider2DImpl;
 import model.physics.particle.BasicParticleCreator;
@@ -15,7 +16,6 @@ import model.physics.particle.Particle;
 import model.physics.particle.environment.Environment;
 import model.physics.particle.environment.GravityOnlyEnvironment;
 import model.physics.particle.shape.Sphere;
-import model.tank.shape.TankShape;
 
 /**
  * Represents a tank.
@@ -94,7 +94,7 @@ public final class TankImpl implements Tank {
     }
 
     @Override
-    public Polycollider2D getPolycollider2D() {
+    public Polycollider2D getPolycollider() {
         return new Polycollider2DImpl(tankShape.getOutlinePoints().stream()
                 .map(p -> p.scalarMultiply(scaleFactor).add(particle.getPosition())).collect(Collectors.toList()));
     }
@@ -132,12 +132,12 @@ public final class TankImpl implements Tank {
     }
 
     @Override
-    public double getInitialSpeed() {
+    public double getProjectileInitialSpeed() {
         return initialSpeed;
     }
 
     @Override
-    public void setInitialSpeed(final double initialSpeed) {
+    public void setProjectileInitialSpeed(final double initialSpeed) {
         this.initialSpeed = initialSpeed;
     }
 

@@ -5,9 +5,10 @@ import java.util.List;
 import org.apache.commons.math3.geometry.euclidean.twod.Vector2D;
 
 import javafx.scene.paint.Color;
+import model.collidable.Collidable;
+import model.collidable.tank.shape.TankShape;
 import model.physics.collider.Polycollider2D;
 import model.physics.particle.environment.Environment;
-import model.tank.shape.TankShape;
 
 /**
  *
@@ -16,7 +17,7 @@ import model.tank.shape.TankShape;
  * @author Nicola Tamburini
  *
  */
-public interface Tank {
+public interface Tank extends Collidable {
 
     /**
      *
@@ -41,14 +42,6 @@ public interface Tank {
      * @return the scale factor
      */
     double getScaleFactor();
-
-    /**
-     *
-     * Returns the polycollider of the tank.
-     *
-     * @return polycollider of the tank
-     */
-    Polycollider2D getPolycollider2D();
 
     /**
      *
@@ -97,7 +90,7 @@ public interface Tank {
      *
      * @return initial speed, in metres per second
      */
-    double getInitialSpeed();
+    double getProjectileInitialSpeed();
 
     /**
      *
@@ -106,7 +99,7 @@ public interface Tank {
      * @param initialSpeed
      *            initial speed, in metres per second
      */
-    void setInitialSpeed(double initialSpeed);
+    void setProjectileInitialSpeed(double initialSpeed);
 
     /**
      *

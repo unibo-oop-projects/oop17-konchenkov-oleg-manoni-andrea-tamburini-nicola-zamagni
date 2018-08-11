@@ -34,7 +34,7 @@ public final class TerrainImpl implements Terrain {
     private List<Vector2D> surface;
     private List<Vector2D> terrain;
     private List<Vector2D> allFallingPoints = new ArrayList<>();
-    private final List<FallingTerrainChunk> fall;
+    private final List<FallingChunk> fall;
 
     private final Vector2D gravitationalAcceleration;
 
@@ -206,7 +206,7 @@ public final class TerrainImpl implements Terrain {
                     temp.addAll(consecutivePoints(allFallingPoints, x));
                 } else {
                     temp.addAll(consecutivePoints(allFallingPoints, x));
-                    fall.add(new FallingTerrainChunkImpl(temp, gravitationalAcceleration, sampling));
+                    fall.add(new FallingChunkImpl(temp, gravitationalAcceleration, sampling));
                     temp.clear();
                 }
             }

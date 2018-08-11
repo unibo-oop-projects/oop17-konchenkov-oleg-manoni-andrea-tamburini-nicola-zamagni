@@ -146,8 +146,8 @@ public final class TurnManagerImpl implements TurnManager {
         /* check collision projectile vs tank */
         model.getPlayers().stream().map(player -> player.getTank()).filter(t -> !t.isDestroyed()).forEach(tank -> {
             if (model.getFlyingProjectiles().get(PROJECTILE_INDEX)
-                    .checkAnyFragmentCollision(tank.getPolycollider2D())) {
-                model.getFlyingProjectiles().get(PROJECTILE_INDEX).collide(tank.getPolycollider2D(), TIME_STEP,
+                    .checkAnyFragmentCollision(tank.getPolycollider())) {
+                model.getFlyingProjectiles().get(PROJECTILE_INDEX).collide(tank.getPolycollider(), TIME_STEP,
                         COR_PROJECTILE_VS_TANK);
                 tank.setDestroyed(true);
                 /* populates list of tank explosions */
