@@ -72,12 +72,12 @@ public final class BasicGameManagerCreator implements GameManagerCreator {
             players = new ArrayList<>();
             players.add(new PlayerImpl(
                     "DEMO",
-                    new TankImpl(Color.RED,
+                    new TankImpl.Builder().setTankColor(Color.RED).setTankShape(
                             new TankShapeImpl(controller.getTankShapeJSON().getOutlinePoints(),
                                     controller.getTankShapeJSON().getTurretPoints(),
-                                    controller.getTankShapeJSON().getExplosionRadius()),
-                            TANK_SCALE_FACTOR,
-                            tankSpawnPosition(new Random().nextInt(DEMO_SLOTS), DEMO_SLOTS, location), environment),
+                                    controller.getTankShapeJSON().getExplosionRadius())).setScaleFactor(
+                            TANK_SCALE_FACTOR).setPosition(
+                            tankSpawnPosition(new Random().nextInt(DEMO_SLOTS), DEMO_SLOTS, location)).setEnvironment(environment).build(),
                     createInventory(gameModeType)));
             players.get(0).getTank().setElevationAngle(Math.PI / 2.0);
             model = new ModelImpl(environment, terrain, players);
@@ -110,14 +110,14 @@ public final class BasicGameManagerCreator implements GameManagerCreator {
             players = new ArrayList<>();
             players = IntStream.range(0, slots.size())
                     .mapToObj(i -> new PlayerImpl(view.getSceneMainController().getPlayersList().get(i).getKey(),
-                            new TankImpl(view.getSceneMainController().getPlayersList().get(i).getValue(),
+                            new TankImpl.Builder().setTankColor(view.getSceneMainController().getPlayersList().get(i).getValue()).setTankShape(
                                     new TankShapeImpl(controller.getTankShapeJSON().getOutlinePoints(),
                                             controller.getTankShapeJSON().getTurretPoints(),
-                                            controller.getTankShapeJSON().getExplosionRadius()),
-                                    TANK_SCALE_FACTOR,
+                                            controller.getTankShapeJSON().getExplosionRadius())).setScaleFactor(
+                                    TANK_SCALE_FACTOR).setPosition(
                                     tankSpawnPosition(slots.get(i), slots.size(),
-                                            view.getSceneMainController().getLocation()),
-                                    environment),
+                                            view.getSceneMainController().getLocation())).setEnvironment(
+                                    environment).build(),
                             createInventory(gameModeType)))
                     .collect(Collectors.toList());
             players.forEach(p -> p.getTank().setElevationAngle(Math.PI / 2.0));
