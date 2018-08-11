@@ -81,7 +81,6 @@ public class LocationJSONImpl implements LocationJSON {
                     case "CO2":
                         terrainColor = Color.DARKRED;
                         break;
-
                     default:
                         break;
                     }
