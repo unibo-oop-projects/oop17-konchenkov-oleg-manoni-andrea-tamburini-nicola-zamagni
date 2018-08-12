@@ -35,8 +35,8 @@ public class Location implements BattlefieldComponent {
      * @param wavelength
      *            wavelength
      */
-    public Location(final String name, final Vector2D gravity, final int width, final int heigth,
-            final int wavelength, final List<BattlefieldComponent> fluids) {
+    public Location(final String name, final Vector2D gravity, final int width, final int heigth, final int wavelength,
+            final List<BattlefieldComponent> fluids) {
         this.name = name;
         this.gravity = gravity;
         this.width = width;
@@ -84,9 +84,31 @@ public class Location implements BattlefieldComponent {
         return wavelength;
     }
 
-    @Override
+    /**
+     *
+     * @return list fo childs of the component
+     */
     public final List<BattlefieldComponent> getChild() {
         return Collections.unmodifiableList(fluids);
     }
 
+    /**
+     * Add a component to the list of Childs.
+     *
+     * @param comp
+     *            comp
+     */
+    public void addComponent(final BattlefieldComponent comp) {
+        fluids.add(comp);
+    }
+
+    /**
+     * Remove a component to the list of Childs.
+     *
+     * @param comp
+     *            comp
+     */
+    public void removeComponent(final BattlefieldComponent comp) {
+        fluids.remove(comp);
+    }
 }

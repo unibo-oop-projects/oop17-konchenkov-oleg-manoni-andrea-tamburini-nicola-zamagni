@@ -29,13 +29,13 @@ public abstract class AbstractController implements SceneController {
      */
     // Get a specific Node inside the primary Scene
     @Override
-    public Node getNode(final SceneMainController mainController, final String idNode) {
+    public Node getNode(final SceneMainController mainController, final String idNode) throws IllegalArgumentException {
         for (final Node elem : mainController.getPrimaryStage().getScene().getRoot().getChildrenUnmodifiable()) {
             if (elem.getId() != null && elem.getId().equals(idNode)) {
                 return elem;
             }
         }
-        return null;
+        throw new IllegalArgumentException();
     }
 
     /**
@@ -50,7 +50,7 @@ public abstract class AbstractController implements SceneController {
      */
     // Get a specific Node inside a specific Pane inside the primary Scene
     @Override
-    public Node getNodeNested(final SceneMainController mainController, final String idNode, final String nest) {
+    public Node getNodeNested(final SceneMainController mainController, final String idNode, final String nest) throws IllegalArgumentException {
         for (final Node parent : mainController.getPrimaryStage().getScene().getRoot().getChildrenUnmodifiable()) {
             if (parent.getId() != null && parent.getId().equals(nest)) {
                 for (final Node elem : ((Pane) parent).getChildren()) {
@@ -60,6 +60,6 @@ public abstract class AbstractController implements SceneController {
                 }
             }
         }
-        return null;
+        throw new IllegalArgumentException();
     }
 }
