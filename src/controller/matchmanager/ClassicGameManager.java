@@ -13,6 +13,7 @@ import org.apache.commons.math3.geometry.euclidean.twod.Vector2D;
 
 import controller.Controller;
 import controller.GameStatus;
+import controller.coloradapter.ColorAdapter;
 import javafx.animation.AnimationTimer;
 import model.Model;
 import model.collidable.tank.Tank;
@@ -95,7 +96,7 @@ public final class ClassicGameManager implements GameManager {
             @Override
             public void handle(final long now) {
                 view.getSceneMainController().setNameTurn(model.getPlayers().get(turn).getName(),
-                        model.getPlayers().get(turn).getTank().getColor());
+                        new ColorAdapter(model.getPlayers().get(turn).getTank().getColor()).getFxColor());
                 getAllTank().forEach(t -> t.update(TIME_STEP));
                 getAllTank().stream()
                         .filter(t -> model.getTerrain().getPolycollider().isIntersected(t.getPreviousPosition(),
@@ -166,7 +167,7 @@ public final class ClassicGameManager implements GameManager {
             controller.update(GameStatus.SET_COMBO_INVENTORY);
             controller.update(GameStatus.SET_POWER_AND_ANGLE_OF_SLIDER);
             view.getSceneMainController().setNameTurn(model.getPlayers().get(turn).getName(),
-                    model.getPlayers().get(turn).getTank().getColor());
+                    new ColorAdapter(model.getPlayers().get(turn).getTank().getColor()).getFxColor());
         }
     }
 

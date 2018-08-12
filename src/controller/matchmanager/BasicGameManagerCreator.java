@@ -10,6 +10,7 @@ import java.util.stream.IntStream;
 import org.apache.commons.math3.geometry.euclidean.twod.Vector2D;
 
 import controller.Controller;
+import controller.coloradapter.ColorAdapter;
 import javafx.scene.paint.Color;
 import javafx.util.Pair;
 import model.Model;
@@ -71,7 +72,7 @@ public final class BasicGameManagerCreator implements GameManagerCreator {
                     .setWaveLenght(location.getWavelength()).setGravitationalAcceleration(location.getGravity())
                     .setSeed(SEED).setSampling(SAMPLING).build();
             players = new ArrayList<>();
-            players.add(new PlayerImpl("DEMO", new TankImpl.Builder().setTankColor(Color.RED)
+            players.add(new PlayerImpl("DEMO", new TankImpl.Builder().setTankColor(new ColorAdapter(Color.RED).getTankColor())
                     .setTankShape(new TankShapeImpl(controller.getTankShapeJSON().getOutlinePoints(),
                             controller.getTankShapeJSON().getTurretPoints(),
                             controller.getTankShapeJSON().getExplosionRadius()))
@@ -109,7 +110,7 @@ public final class BasicGameManagerCreator implements GameManagerCreator {
             players = IntStream.range(0, slots.size())
                     .mapToObj(i -> new PlayerImpl(view.getSceneMainController().getPlayersList().get(i).getKey(),
                             new TankImpl.Builder()
-                                    .setTankColor(view.getSceneMainController().getPlayersList().get(i).getValue())
+                                    .setTankColor(new ColorAdapter(view.getSceneMainController().getPlayersList().get(i).getValue()).getTankColor())
                                     .setTankShape(new TankShapeImpl(controller.getTankShapeJSON().getOutlinePoints(),
                                             controller.getTankShapeJSON().getTurretPoints(),
                                             controller.getTankShapeJSON().getExplosionRadius()))

@@ -7,9 +7,9 @@ import java.util.stream.Collectors;
 
 import org.apache.commons.math3.geometry.euclidean.twod.Vector2D;
 
-import javafx.scene.paint.Color;
+import model.collidable.tank.color.TankColor;
+import model.collidable.tank.color.TankColorImpl;
 import model.collidable.tank.shape.TankShape;
-import model.collidable.terrain.TerrainImpl.Builder;
 import model.physics.collider.Polycollider2D;
 import model.physics.collider.Polycollider2DImpl;
 import model.physics.particle.BasicParticleCreator;
@@ -27,7 +27,7 @@ import model.physics.particle.shape.Sphere;
 public final class TankImpl implements Tank {
 
     private static final double MASS = 55000.0;
-    private final Color tankColor;
+    private final TankColor tankColor;
     private final TankShape tankShape;
     private final double scaleFactor;
     private Particle particle;
@@ -52,10 +52,10 @@ public final class TankImpl implements Tank {
      * @throws IllegalArgumentException
      *             scale factor must be positive
      */
-    protected TankImpl(final Color tankColor, final TankShape tankShape, final double scaleFactor, final Vector2D position,
+    protected TankImpl(final TankColor tankColor, final TankShape tankShape, final double scaleFactor, final Vector2D position,
             final Environment environment) throws IllegalArgumentException {
         super();
-        this.tankColor = new Color(tankColor.getRed(), tankColor.getGreen(), tankColor.getBlue(),
+        this.tankColor = new TankColorImpl(tankColor.getRed(), tankColor.getGreen(), tankColor.getBlue(),
                 tankColor.getOpacity());
         this.tankShape = tankShape;
         this.scaleFactor = scaleFactor;
@@ -80,8 +80,8 @@ public final class TankImpl implements Tank {
     }
 
     @Override
-    public Color getColor() {
-        return new Color(tankColor.getRed(), tankColor.getGreen(), tankColor.getBlue(), tankColor.getOpacity());
+    public TankColor getColor() {
+        return new TankColorImpl(tankColor.getRed(), tankColor.getGreen(), tankColor.getBlue(), tankColor.getOpacity());
     }
 
     @Override
@@ -225,13 +225,13 @@ public final class TankImpl implements Tank {
     }
     
     public static class Builder{
-        private Color tankcolor;
+        private TankColor tankcolor;
         private TankShape tankshape;
         private double scalefactor;
         private Vector2D position;
         private Environment environment;
         
-        public Builder setTankColor(final Color tankcolor) {
+        public Builder setTankColor(final TankColor tankcolor) {
             this.tankcolor = tankcolor;
             return this;
         }

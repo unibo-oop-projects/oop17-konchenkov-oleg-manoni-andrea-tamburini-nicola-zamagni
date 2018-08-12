@@ -5,6 +5,7 @@ import java.util.stream.IntStream;
 
 import org.apache.commons.math3.geometry.euclidean.twod.Vector2D;
 
+import controller.coloradapter.ColorAdapter;
 import javafx.scene.canvas.Canvas;
 import javafx.scene.canvas.GraphicsContext;
 import javafx.scene.image.Image;
@@ -78,6 +79,7 @@ public final class RendererImpl implements Renderer {
 
         final Color outLineColor = Color.BLACK;
         final List<Vector2D> points = tank.getOutlinePoints();
+        final Color fillColor = new ColorAdapter(tank.getColor()).getFxColor();
 
         /* to draw outline */
         graphics.setStroke(outLineColor);
@@ -96,14 +98,14 @@ public final class RendererImpl implements Renderer {
                 points.size());
         /* to draw outline */
 
-        graphics.setFill(tank.getColor());
+        graphics.setFill(fillColor);
         graphics.fillPolygon(
                 points.stream().map(v -> scaleFactor * v.getX()).mapToDouble(Double::doubleValue).toArray(),
                 points.stream().map(v -> (canvas.getHeight() - scaleFactor * v.getY())).mapToDouble(Double::doubleValue)
                         .toArray(),
                 points.size());
 
-        graphics.setStroke(tank.getColor());
+        graphics.setStroke(fillColor);
         graphics.setLineWidth(tank.getScaleFactor());
         graphics.strokeLine(scaleFactor * tank.getTurretPoints().get(0).getX(),
                 canvas.getHeight() - scaleFactor * tank.getTurretPoints().get(0).getY(),

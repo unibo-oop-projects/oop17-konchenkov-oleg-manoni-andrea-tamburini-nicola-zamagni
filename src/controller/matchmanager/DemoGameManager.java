@@ -11,6 +11,7 @@ import org.apache.commons.math3.geometry.euclidean.twod.Vector2D;
 
 import controller.Controller;
 import controller.GameStatus;
+import controller.coloradapter.ColorAdapter;
 import javafx.animation.AnimationTimer;
 import model.Model;
 import model.collidable.tank.Tank;
@@ -84,7 +85,7 @@ public final class DemoGameManager implements GameManager {
 
             @Override
             public void handle(final long now) {
-                view.getSceneMainController().setNameTurn(model.getPlayers().get(turn).getName(), model.getPlayers().get(turn).getTank().getColor());
+                view.getSceneMainController().setNameTurn(model.getPlayers().get(turn).getName(), new ColorAdapter(model.getPlayers().get(turn).getTank().getColor()).getFxColor());
                 if (suicideCounter != 0) {
                     getTank().setFalling();
                 }

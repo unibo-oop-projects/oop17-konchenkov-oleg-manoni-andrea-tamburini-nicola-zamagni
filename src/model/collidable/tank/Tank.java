@@ -4,8 +4,8 @@ import java.util.List;
 
 import org.apache.commons.math3.geometry.euclidean.twod.Vector2D;
 
-import javafx.scene.paint.Color;
 import model.collidable.Collidable;
+import model.collidable.tank.color.TankColor;
 import model.collidable.tank.shape.TankShape;
 import model.physics.collider.Polycollider2D;
 import model.physics.particle.environment.Environment;
@@ -25,7 +25,7 @@ public interface Tank extends Collidable {
      *
      * @return color of the tank
      */
-    Color getColor();
+    TankColor getColor();
 
     /**
      *
