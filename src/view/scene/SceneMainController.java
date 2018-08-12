@@ -582,20 +582,6 @@ public class SceneMainController extends Application {
     }
 
     /**
-     * Returns the max fluid speed for the fluid selected.
-     *
-     * @return fluidspeed
-     */
-    public double getMaxFluidSpeed() {
-        if (sceneOn.equals("Game.fxml")) {
-            return  controllerNewGame.getFluid().getMaxFluidSpeed();
-        } else {
-            return   ((Fluid) controller.getLocationsJSON().getLocationList().get(0).getChild().get(0))
-                    .getMaxFluidSpeed();
-        }
-    }
-
-    /**
      *
      * @return angle of the turret in degres.
      */
