@@ -276,8 +276,7 @@ public class GameController extends AbstractController {
      */
     public void setWindTurn(final double fluidVelocity) {
         final double currentSpeed = fluidVelocity;
-        System.out.println(fluidVelocity);
-        final double maxspeed = mainController.getMaxFluidSpeed();
+        final double maxspeed = mainController.getFluid().getMaxFluidSpeed();
         final int speed = maxspeed > 0 ? (int) Math.round((currentSpeed / maxspeed) * 100.0) : 0;
         lblWind.setText(String.valueOf(Math.abs(speed) + "% " + (speed < 0 ? "\u25c0" : speed > 0 ? "\u25b6" : "")));
     }

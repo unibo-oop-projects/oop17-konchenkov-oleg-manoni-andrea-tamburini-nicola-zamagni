@@ -1,6 +1,6 @@
 package model.battlefield;
 
-import java.util.List;
+
 
 /**
  * Represent a component of the Environment.
@@ -16,12 +16,4 @@ public interface BattlefieldComponent {
      * @return name
      */
     String getName();
-
-    /**
-     * This component childs.
-     *
-     * @return childs
-     */
-    List<BattlefieldComponent> getChild();
-
 }

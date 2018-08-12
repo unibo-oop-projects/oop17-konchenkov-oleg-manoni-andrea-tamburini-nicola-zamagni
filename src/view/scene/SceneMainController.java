@@ -48,6 +48,7 @@ public class SceneMainController extends Application {
     private static final double OFFSETRECTBUTTON = 150.0;
     private static final double OFFSETLBLPROJECTILE = 15.0;
     private static final double STARTING_VOLUME = 0.15;
+    private static final double OFFSET_PANETOT = 0.15;
     private static final String CSS = "/all.css";
     private GameController gameController;
     private Stage primaryStage;
@@ -350,7 +351,6 @@ public class SceneMainController extends Application {
         final Rectangle recInfo = (Rectangle) controller.getNodeNested(this, "recInfo", "paneUp");
         final Label lblWind = (Label) controller.getNodeNested(this, "lblWind", "paneUp");
         final Rectangle rectExitScreen = (Rectangle) controller.getNode(this, "rectExitScreen");
-
         final Label lblProjectileNumber = (Label) controller.getNodeNested(this, "lblProjectileNumber", "paneUp");
 
         if (!fullScreen) {
@@ -364,7 +364,7 @@ public class SceneMainController extends Application {
             recInfo.setLayoutX(0.0);
             recInfo.setLayoutY(0.0);
             paneTot.setLayoutX(rectButtons.getWidth() / 2 - paneTot.getPrefWidth() / 2);
-            paneTot.setLayoutY(getResolution().getY() - paneTot.getPrefHeight() - 10);
+            paneTot.setLayoutY(getResolution().getY() - paneTot.getPrefHeight() - OFFSET_PANETOT);
             gameController.getComboInventory()
                     .setLayoutX(recInfo.getWidth() / 2 - gameController.getComboInventory().getPrefWidth() / 2);
             lblProjectileNumber.setLayoutX(gameController.getComboInventory().getLayoutX()
@@ -401,7 +401,7 @@ public class SceneMainController extends Application {
             rectExitScreen.setWidth(bounds.getWidth());
             rectExitScreen.setHeight(bounds.getHeight());
             paneTot.setLayoutX(rectButtons.getWidth() / 2 - paneTot.getPrefWidth() / 2);
-            paneTot.setLayoutY(bounds.getHeight() - paneTot.getPrefHeight() - 10);
+            paneTot.setLayoutY(bounds.getHeight() - paneTot.getPrefHeight() - OFFSET_PANETOT);
             paneTot.toFront();
             canvas.setWidth(bounds.getWidth());
             canvas.setHeight(bounds.getHeight() - rectButtons.getHeight() - recInfo.getHeight());
@@ -579,20 +579,6 @@ public class SceneMainController extends Application {
      */
     public List<Pair<String, Color>> getPlayersList() {
         return controllerNewGame.getPlayersList();
-    }
-
-    /**
-     * Returns the max fluid speed for the fluid selected.
-     *
-     * @return fluidspeed
-     */
-    public double getMaxFluidSpeed() {
-        if (sceneOn.equals("Game.fxml")) {
-            return  controllerNewGame.getFluid().getMaxFluidSpeed();
-        } else {
-            return   ((Fluid) controller.getLocationsJSON().getLocationList().get(0).getChild().get(0))
-                    .getMaxFluidSpeed();
-        }
     }
 
     /**
