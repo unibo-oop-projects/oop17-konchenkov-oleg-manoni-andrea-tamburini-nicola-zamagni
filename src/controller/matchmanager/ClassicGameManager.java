@@ -87,7 +87,7 @@ public final class ClassicGameManager implements GameManager {
     }
 
     @Override
-    public void tankFall() {
+    public void tankDeploy() {
         final AnimationTimer t = new AnimationTimer() {
 
             @Override
@@ -123,11 +123,10 @@ public final class ClassicGameManager implements GameManager {
     public void randomizeAngleIfProhibited() {
         model.getPlayers().stream().filter(p -> !p.getTank().isDestroyed()).forEach(p -> {
             findTanksAllowedAngles(model.getPlayers().indexOf(p));
-            if (!p.getAllowedAngles().stream().anyMatch(i -> i == Math.toDegrees(p.getTank().getElevationAngle()))) {
+            if (!p.getAllowedAngles().stream().anyMatch(i -> i == (int) Math.round(Math.toDegrees(p.getTank().getElevationAngle())))) {
                 p.getTank().setElevationAngle(
                         Math.toRadians(p.getAllowedAngles().get(new Random().nextInt(p.getAllowedAngles().size()))));
                 renderTerrainTanks();
-                System.out.println("stronzo");
             }
         });
     }

@@ -60,15 +60,15 @@ public final class ControllerImpl implements Controller {
             break;
 
         case START_GAME:
-            gameManager = new BasicGameManagerCreator().createGameMode(GameModeType.MATCH, this, view);
+            gameManager = new BasicGameManagerCreator().createGameManager(GameModeType.MATCH, this, view);
             setGameManager(gameManager);
-            gameManager.tankFall();
+            gameManager.tankDeploy();
             break;
 
         case START_DEMO:
-            gameManager = new BasicGameManagerCreator().createGameMode(GameModeType.DEMO, this, view);
+            gameManager = new BasicGameManagerCreator().createGameManager(GameModeType.DEMO, this, view);
             setGameManager(gameManager);
-            gameManager.tankFall();
+            gameManager.tankDeploy();
             break;
         case SET_PROJECTILE_ELEVATION_ANGLE:
             gameManager.turretAngle();

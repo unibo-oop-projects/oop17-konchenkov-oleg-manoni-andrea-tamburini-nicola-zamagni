@@ -19,5 +19,5 @@ public interface GameManagerCreator {
      *            view
      * @return game manager
      */
-    GameManager createGameMode(GameModeType gameModeType, Controller controller, View view);
+    GameManager createGameManager(GameModeType gameModeType, Controller controller, View view);
 }

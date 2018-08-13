@@ -52,7 +52,7 @@ public final class BasicGameManagerCreator implements GameManagerCreator {
     private List<Integer> slots;
 
     @Override
-    public GameManager createGameMode(final GameModeType gameModeType, final Controller controller, final View view) {
+    public GameManager createGameManager(final GameModeType gameModeType, final Controller controller, final View view) {
 
         if (gameModeType == GameModeType.DEMO) {
 
