@@ -10,6 +10,7 @@ import javafx.util.Pair;
 import model.collidable.tank.Tank;
 import model.collidable.tank.TankImpl;
 import model.match.ScoreManager;
+import model.match.ScoreManagerImpl;
 import model.projectile.ProjectileType;
 
 /**
@@ -45,7 +46,7 @@ public final class PlayerImpl implements Player {
         this.tank = new TankImpl(tank);
         this.inventory = inventory.stream().collect(Collectors.toList());
         alive = true;
-        this.scoreManager = scoreManager;
+        this.scoreManager = new ScoreManagerImpl(scoreManager);
         lastShotProjectyle = ProjectileType.EXPLOSIVE;
         allowedAngles = new ArrayList<>();
     }
