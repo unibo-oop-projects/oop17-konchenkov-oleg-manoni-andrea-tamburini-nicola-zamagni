@@ -26,6 +26,7 @@ public final class PlayerImpl implements Player {
     private final Tank tank;
     private final ScoreManager scoreManager;
     private ProjectileType lastShotProjectyle;
+    private List<Integer> allowedAngles;
 
     /**
      *
@@ -45,6 +46,7 @@ public final class PlayerImpl implements Player {
         alive = true;
         scoreManager = new ScoreManagerImpl();
         lastShotProjectyle = ProjectileType.EXPLOSIVE;
+        allowedAngles = new ArrayList<>();
     }
 
     /**
@@ -76,6 +78,16 @@ public final class PlayerImpl implements Player {
     @Override
     public ScoreManager getScoreManager() {
         return scoreManager;
+    }
+
+    @Override
+    public List<Integer> getAllowedAngles() {
+        return Collections.unmodifiableList(allowedAngles);
+    }
+
+    @Override
+    public void setAllowedAngles(final List<Integer> allowedAngles) {
+        this.allowedAngles = allowedAngles;
     }
 
     @Override
@@ -131,4 +143,5 @@ public final class PlayerImpl implements Player {
             lastShotProjectyle = projectieType;
         }
     }
+
 }

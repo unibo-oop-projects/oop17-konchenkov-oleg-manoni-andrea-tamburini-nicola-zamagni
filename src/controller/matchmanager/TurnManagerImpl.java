@@ -98,7 +98,7 @@ public final class TurnManagerImpl implements TurnManager {
                 case PHASE5:
                     tankSettlement();
                     if (getAlivePlayersTank().stream().allMatch(tank -> tank.isStationary())) {
-                        renderTerrainAndTanks();
+                        gameManager.randomizeAngleIfProhibited();
                         status = Status.PHASE6;
                     }
                     break;
@@ -142,8 +142,7 @@ public final class TurnManagerImpl implements TurnManager {
         // COLLISION
         /* check collision projectile vs tank */
         model.getPlayers().stream().map(player -> player.getTank()).filter(t -> !t.isDestroyed()).forEach(tank -> {
-            if (model.getFlyingProjectiles().get(PROJECTILE_INDEX)
-                    .checkAnyFragmentCollision(tank.getPolycollider())) {
+            if (model.getFlyingProjectiles().get(PROJECTILE_INDEX).checkAnyFragmentCollision(tank.getPolycollider())) {
                 model.getFlyingProjectiles().get(PROJECTILE_INDEX).collide(tank.getPolycollider(), TIME_STEP,
                         COR_PROJECTILE_VS_TANK);
                 tank.setDestroyed(true);
@@ -266,18 +265,13 @@ public final class TurnManagerImpl implements TurnManager {
     private void tankSettlement() {
 
         getAlivePlayersTank().forEach(t -> {
-            if (!model.getTerrain().getPolycollider().isIntersected(t.getPreviousPosition(), t.getPosition(),
+            t.setFalling();
+            t.update(TIME_STEP);
+            if (model.getTerrain().getPolycollider().isIntersected(t.getPreviousPosition(), t.getPosition(),
                     t.getVelocity())) {
-                t.setFalling();
-                t.update(TIME_STEP);
-                if (model.getTerrain().getPolycollider().isIntersected(t.getPreviousPosition(), t.getPosition(),
-                        t.getVelocity())) {
-                    t.collide(model.getTerrain().getPolycollider(), TIME_STEP, COR_TANK_VS_TERRAIN);
-                    System.out.println("qui non ci devo andare..");
-                    gameManager.randomizeAngleIfProhibited();
-                }
-                renderTerrainAndTanks();
+                t.collide(model.getTerrain().getPolycollider(), TIME_STEP, COR_TANK_VS_TERRAIN);
             }
+            renderTerrainAndTanks();
         });
     }
 
