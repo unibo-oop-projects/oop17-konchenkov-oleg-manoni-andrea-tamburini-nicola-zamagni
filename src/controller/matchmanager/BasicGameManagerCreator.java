@@ -73,13 +73,15 @@ public final class BasicGameManagerCreator implements GameManagerCreator {
                     .setWaveLenght(location.getWavelength()).setGravitationalAcceleration(location.getGravity())
                     .setSeed(SEED).setSampling(SAMPLING).build();
             players = new ArrayList<>();
-            players.add(new PlayerImpl("DEMO", new TankImpl.Builder().setTankColor(new ColorAdapter(Color.RED).getTankColor())
-                    .setTankShape(new TankShapeImpl(controller.getTankShapeJSON().getOutlinePoints(),
-                            controller.getTankShapeJSON().getTurretPoints(),
-                            controller.getTankShapeJSON().getExplosionRadius()))
-                    .setScaleFactor(TANK_SCALE_FACTOR)
-                    .setPosition(tankSpawnPosition(new Random().nextInt(DEMO_SLOTS), DEMO_SLOTS, location))
-                    .setEnvironment(environment).build(), createInventory(gameModeType), new ScoreManagerImpl()));
+            players.add(new PlayerImpl("DEMO",
+                    new TankImpl.Builder().setTankColor(new ColorAdapter(Color.RED).getTankColor())
+                            .setTankShape(new TankShapeImpl(controller.getTankShapeJSON().getOutlinePoints(),
+                                    controller.getTankShapeJSON().getTurretPoints(),
+                                    controller.getTankShapeJSON().getExplosionRadius()))
+                            .setScaleFactor(TANK_SCALE_FACTOR)
+                            .setPosition(tankSpawnPosition(new Random().nextInt(DEMO_SLOTS), DEMO_SLOTS, location))
+                            .setEnvironment(environment).build(),
+                    createInventory(gameModeType), new ScoreManagerImpl()));
             players.get(0).getTank().setElevationAngle(Math.PI / 2.0);
             model = new ModelImpl(environment, terrain, players);
             view.getRenderer().setTerrainWidth(location.getWidth());
@@ -92,7 +94,8 @@ public final class BasicGameManagerCreator implements GameManagerCreator {
                         .setGravitationalAcceleration(view.getSceneMainController().getLocation().getGravity()).build();
                 view.getSceneMainController().setWindTurn(0.0);
             } else {
-                final double fluidSpeed = getFluidSpeed(view.getSceneMainController().getFluid().getMaxFluidSpeed());
+                final double fluidSpeed = view.getSceneMainController().isFluidStationary() ? 0.0
+                        : getFluidSpeed(view.getSceneMainController().getFluid().getMaxFluidSpeed());
                 environment = new QuadraticDragEnvironment.Builder()
                         .setGravitationalAcceleration(view.getSceneMainController().getLocation().getGravity())
                         .setFluidDensity(view.getSceneMainController().getFluid().getDensity())
@@ -108,19 +111,20 @@ public final class BasicGameManagerCreator implements GameManagerCreator {
                     .collect(Collectors.toList());
             Collections.shuffle(slots);
             players = new ArrayList<>();
-            players = IntStream.range(0, slots.size())
-                    .mapToObj(i -> new PlayerImpl(view.getSceneMainController().getPlayersList().get(i).getKey(),
-                            new TankImpl.Builder()
-                                    .setTankColor(new ColorAdapter(view.getSceneMainController().getPlayersList().get(i).getValue()).getTankColor())
-                                    .setTankShape(new TankShapeImpl(controller.getTankShapeJSON().getOutlinePoints(),
-                                            controller.getTankShapeJSON().getTurretPoints(),
-                                            controller.getTankShapeJSON().getExplosionRadius()))
-                                    .setScaleFactor(TANK_SCALE_FACTOR)
-                                    .setPosition(tankSpawnPosition(slots.get(i), slots.size(),
-                                            view.getSceneMainController().getLocation()))
-                                    .setEnvironment(environment).build(),
-                            createInventory(gameModeType), new ScoreManagerImpl()))
-                    .collect(Collectors.toList());
+            players = IntStream.range(0, slots.size()).mapToObj(i -> new PlayerImpl(
+                    view.getSceneMainController().getPlayersList().get(i).getKey(),
+                    new TankImpl.Builder()
+                            .setTankColor(
+                                    new ColorAdapter(view.getSceneMainController().getPlayersList().get(i).getValue())
+                                            .getTankColor())
+                            .setTankShape(new TankShapeImpl(controller.getTankShapeJSON().getOutlinePoints(),
+                                    controller.getTankShapeJSON().getTurretPoints(),
+                                    controller.getTankShapeJSON().getExplosionRadius()))
+                            .setScaleFactor(TANK_SCALE_FACTOR)
+                            .setPosition(tankSpawnPosition(slots.get(i), slots.size(),
+                                    view.getSceneMainController().getLocation()))
+                            .setEnvironment(environment).build(),
+                    createInventory(gameModeType), new ScoreManagerImpl())).collect(Collectors.toList());
             players.forEach(p -> p.getTank().setElevationAngle(Math.PI / 2.0));
             model = new ModelImpl(environment, terrain, players);
             view.getRenderer().setTerrainWidth(view.getSceneMainController().getLocation().getWidth());
