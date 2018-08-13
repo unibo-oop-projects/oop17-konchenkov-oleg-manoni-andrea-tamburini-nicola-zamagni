@@ -1,6 +1,7 @@
 package view.scene;
 
 import java.io.File;
+import java.util.Collections;
 import java.util.List;
 
 import javafx.beans.property.SimpleIntegerProperty;
@@ -185,12 +186,7 @@ public class VictoryScreenController extends AbstractController {
     }
 
     private void setRankingOfPlayers() {
-        playersList.sort((p1, p2) -> {
-            if (p1.getScoreManager().getScore() < p2.getScoreManager().getScore()) {
-                return p2.getScoreManager().getScore();
-            }
-            return p1.getScoreManager().getScore();
-        });
+        Collections.sort(playersList, (p1, p2) -> p2.getScoreManager().getScore() - p1.getScoreManager().getScore());
         for (int i = 0; i < playersList.size(); i++) {
             playersList.get(i).getScoreManager().setRanking(i + 1);
         }

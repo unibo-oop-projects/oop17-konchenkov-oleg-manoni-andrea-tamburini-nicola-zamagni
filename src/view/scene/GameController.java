@@ -22,6 +22,8 @@ import javafx.scene.layout.Pane;
 import javafx.scene.paint.Color;
 import javafx.scene.shape.Rectangle;
 import javafx.util.Pair;
+import model.battlefield.Fluid;
+import model.battlefield.Location;
 import model.projectile.ProjectileType;
 
 /**
@@ -276,8 +278,10 @@ public class GameController extends AbstractController {
      */
     public void setWindTurn(final double fluidVelocity) {
         final double currentSpeed = fluidVelocity;
-        final double maxspeed = mainController.getFluid().getMaxFluidSpeed();
-        final int speed = maxspeed > 0 ? (int) Math.round((currentSpeed / maxspeed) * 100.0) : 0;
+        final double maxspeed;
+        maxspeed = mainController.getSceneOn().equals("Game.fxml") ? mainController.getFluid().getMaxFluidSpeed()
+                : ((Fluid) ((Location) mainController.getLocationsList().get(0)).getChild().get(0)).getMaxFluidSpeed();
+        final int speed = maxspeed > 0 ? (int) Math.round(currentSpeed / maxspeed * 100.0) : 0;
         lblWind.setText(String.valueOf(Math.abs(speed) + "% " + (speed < 0 ? "\u25c0" : speed > 0 ? "\u25b6" : "")));
     }
 
