@@ -46,6 +46,12 @@ public interface Player {
 
     /**
      *
+     * @return list of allowed angles
+     */
+    List<Integer> getAllowedAngles();
+
+    /**
+     *
      * @param specialProjectyle
      *            special projectyle
      */
@@ -66,6 +72,13 @@ public interface Player {
      *            alive
      */
     void setAlive(boolean alive);
+
+    /**
+     *
+     * @param allowedAngles
+     *            allowed angles
+     */
+    void setAllowedAngles(List<Integer> allowedAngles);
 
     /**
      *
