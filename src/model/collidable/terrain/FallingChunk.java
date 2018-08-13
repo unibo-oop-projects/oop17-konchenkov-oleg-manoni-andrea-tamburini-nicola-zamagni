@@ -1,4 +1,4 @@
-package model.terrain;
+package model.collidable.terrain;
 
 import java.util.List;
 
@@ -12,7 +12,7 @@ import model.physics.collider.Polycollider2D;
  * @author Nicola Tamburini
  *
  */
-public interface FallingTerrainChunk {
+public interface FallingChunk {
 
     /**
      * 

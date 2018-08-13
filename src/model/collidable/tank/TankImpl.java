@@ -1,4 +1,4 @@
-package model.tank;
+package model.collidable.tank;
 
 import java.util.ArrayList;
 import java.util.Arrays;
@@ -7,7 +7,9 @@ import java.util.stream.Collectors;
 
 import org.apache.commons.math3.geometry.euclidean.twod.Vector2D;
 
-import javafx.scene.paint.Color;
+import model.collidable.tank.color.TankColor;
+import model.collidable.tank.color.TankColorImpl;
+import model.collidable.tank.shape.TankShape;
 import model.physics.collider.Polycollider2D;
 import model.physics.collider.Polycollider2DImpl;
 import model.physics.particle.BasicParticleCreator;
@@ -15,7 +17,6 @@ import model.physics.particle.Particle;
 import model.physics.particle.environment.Environment;
 import model.physics.particle.environment.GravityOnlyEnvironment;
 import model.physics.particle.shape.Sphere;
-import model.tank.shape.TankShape;
 
 /**
  * Represents a tank.
@@ -26,7 +27,7 @@ import model.tank.shape.TankShape;
 public final class TankImpl implements Tank {
 
     private static final double MASS = 55000.0;
-    private final Color tankColor;
+    private final TankColor tankColor;
     private final TankShape tankShape;
     private final double scaleFactor;
     private Particle particle;
@@ -51,10 +52,10 @@ public final class TankImpl implements Tank {
      * @throws IllegalArgumentException
      *             scale factor must be positive
      */
-    public TankImpl(final Color tankColor, final TankShape tankShape, final double scaleFactor, final Vector2D position,
+    protected TankImpl(final TankColor tankColor, final TankShape tankShape, final double scaleFactor, final Vector2D position,
             final Environment environment) throws IllegalArgumentException {
         super();
-        this.tankColor = new Color(tankColor.getRed(), tankColor.getGreen(), tankColor.getBlue(),
+        this.tankColor = new TankColorImpl(tankColor.getRed(), tankColor.getGreen(), tankColor.getBlue(),
                 tankColor.getOpacity());
         this.tankShape = tankShape;
         this.scaleFactor = scaleFactor;
@@ -79,8 +80,8 @@ public final class TankImpl implements Tank {
     }
 
     @Override
-    public Color getColor() {
-        return new Color(tankColor.getRed(), tankColor.getGreen(), tankColor.getBlue(), tankColor.getOpacity());
+    public TankColor getColor() {
+        return new TankColorImpl(tankColor.getRed(), tankColor.getGreen(), tankColor.getBlue(), tankColor.getOpacity());
     }
 
     @Override
@@ -94,7 +95,7 @@ public final class TankImpl implements Tank {
     }
 
     @Override
-    public Polycollider2D getPolycollider2D() {
+    public Polycollider2D getPolycollider() {
         return new Polycollider2DImpl(tankShape.getOutlinePoints().stream()
                 .map(p -> p.scalarMultiply(scaleFactor).add(particle.getPosition())).collect(Collectors.toList()));
     }
@@ -132,12 +133,12 @@ public final class TankImpl implements Tank {
     }
 
     @Override
-    public double getInitialSpeed() {
+    public double getProjectileInitialSpeed() {
         return initialSpeed;
     }
 
     @Override
-    public void setInitialSpeed(final double initialSpeed) {
+    public void setProjectileInitialSpeed(final double initialSpeed) {
         this.initialSpeed = initialSpeed;
     }
 
@@ -221,6 +222,44 @@ public final class TankImpl implements Tank {
     @Override
     public double getKineticEnergy() {
         return particle.getKineticEnergy();
+    }
+    
+    public static class Builder{
+        private TankColor tankcolor;
+        private TankShape tankshape;
+        private double scalefactor;
+        private Vector2D position;
+        private Environment environment;
+        
+        public Builder setTankColor(final TankColor tankcolor) {
+            this.tankcolor = tankcolor;
+            return this;
+        }
+        
+        public Builder setTankShape(final TankShape tankshape) {
+            this.tankshape = tankshape;
+            return this;
+        }
+        public Builder setScaleFactor(final double scalefactory) {
+            this.scalefactor = scalefactory;
+            return this;
+        }
+        public Builder setPosition(final Vector2D position) {
+            this.position = position;
+            return this;
+        }
+        public Builder setEnvironment(final Environment environment) {
+            this.environment = environment;
+            return this;
+        }
+        
+        public TankImpl build() throws IllegalStateException {
+            if(tankcolor == null || tankshape == null || position == null || environment ==  null) {
+                throw new IllegalStateException();
+            }
+            return new TankImpl(tankcolor, tankshape, scalefactor, position, environment);
+        }
+        
     }
 
 }

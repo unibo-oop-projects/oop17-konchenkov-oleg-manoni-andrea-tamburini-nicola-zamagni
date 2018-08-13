@@ -181,9 +181,7 @@ public class VictoryScreenController extends AbstractController {
                 ((Label) getNodeNested(mainController, "label" + j, PANETOT)).setText("");
                 ((Rectangle) getNodeNested(mainController, "rec" + j, PANETOT)).setVisible(false);
             }
-
         }
-
     }
 
     private void setRankingOfPlayers() {
@@ -191,7 +189,7 @@ public class VictoryScreenController extends AbstractController {
             if (p1.getScoreManager().getScore() < p2.getScoreManager().getScore()) {
                 return p2.getScoreManager().getScore();
             }
-            return 0;
+            return p1.getScoreManager().getScore();
         });
         for (int i = 0; i < playersList.size(); i++) {
             playersList.get(i).getScoreManager().setRanking(i + 1);

@@ -350,7 +350,7 @@ public class NewGameController extends AbstractController {
     }
 
     private void changeComboFluid(final int locationIndex) {
-        final List<BattlefieldComponent> fluidList = new ArrayList<>(locationList.get(locationIndex).getChild());
+        final List<BattlefieldComponent> fluidList = new ArrayList<>(((Location) locationList.get(locationIndex)).getChild());
         comboFluidList = FXCollections.observableArrayList();
         fluidList.forEach(fluid -> comboFluidList.add(fluid.getName()));
         comboFluid.setItems(comboFluidList);

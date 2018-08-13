@@ -1,8 +1,5 @@
 package model.battlefield;
 
-import java.util.Collections;
-import java.util.List;
-
 import javafx.scene.paint.Color;
 
 /**
@@ -91,10 +88,5 @@ public class Fluid implements BattlefieldComponent {
      */
     public final String getBackgroundImage() {
         return backgroundImage;
-    }
-
-    @Override
-    public final List<BattlefieldComponent> getChild() {
-        return Collections.emptyList();
     }
 }

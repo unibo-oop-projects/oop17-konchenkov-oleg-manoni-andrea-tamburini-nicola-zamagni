@@ -2,11 +2,11 @@ package model;
 
 import java.util.List;
 
+import model.collidable.terrain.Terrain;
 import model.explosion.Explosion;
 import model.physics.particle.environment.Environment;
 import model.player.Player;
 import model.projectile.Projectile;
-import model.terrain.Terrain;
 
 /**
  *

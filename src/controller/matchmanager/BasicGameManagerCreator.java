@@ -10,22 +10,23 @@ import java.util.stream.IntStream;
 import org.apache.commons.math3.geometry.euclidean.twod.Vector2D;
 
 import controller.Controller;
+import controller.coloradapter.ColorAdapter;
 import javafx.scene.paint.Color;
 import javafx.util.Pair;
 import model.Model;
 import model.ModelImpl;
 import model.battlefield.Fluid;
 import model.battlefield.Location;
+import model.collidable.tank.TankImpl;
+import model.collidable.tank.shape.TankShapeImpl;
+import model.collidable.terrain.Terrain;
+import model.collidable.terrain.TerrainImpl;
 import model.physics.particle.environment.Environment;
 import model.physics.particle.environment.GravityOnlyEnvironment;
 import model.physics.particle.environment.QuadraticDragEnvironment;
 import model.player.Player;
 import model.player.PlayerImpl;
 import model.projectile.ProjectileType;
-import model.tank.TankImpl;
-import model.tank.shape.TankShapeImpl;
-import model.terrain.Terrain;
-import model.terrain.TerrainImpl;
 import view.View;
 
 /**
@@ -53,6 +54,7 @@ public final class BasicGameManagerCreator implements GameManagerCreator {
     public GameManager createGameMode(final GameModeType gameModeType, final Controller controller, final View view) {
 
         if (gameModeType == GameModeType.DEMO) {
+
             final Location location = (Location) controller.getLocationsJSON().getLocationList().get(0);
             final Fluid fluid = (Fluid) location.getChild().get(LOCATIONS);
 
@@ -61,38 +63,40 @@ public final class BasicGameManagerCreator implements GameManagerCreator {
                         .build();
                 view.getSceneMainController().setWindTurn(0.0);
             } else {
+                final double fluidSpeed = getFluidSpeed(fluid.getMaxFluidSpeed());
                 environment = new QuadraticDragEnvironment.Builder().setGravitationalAcceleration(location.getGravity())
-                        .setFluidDensity(fluid.getDensity())
-                        .setFluidVelocity(new Vector2D(getFluidSpeed((int) fluid.getMaxFluidSpeed()), 0)).build();
-                view.getSceneMainController().setWindTurn(getFluidSpeed((int) fluid.getMaxFluidSpeed()));
+                        .setFluidDensity(fluid.getDensity()).setFluidVelocity(new Vector2D(fluidSpeed, 0)).build();
+                view.getSceneMainController().setWindTurn(fluidSpeed);
             }
             terrain = new TerrainImpl.Builder().setHeight(location.getHeigth()).setWidth(location.getWidth())
                     .setWaveLenght(location.getWavelength()).setGravitationalAcceleration(location.getGravity())
                     .setSeed(SEED).setSampling(SAMPLING).build();
             players = new ArrayList<>();
-            players.add(new PlayerImpl("DEMO",
-                    new TankImpl(Color.RED, new TankShapeImpl(controller.getTankShapeJSON()), TANK_SCALE_FACTOR,
-                            tankSpawnPosition(new Random().nextInt(DEMO_SLOTS), DEMO_SLOTS, location), environment),
-                    createInventory(gameModeType)));
+            players.add(new PlayerImpl("DEMO", new TankImpl.Builder().setTankColor(new ColorAdapter(Color.RED).getTankColor())
+                    .setTankShape(new TankShapeImpl(controller.getTankShapeJSON().getOutlinePoints(),
+                            controller.getTankShapeJSON().getTurretPoints(),
+                            controller.getTankShapeJSON().getExplosionRadius()))
+                    .setScaleFactor(TANK_SCALE_FACTOR)
+                    .setPosition(tankSpawnPosition(new Random().nextInt(DEMO_SLOTS), DEMO_SLOTS, location))
+                    .setEnvironment(environment).build(), createInventory(gameModeType)));
             players.get(0).getTank().setElevationAngle(Math.PI / 2.0);
             model = new ModelImpl(environment, terrain, players);
             view.getRenderer().setTerrainWidth(location.getWidth());
             return new DemoGameManager(model, view, controller);
 
         } else if (gameModeType == GameModeType.MATCH) {
-            if (view.getSceneMainController().isFluidStationary()) {
+
+            if (Double.compare(view.getSceneMainController().getFluid().getDensity(), 0.0) == 0) {
                 environment = new GravityOnlyEnvironment.Builder()
                         .setGravitationalAcceleration(view.getSceneMainController().getLocation().getGravity()).build();
                 view.getSceneMainController().setWindTurn(0.0);
             } else {
+                final double fluidSpeed = getFluidSpeed(view.getSceneMainController().getFluid().getMaxFluidSpeed());
                 environment = new QuadraticDragEnvironment.Builder()
                         .setGravitationalAcceleration(view.getSceneMainController().getLocation().getGravity())
                         .setFluidDensity(view.getSceneMainController().getFluid().getDensity())
-                        .setFluidVelocity(
-                                new Vector2D(getFluidSpeed(view.getSceneMainController().getMaxFluidSpeed()), 0))
-                        .build();
-                view.getSceneMainController()
-                        .setWindTurn(getFluidSpeed(view.getSceneMainController().getMaxFluidSpeed()));
+                        .setFluidVelocity(new Vector2D(fluidSpeed, 0)).build();
+                view.getSceneMainController().setWindTurn(fluidSpeed);
             }
             terrain = new TerrainImpl.Builder().setHeight(view.getSceneMainController().getLocation().getHeigth())
                     .setWidth(view.getSceneMainController().getLocation().getWidth())
@@ -105,11 +109,15 @@ public final class BasicGameManagerCreator implements GameManagerCreator {
             players = new ArrayList<>();
             players = IntStream.range(0, slots.size())
                     .mapToObj(i -> new PlayerImpl(view.getSceneMainController().getPlayersList().get(i).getKey(),
-                            new TankImpl(view.getSceneMainController().getPlayersList().get(i).getValue(),
-                                    new TankShapeImpl(controller.getTankShapeJSON()), TANK_SCALE_FACTOR,
-                                    tankSpawnPosition(slots.get(i), slots.size(),
-                                            view.getSceneMainController().getLocation()),
-                                    environment),
+                            new TankImpl.Builder()
+                                    .setTankColor(new ColorAdapter(view.getSceneMainController().getPlayersList().get(i).getValue()).getTankColor())
+                                    .setTankShape(new TankShapeImpl(controller.getTankShapeJSON().getOutlinePoints(),
+                                            controller.getTankShapeJSON().getTurretPoints(),
+                                            controller.getTankShapeJSON().getExplosionRadius()))
+                                    .setScaleFactor(TANK_SCALE_FACTOR)
+                                    .setPosition(tankSpawnPosition(slots.get(i), slots.size(),
+                                            view.getSceneMainController().getLocation()))
+                                    .setEnvironment(environment).build(),
                             createInventory(gameModeType)))
                     .collect(Collectors.toList());
             players.forEach(p -> p.getTank().setElevationAngle(Math.PI / 2.0));
@@ -145,8 +153,8 @@ public final class BasicGameManagerCreator implements GameManagerCreator {
      *            max fluid speed
      * @return fluid speed
      */
-    private double getFluidSpeed(final int maxFluidSpeed) {
-        final double fluidSpeed = maxFluidSpeed > 0 ? new Random().nextInt(maxFluidSpeed + 1) : 0;
+    private double getFluidSpeed(final double maxFluidSpeed) {
+        final double fluidSpeed = (maxFluidSpeed > 0 ? new Random().nextInt(100 + 1) : 0) * maxFluidSpeed / 100.0;
         return new Random().nextInt(2) > 0 ? fluidSpeed : -fluidSpeed;
     }
 

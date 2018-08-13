@@ -81,7 +81,6 @@ public class LocationJSONImpl implements LocationJSON {
                     case "CO2":
                         terrainColor = Color.DARKRED;
                         break;
-
                     default:
                         break;
                     }
@@ -97,12 +96,12 @@ public class LocationJSONImpl implements LocationJSON {
                         locations.getJSONObject(i).getInt("battlefieldHeight"),
                         locations.getJSONObject(i).getInt("battlefieldWaveLength"),
                         Collections.unmodifiableList(fluidList)));
-                loadDone = true;
 
             }
         } catch (final JSONException e) {
             e.printStackTrace();
         }
+        loadDone = true;
     }
 
 }

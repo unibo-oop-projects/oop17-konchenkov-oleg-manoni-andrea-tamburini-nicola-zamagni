@@ -276,8 +276,8 @@ public class GameController extends AbstractController {
      */
     public void setWindTurn(final double fluidVelocity) {
         final double currentSpeed = fluidVelocity;
-        final double maxspeed = mainController.getMaxFluidSpeed();
-        final int speed = maxspeed > 0 ? (int) Math.round(currentSpeed / maxspeed * 100.0) : 0;
+        final double maxspeed = mainController.getFluid().getMaxFluidSpeed();
+        final int speed = maxspeed > 0 ? (int) Math.round((currentSpeed / maxspeed) * 100.0) : 0;
         lblWind.setText(String.valueOf(Math.abs(speed) + "% " + (speed < 0 ? "\u25c0" : speed > 0 ? "\u25b6" : "")));
     }
 
@@ -357,6 +357,11 @@ public class GameController extends AbstractController {
                 }
             }
         });
+        comboInventory.addEventFilter(KeyEvent.KEY_PRESSED, e -> {
+            if (e.getCode().equals(KeyCode.UP) || e.getCode().equals(KeyCode.DOWN)) {
+                e.consume();
+            }
+        });
     }
 
     private void setImages() {
@@ -395,6 +400,14 @@ public class GameController extends AbstractController {
             }
             mainController.getSoundReload().play();
         });
+    }
+
+    /**
+     *
+     * @return comboInventory
+     */
+    public ComboBox<ProjectileType> getComboInventory() {
+        return comboInventory;
     }
 
     /**

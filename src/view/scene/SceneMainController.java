@@ -46,7 +46,9 @@ import view.renderer.RendererImpl;
 public class SceneMainController extends Application {
 
     private static final double OFFSETRECTBUTTON = 150.0;
+    private static final double OFFSETLBLPROJECTILE = 15.0;
     private static final double STARTING_VOLUME = 0.15;
+    private static final double OFFSET_PANETOT = 0.15;
     private static final String CSS = "/all.css";
     private GameController gameController;
     private Stage primaryStage;
@@ -349,6 +351,7 @@ public class SceneMainController extends Application {
         final Rectangle recInfo = (Rectangle) controller.getNodeNested(this, "recInfo", "paneUp");
         final Label lblWind = (Label) controller.getNodeNested(this, "lblWind", "paneUp");
         final Rectangle rectExitScreen = (Rectangle) controller.getNode(this, "rectExitScreen");
+        final Label lblProjectileNumber = (Label) controller.getNodeNested(this, "lblProjectileNumber", "paneUp");
 
         if (!fullScreen) {
             primaryStage.setWidth(getResolution().getX());
@@ -360,8 +363,12 @@ public class SceneMainController extends Application {
             recInfo.setWidth(getResolution().getX());
             recInfo.setLayoutX(0.0);
             recInfo.setLayoutY(0.0);
-            paneTot.setLayoutX(getResolution().getX() - paneTot.getPrefWidth());
-            paneTot.setLayoutY(getResolution().getY() - paneTot.getPrefHeight() - 10);
+            paneTot.setLayoutX(rectButtons.getWidth() / 2 - paneTot.getPrefWidth() / 2);
+            paneTot.setLayoutY(getResolution().getY() - paneTot.getPrefHeight() - OFFSET_PANETOT);
+            gameController.getComboInventory()
+                    .setLayoutX(recInfo.getWidth() / 2 - gameController.getComboInventory().getPrefWidth() / 2);
+            lblProjectileNumber.setLayoutX(gameController.getComboInventory().getLayoutX()
+                    + gameController.getComboInventory().getPrefWidth() + OFFSETLBLPROJECTILE);
             lblWind.setLayoutX(getResolution().getX() - 100);
             lblWind.setLayoutX(getResolution().getX() - 100);
             lblWind.toFront();
@@ -385,12 +392,16 @@ public class SceneMainController extends Application {
             recInfo.setWidth(bounds.getWidth());
             recInfo.setLayoutX(0.0);
             recInfo.setLayoutY(0.0);
+            gameController.getComboInventory()
+                    .setLayoutX(recInfo.getWidth() / 2 - gameController.getComboInventory().getWidth() / 2);
+            lblProjectileNumber.setLayoutX(gameController.getComboInventory().getLayoutX()
+                    + gameController.getComboInventory().getWidth() + OFFSETLBLPROJECTILE);
             lblWind.setLayoutX(bounds.getWidth() - 100);
             lblWind.toFront();
             rectExitScreen.setWidth(bounds.getWidth());
             rectExitScreen.setHeight(bounds.getHeight());
-            paneTot.setLayoutX(bounds.getWidth() / 2 - paneTot.getPrefWidth() / 2);
-            paneTot.setLayoutY(bounds.getHeight() - paneTot.getPrefHeight() - 10);
+            paneTot.setLayoutX(rectButtons.getWidth() / 2 - paneTot.getPrefWidth() / 2);
+            paneTot.setLayoutY(bounds.getHeight() - paneTot.getPrefHeight() - OFFSET_PANETOT);
             paneTot.toFront();
             canvas.setWidth(bounds.getWidth());
             canvas.setHeight(bounds.getHeight() - rectButtons.getHeight() - recInfo.getHeight());
@@ -568,20 +579,6 @@ public class SceneMainController extends Application {
      */
     public List<Pair<String, Color>> getPlayersList() {
         return controllerNewGame.getPlayersList();
-    }
-
-    /**
-     * Returns the max fluid speed for the fluid selected.
-     *
-     * @return fluidspeed
-     */
-    public int getMaxFluidSpeed() {
-        if (sceneOn.equals("Game.fxml")) {
-            return (int) controllerNewGame.getFluid().getMaxFluidSpeed();
-        } else {
-            return (int) ((Fluid) controller.getLocationsJSON().getLocationList().get(0).getChild().get(0))
-                    .getMaxFluidSpeed();
-        }
     }
 
     /**

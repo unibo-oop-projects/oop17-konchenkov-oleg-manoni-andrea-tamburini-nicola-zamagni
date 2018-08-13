@@ -13,12 +13,13 @@ import org.apache.commons.math3.geometry.euclidean.twod.Vector2D;
 
 import controller.Controller;
 import controller.GameStatus;
+import controller.coloradapter.ColorAdapter;
 import javafx.animation.AnimationTimer;
 import model.Model;
+import model.collidable.tank.Tank;
 import model.player.Player;
 import model.projectile.Projectile;
 import model.projectile.ProjectileCreatorImpl;
-import model.tank.Tank;
 import view.View;
 
 /**
@@ -67,7 +68,7 @@ public final class ClassicGameManager implements GameManager {
         if (!turnManager.isTurnStarted()
                 && model.getPlayers().stream().map(p -> p.getTank()).allMatch(tank -> tank.isStationary())) {
             model.getPlayers().get(turn).getTank()
-                    .setInitialSpeed(view.getSceneMainController().getGameController().getPowerValue());
+                    .setProjectileInitialSpeed(view.getSceneMainController().getGameController().getPowerValue());
             /* Creating a new projectile from user inputs parameters */
             if (!model.getPlayers().get(turn).getInventory()
                     .get(model.getPlayers().get(turn).getInventory()
@@ -95,7 +96,7 @@ public final class ClassicGameManager implements GameManager {
             @Override
             public void handle(final long now) {
                 view.getSceneMainController().setNameTurn(model.getPlayers().get(turn).getName(),
-                        model.getPlayers().get(turn).getTank().getColor());
+                        new ColorAdapter(model.getPlayers().get(turn).getTank().getColor()).getFxColor());
                 getAllTank().forEach(t -> t.update(TIME_STEP));
                 getAllTank().stream()
                         .filter(t -> model.getTerrain().getPolycollider().isIntersected(t.getPreviousPosition(),
@@ -107,7 +108,7 @@ public final class ClassicGameManager implements GameManager {
                         findTanksAllowedAngles();
                         t.setElevationAngle(Math.toRadians(
                                 tanksAllowedAngles.get(turn).get(new Random().nextInt(tanksAllowedAngles.size()))));
-                        t.setInitialSpeed(new Random().nextInt(INITIAL_POWER));
+                        t.setProjectileInitialSpeed(new Random().nextInt(INITIAL_POWER));
                         nextTurn();
                     });
                     controller.update(GameStatus.SET_COMBO_INVENTORY);
@@ -166,7 +167,7 @@ public final class ClassicGameManager implements GameManager {
             controller.update(GameStatus.SET_COMBO_INVENTORY);
             controller.update(GameStatus.SET_POWER_AND_ANGLE_OF_SLIDER);
             view.getSceneMainController().setNameTurn(model.getPlayers().get(turn).getName(),
-                    model.getPlayers().get(turn).getTank().getColor());
+                    new ColorAdapter(model.getPlayers().get(turn).getTank().getColor()).getFxColor());
         }
     }
 

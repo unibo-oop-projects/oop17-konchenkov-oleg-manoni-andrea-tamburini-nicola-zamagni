@@ -14,6 +14,25 @@ public class ScoreManagerImpl implements ScoreManager {
     private int score;
     private int ranking;
 
+    /**
+     * Constructor.
+     */
+    public ScoreManagerImpl() {
+        this.kills = 0;
+        this.score = 0;
+        this.ranking = 0;
+    }
+    /**
+     * Copy Constructor.
+     * @param scoreManager
+     * scoreManager
+     */
+    public ScoreManagerImpl(final ScoreManager scoreManager) {
+        this.kills = scoreManager.getKill();
+        this.score = scoreManager.getScore();
+        this.ranking = scoreManager.getRanking();
+    }
+
     @Override
     public final int getKill() {
         return this.kills;

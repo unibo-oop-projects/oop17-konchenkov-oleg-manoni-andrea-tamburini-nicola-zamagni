@@ -11,11 +11,12 @@ import org.apache.commons.math3.geometry.euclidean.twod.Vector2D;
 
 import controller.Controller;
 import controller.GameStatus;
+import controller.coloradapter.ColorAdapter;
 import javafx.animation.AnimationTimer;
 import model.Model;
+import model.collidable.tank.Tank;
 import model.projectile.Projectile;
 import model.projectile.ProjectileCreatorImpl;
-import model.tank.Tank;
 import view.View;
 
 /**
@@ -64,7 +65,7 @@ public final class DemoGameManager implements GameManager {
     @Override
     public void startNewTurn() {
         if (!turnManager.isTurnStarted() && getTank().isStationary()) {
-            getTank().setInitialSpeed(view.getSceneMainController().getGameController().getPowerValue());
+            getTank().setProjectileInitialSpeed(view.getSceneMainController().getGameController().getPowerValue());
             /* Creating a new projectile from user inputs parameters */
             model.addProjectile(createNewProjectile());
             model.getPlayers().get(turn).removeProjectile(view.getSceneMainController().getInventoryValue(),
@@ -84,7 +85,7 @@ public final class DemoGameManager implements GameManager {
 
             @Override
             public void handle(final long now) {
-                view.getSceneMainController().setNameTurn(model.getPlayers().get(turn).getName(), model.getPlayers().get(turn).getTank().getColor());
+                view.getSceneMainController().setNameTurn(model.getPlayers().get(turn).getName(), new ColorAdapter(model.getPlayers().get(turn).getTank().getColor()).getFxColor());
                 if (suicideCounter != 0) {
                     getTank().setFalling();
                 }
@@ -97,7 +98,7 @@ public final class DemoGameManager implements GameManager {
                     findTanksAllowedAngles();
                     getTank().setElevationAngle(
                             Math.toRadians(tankAllowedAngles.get(new Random().nextInt(tankAllowedAngles.size()))));
-                    getTank().setInitialSpeed(new Random().nextInt(INITIAL_POWER));
+                    getTank().setProjectileInitialSpeed(new Random().nextInt(INITIAL_POWER));
                     controller.update(GameStatus.SET_COMBO_INVENTORY);
                     controller.update(GameStatus.SET_POWER_AND_ANGLE_OF_SLIDER);
                     view.getSceneMainController().enableGameNodes();

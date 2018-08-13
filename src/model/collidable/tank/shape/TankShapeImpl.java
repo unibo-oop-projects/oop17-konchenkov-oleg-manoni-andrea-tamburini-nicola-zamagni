@@ -1,11 +1,11 @@
-package model.tank.shape;
+package model.collidable.tank.shape;
 
+import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
 
 import org.apache.commons.math3.geometry.euclidean.twod.Vector2D;
 
-import controller.jsoninput.TankShapeJSON;
 
 /**
  * Represents a tank shape.
@@ -20,16 +20,21 @@ public final class TankShapeImpl implements TankShape {
     private final double explosionRadius;
 
     /**
-     * * Constructor.
-     *
-     * @param tankJSON
-     *            an object containing the information gathered from a JSON file
+     * Constructor.
+     * 
+     * @param outlinePoints
+     *            outline points of tank, in metre
+     * @param turretPoints
+     *            turret points, in metre
+     * @param explosionRadius
+     *            explosion radius when tank expode, in metre
      */
-    public TankShapeImpl(final TankShapeJSON tankJSON) {
+    public TankShapeImpl(final List<Vector2D> outlinePoints, final List<Vector2D> turretPoints,
+            final double explosionRadius) {
         super();
-        outlinePoints = tankJSON.getOutlinePoints();
-        turretPoints = tankJSON.getTurretPoints();
-        explosionRadius = tankJSON.getExplosionRadius();
+        this.outlinePoints = new ArrayList<>(outlinePoints);
+        this.turretPoints = new ArrayList<>(turretPoints);
+        this.explosionRadius = explosionRadius;
     }
 
     @Override

@@ -1,4 +1,4 @@
-package model.tank.shape;
+package model.collidable.tank.shape;
 
 import java.util.List;
 
