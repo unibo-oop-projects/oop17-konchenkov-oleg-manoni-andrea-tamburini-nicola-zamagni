@@ -127,7 +127,6 @@ public final class ClassicGameManager implements GameManager {
                 p.getTank().setElevationAngle(
                         Math.toRadians(p.getAllowedAngles().get(new Random().nextInt(p.getAllowedAngles().size()))));
                 renderTerrainTanks();
-                System.out.println("stronzo");
             }
         });
     }
