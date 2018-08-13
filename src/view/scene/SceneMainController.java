@@ -1,7 +1,7 @@
 package view.scene;
 
-import java.io.File;
 import java.io.IOException;
+import java.net.URL;
 import java.util.Collections;
 import java.util.List;
 import java.util.stream.Collectors;
@@ -65,6 +65,7 @@ public class SceneMainController extends Application {
     private final SoundManager soundManager = new SoundManager();
     private MediaPlayer themeSong;
     private MediaPlayer themeSongGame;
+    private URL imgURL;
 
     private List<BattlefieldComponent> locationsList;
     private List<Resolution> resList;
@@ -74,7 +75,8 @@ public class SceneMainController extends Application {
         this.primaryStage = primaryStage;
         this.primaryStage.setResizable(false);
         this.primaryStage.setTitle("Tank Fury");
-        this.primaryStage.getIcons().add(new Image(File.separator + "icon.png"));
+        imgURL = SceneMainController.class.getResource("/icon.png");
+        this.primaryStage.getIcons().add(new Image(imgURL.toString()));
         this.primaryStage.setFullScreenExitKeyCombination(KeyCombination.NO_MATCH);
         locationsList = controller.getLocationsJSON().getLocationList();
         resList = IntStream.range(0, controller.getResolutinsJSON().getResolutionList().size())
@@ -301,10 +303,11 @@ public class SceneMainController extends Application {
         final Rectangle screenBackGround = (Rectangle) controller.getNode(this, "screenBackGround");
         final Rectangle rectExitScreen = (Rectangle) controller.getNode(this, "rectExitScreen");
         final Pane paneDialog = (Pane) controller.getNode(this, "paneDialog");
+        imgURL = SceneMainController.class.getResource("/background.png");
         if (!fullScreen) {
             paneTot.setScaleX(getResolution().getX() / getResolution().getX());
             paneTot.setScaleY(getResolution().getY() / getResolution().getY());
-            background = new Image("background.png", getResolution().getX(), getResolution().getY(), false, false);
+            background = new Image(imgURL.toString(), getResolution().getX(), getResolution().getY(), false, false);
             backgroundImage.setFitWidth(getResolution().getX());
             backgroundImage.setFitHeight(getResolution().getY());
             primaryStage.setWidth(getResolution().getX());
@@ -322,7 +325,7 @@ public class SceneMainController extends Application {
             primaryStage.centerOnScreen();
         } else {
             primaryStage.setFullScreen(true);
-            background = new Image("background.png", bounds.getWidth(), bounds.getHeight(), false, false);
+            background = new Image(imgURL.toString(), bounds.getWidth(), bounds.getHeight(), false, false);
             backgroundImage.setFitWidth(bounds.getWidth());
             backgroundImage.setFitHeight(bounds.getHeight());
             primaryStage.setWidth(bounds.getWidth());
@@ -413,10 +416,11 @@ public class SceneMainController extends Application {
             rectButtons.setHeight(OFFSETRECTBUTTON);
         }
         if (sceneOn.equals("Game.fxml")) {
-            renderer = new RendererImpl(canvas, new Image(File.separator + getFluid().getBackgroundImage()),
-                    getFluid().getTerrainColor());
+            imgURL = SceneMainController.class.getResource("/" + getFluid().getBackgroundImage());
+            renderer = new RendererImpl(canvas, new Image(imgURL.toString()), getFluid().getTerrainColor());
         } else {
-            renderer = new RendererImpl(canvas, new Image(File.separator + "earth_air.png"), Color.FORESTGREEN);
+            imgURL = SceneMainController.class.getResource("/earth_air.png");
+            renderer = new RendererImpl(canvas, new Image(imgURL.toString()), Color.FORESTGREEN);
         }
     }
 
