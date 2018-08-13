@@ -15,9 +15,9 @@ public interface GameManager {
     void startNewTurn();
 
     /**
-     * tanks fall at the beginning of a match.
+     * tanks deploying at the beginning of a match.
      */
-    void tankFall();
+    void tankDeploy();
 
     /**
      * sets turret angle and render it.

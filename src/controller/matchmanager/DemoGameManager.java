@@ -79,7 +79,7 @@ public final class DemoGameManager implements GameManager {
     }
 
     @Override
-    public void tankFall() {
+    public void tankDeploy() {
         final AnimationTimer t = new AnimationTimer() {
 
             @Override
@@ -114,7 +114,7 @@ public final class DemoGameManager implements GameManager {
     public void randomizeAngleIfProhibited() {
         findTanksAllowedAngles();
         if (!model.getPlayers().get(0).getAllowedAngles().stream()
-                .anyMatch(i -> i == Math.toDegrees(getTank().getElevationAngle()))) {
+                .anyMatch(i -> i == (int) Math.round(Math.toDegrees(getTank().getElevationAngle())))) {
             final Random random = new Random();
             getTank().setElevationAngle(Math.toRadians(model.getPlayers().get(0).getAllowedAngles()
                     .get(random.nextInt(model.getPlayers().get(0).getAllowedAngles().size()))));
@@ -146,7 +146,7 @@ public final class DemoGameManager implements GameManager {
             getTank().setDestroyed(false);
             model.getPlayers().get(0).setAlive(true);
             suicideCounter++;
-            tankFall();
+            tankDeploy();
         }
     }
 
