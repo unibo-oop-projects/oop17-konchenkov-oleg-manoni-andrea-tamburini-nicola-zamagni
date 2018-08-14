@@ -13,15 +13,15 @@ public interface TurnManager {
     void start();
 
     /**
+     * stops the turn loop.
+     */
+    void stop();
+
+    /**
      *
      * @return true if the turn is started, false otherwise.
      */
     boolean isTurnStarted();
-
-    /**
-     * stops the turn loop.
-     */
-    void stop();
 
     /**
      *

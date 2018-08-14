@@ -9,6 +9,7 @@ import view.View;
  *
  */
 public interface GameManagerCreator {
+
     /**
      *
      * @param gameModeType

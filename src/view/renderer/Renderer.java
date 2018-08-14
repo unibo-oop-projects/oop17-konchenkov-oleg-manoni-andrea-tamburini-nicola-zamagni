@@ -16,6 +16,7 @@ import model.projectile.Projectile;
  *
  */
 public interface Renderer {
+
     /**
     *
     */

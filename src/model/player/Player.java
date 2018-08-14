@@ -14,6 +14,7 @@ import model.projectile.ProjectileType;
  *
  */
 public interface Player {
+
     /**
      *
      * @return tank
@@ -40,31 +41,21 @@ public interface Player {
 
     /**
      *
-     * @return inventory of projectiles
-     */
-    List<Pair<ProjectileType, Integer>> getInventory();
-
-    /**
-     *
      * @return list of allowed angles
      */
     List<Integer> getAllowedAngles();
 
     /**
      *
-     * @param specialProjectyle
-     *            special projectyle
+     * @return inventory of projectiles
      */
-    void addProjectile(boolean specialProjectyle);
+    List<Pair<ProjectileType, Integer>> getInventory();
 
     /**
      *
-     * @param projectileType
-     *            projectile type
-     * @param gameMode
-     *            game mode
+     * @return true if a player is alive, false if not
      */
-    void removeProjectile(ProjectileType projectileType, GameModeType gameMode);
+    boolean isAlive();
 
     /**
      *
@@ -82,8 +73,18 @@ public interface Player {
 
     /**
      *
-     * @return true if a player is alive, false if not
+     * @param specialProjectyle
+     *            special projectyle
      */
-    boolean isAlive();
+    void addProjectile(boolean specialProjectyle);
+
+    /**
+     *
+     * @param projectileType
+     *            projectile type
+     * @param gameMode
+     *            game mode
+     */
+    void removeProjectile(ProjectileType projectileType, GameModeType gameMode);
 
 }

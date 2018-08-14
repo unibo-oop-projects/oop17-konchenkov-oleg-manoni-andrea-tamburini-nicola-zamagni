@@ -14,17 +14,6 @@ import model.projectile.Projectile;
  *
  */
 public interface Model {
-    /**
-     *
-     * @return landing explosion.
-     */
-    List<Explosion> getTankExplosion();
-
-    /**
-     *
-     * @return landing explosion.
-     */
-    List<Explosion> getLandingExplosion();
 
     /**
      *
@@ -49,6 +38,18 @@ public interface Model {
      * @return a list of flying projectiles
      */
     List<Projectile> getFlyingProjectiles();
+
+    /**
+     *
+     * @return landing explosion.
+     */
+    List<Explosion> getLandingExplosion();
+
+    /**
+     *
+     * @return landing explosion.
+     */
+    List<Explosion> getTankExplosion();
 
     /**
      *

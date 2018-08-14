@@ -118,13 +118,13 @@ public final class TurnManagerImpl implements TurnManager {
     }
 
     @Override
-    public boolean isTurnStarted() {
-        return turnStarted;
+    public void stop() {
+        loopTimer.stop();
     }
 
     @Override
-    public void stop() {
-        loopTimer.stop();
+    public boolean isTurnStarted() {
+        return turnStarted;
     }
 
     @Override

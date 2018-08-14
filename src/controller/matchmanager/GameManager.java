@@ -22,7 +22,7 @@ public interface GameManager {
     /**
      * sets turret angle and render it.
      */
-    void turretAngle();
+    void setTurrenAngle();
 
     /**
      * checks if the current angle of tanks turret is prohibited and sets a random
@@ -31,21 +31,16 @@ public interface GameManager {
     void randomizeAngleIfProhibited();
 
     /**
-     *
-     * @return current turn
-     */
-    int getTurn();
-
-    /**
      * If there are no alive players the game end with no winner, if there is one
-     * player alive he's the winner.
+     * player alive he's the winner, otherwise next player's turn.
      */
     void isGameEnded();
 
     /**
-     * Stop game.
+     *
+     * @return current turn
      */
-    void stopTurnManager();
+    int getTurn();
 
     /**
      *
@@ -59,4 +54,8 @@ public interface GameManager {
      */
     TurnManager getTurnManager();
 
+    /**
+     * Stop game.
+     */
+    void stopTurnManager();
 }

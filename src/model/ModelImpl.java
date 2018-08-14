@@ -9,6 +9,7 @@ import model.collidable.terrain.Terrain;
 import model.explosion.Explosion;
 import model.physics.particle.environment.Environment;
 import model.player.Player;
+import model.player.PlayerImpl;
 import model.projectile.Projectile;
 
 /**
@@ -23,6 +24,7 @@ public final class ModelImpl implements Model {
     private final List<Projectile> projectiles;
     private final List<Explosion> landingExplosion;
     private final List<Explosion> tankExplosion;
+
     /**
      *
      * @param enviroment
@@ -36,8 +38,7 @@ public final class ModelImpl implements Model {
         super();
         this.enviroment = enviroment;
         this.terrain = terrain;
-        this.players = players.stream()
-                .collect(Collectors.collectingAndThen(Collectors.toList(), Collections::unmodifiableList));
+        this.players = players.stream().peek(p -> new PlayerImpl(p)).collect(Collectors.toList());
         projectiles = new ArrayList<>();
         landingExplosion = new ArrayList<>();
         tankExplosion = new ArrayList<>();
@@ -75,8 +76,9 @@ public final class ModelImpl implements Model {
     }
 
     @Override
-    public void removeProjectilesFromBattelfield() {
-        projectiles.clear();
+    public void addTankExplosion(final Explosion explosion) {
+        tankExplosion.add(explosion);
+
     }
 
     @Override
@@ -85,19 +87,18 @@ public final class ModelImpl implements Model {
     }
 
     @Override
-    public void removeLandingExplosions() {
-        landingExplosion.clear();
-    }
-
-    @Override
     public List<Explosion> getTankExplosion() {
         return Collections.unmodifiableList(tankExplosion);
     }
 
     @Override
-    public void addTankExplosion(final Explosion explosion) {
-        tankExplosion.add(explosion);
+    public void removeProjectilesFromBattelfield() {
+        projectiles.clear();
+    }
 
+    @Override
+    public void removeLandingExplosions() {
+        landingExplosion.clear();
     }
 
     @Override

@@ -114,10 +114,26 @@ public final class RendererImpl implements Renderer {
     }
 
     @Override
+    public void renderTankList(final List<Tank> tankList) {
+        tankList.forEach(t -> renderTank(t));
+    }
+
+    @Override
     public void renderPolyline(final List<Vector2D> points) {
         graphics.setFill(Color.GREEN);
         points.forEach(po -> {
             graphics.fillOval(po.getX(), canvas.getHeight() - po.getY(), 2, 2);
+        });
+    }
+
+    @Override
+    public void renderTerrain(final Terrain terrain) {
+        graphics.setFill(terrainColor);
+        terrain.getOutlinesPoints().forEach(f -> {
+            graphics.fillPolygon(f.stream().map(v -> scaleFactor * v.getX()).mapToDouble(Double::doubleValue).toArray(),
+                    f.stream().map(v -> canvas.getHeight() - scaleFactor * v.getY()).mapToDouble(Double::doubleValue)
+                            .toArray(),
+                    f.size());
         });
     }
 
@@ -140,22 +156,6 @@ public final class RendererImpl implements Renderer {
     @Override
     public void renderExplosionList(final List<Explosion> explosionList) {
         explosionList.forEach(e -> renderExplosion(e));
-    }
-
-    @Override
-    public void renderTankList(final List<Tank> tankList) {
-        tankList.forEach(t -> renderTank(t));
-    }
-
-    @Override
-    public void renderTerrain(final Terrain terrain) {
-        graphics.setFill(terrainColor);
-        terrain.getOutlinesPoints().forEach(f -> {
-            graphics.fillPolygon(f.stream().map(v -> scaleFactor * v.getX()).mapToDouble(Double::doubleValue).toArray(),
-                    f.stream().map(v -> canvas.getHeight() - scaleFactor * v.getY()).mapToDouble(Double::doubleValue)
-                            .toArray(),
-                    f.size());
-        });
     }
 
     @Override
