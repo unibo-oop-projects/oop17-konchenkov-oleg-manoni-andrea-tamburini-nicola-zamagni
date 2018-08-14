@@ -13,7 +13,7 @@ import javafx.scene.media.MediaPlayer;
 public class SoundManager {
 
     private final String themeSongPath = getClass().getResource("/menu_music.wav").toExternalForm();
-    private final String shootingSoundPath = getClass().getResource("/Shoot_sound.wav").toExternalForm();
+    private final String shootingSoundPath = getClass().getResource("/shoot_sound.wav").toExternalForm();
     private final String reloadingSoundPath = getClass().getResource("/gun_reload.wav").toExternalForm();
     private final String explosionSoundPath = getClass().getResource("/explosion.wav").toExternalForm();
     private final String fallingRocksSoundPath = getClass().getResource("/falling_rocks.wav").toExternalForm();
