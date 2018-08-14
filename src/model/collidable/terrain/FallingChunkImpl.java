@@ -43,7 +43,8 @@ public final class FallingChunkImpl implements FallingChunk {
     public FallingChunkImpl(final List<Vector2D> points, final Vector2D gravitationalAcceleration, final int sampling) {
         this.sampling = sampling;
 
-        final Environment env = new GravityOnlyEnvironment.Builder().setGravitationalAcceleration(gravitationalAcceleration).build();
+        final Environment env = new GravityOnlyEnvironment.Builder()
+                .setGravitationalAcceleration(gravitationalAcceleration).build();
         this.lowerPoints = points.stream().map(p -> p.getX()).distinct().map(x -> getVector2DWhitMinY(points, x))
                 .map(v -> new BasicParticleCreator().createParticle(v, new Vector2D(0, 0), env, 10,
                         new Sphere(RADIUS_TERRAIN_PARTICLE)))
@@ -60,6 +61,9 @@ public final class FallingChunkImpl implements FallingChunk {
                 .collect(Collectors.toList());
     }
 
+    /**
+     * {@inheritDoc}
+     */
     @Override
     public List<Vector2D> getOutlinePoints() {
         return Stream.concat(this.lowerPoints.stream().map(p -> p.getPosition()),
@@ -76,11 +80,17 @@ public final class FallingChunkImpl implements FallingChunk {
                 .collect(Collectors.toList());
     }
 
+    /**
+     * {@inheritDoc}
+     */
     @Override
     public void update(final double timeStep) {
         this.lowerPoints.forEach(p -> p.update(timeStep));
     }
 
+    /**
+     * {@inheritDoc}
+     */
     @Override
     public void collide(final Polycollider2D poly, final double timeStep, final double coefficentRestitution) {
         this.lowerPoints.stream()
@@ -88,11 +98,17 @@ public final class FallingChunkImpl implements FallingChunk {
                 .forEach(p -> p.collide(poly, timeStep, coefficentRestitution));
     }
 
+    /**
+     * {@inheritDoc}
+     */
     @Override
     public boolean isStationary() {
         return lowerPoints.stream().allMatch(p -> p.isStationary());
     }
 
+    /**
+     * {@inheritDoc}
+     */
     @Override
     public List<Vector2D> getAllPoints() throws IllegalStateException {
         if (!isStationary()) {
@@ -133,11 +149,17 @@ public final class FallingChunkImpl implements FallingChunk {
         }).orElse(new Vector2D(x, 0.0));
     }
 
+    /**
+     * {@inheritDoc}
+     */
     @Override
     public Vector2D getInitialPoint() {
         return this.lowerPoints.get(0).getPosition();
     }
 
+    /**
+     * {@inheritDoc}
+     */
     @Override
     public Vector2D getFinalPoint() {
         return this.lowerPoints.get(this.lowerPoints.size() - 1).getPosition();

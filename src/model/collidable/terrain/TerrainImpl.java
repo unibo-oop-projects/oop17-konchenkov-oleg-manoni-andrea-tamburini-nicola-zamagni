@@ -124,11 +124,17 @@ public final class TerrainImpl implements Terrain {
         return (int) Math.round(d);
     }
 
+    /**
+     * {@inheritDoc}
+     */
     @Override
     public boolean isStationary() {
         return fall.isEmpty();
     }
 
+    /**
+     * {@inheritDoc}
+     */
     @Override
     public Polycollider2D getPolycollider() {
         if (!isStationary()) {
@@ -155,6 +161,9 @@ public final class TerrainImpl implements Terrain {
         return Collections.unmodifiableList(s);
     }
 
+    /**
+     * {@inheritDoc}
+     */
     @Override
     public void update(final double timestep) {
         if (!isStationary()) {
@@ -169,6 +178,9 @@ public final class TerrainImpl implements Terrain {
         }
     }
 
+    /**
+     * {@inheritDoc}
+     */
     @Override
     public void explode(final List<Explosion> explosions) {
         polyUpdated = false;
@@ -255,6 +267,9 @@ public final class TerrainImpl implements Terrain {
                 .max((o1, o2) -> Double.compare(o1.getY(), o2.getY())).orElse(new Vector2D(x, 0.0));
     }
 
+    /**
+     * {@inheritDoc}
+     */
     @Override
     public List<List<Vector2D>> getOutlinesPoints() {
         final List<List<Vector2D>> o = getChunksPoints();
@@ -283,7 +298,7 @@ public final class TerrainImpl implements Terrain {
         /**
          * @param seed
          *            terrain generator seed
-         * @return builder
+         * @return a istance of {@link Builder}
          */
         public Builder setSeed(final long seed) {
             this.seed = seed;
@@ -293,7 +308,7 @@ public final class TerrainImpl implements Terrain {
         /**
          * @param height
          *            terrain's height
-         * @return builder
+         * @return a istance of {@link Builder}
          */
         public Builder setHeight(final int height) {
             this.height = height;
@@ -303,7 +318,7 @@ public final class TerrainImpl implements Terrain {
         /**
          * @param width
          *            terrain's width
-         * @return builder
+         * @return a istance of {@link Builder}
          */
         public Builder setWidth(final int width) {
             this.width = width;
@@ -313,7 +328,7 @@ public final class TerrainImpl implements Terrain {
         /**
          * @param waveLength
          *            terrain's wave length
-         * @return builder
+         * @return a istance of {@link Builder}
          */
         public Builder setWaveLenght(final int waveLength) {
             this.waveLength = waveLength;
@@ -323,7 +338,7 @@ public final class TerrainImpl implements Terrain {
         /**
          * @param gravitationalAcceleration
          *            gravitational acceleration present in the battlefield
-         * @return builder
+         * @return a istance of {@link Builder}
          */
         public Builder setGravitationalAcceleration(final Vector2D gravitationalAcceleration) {
             this.gravitationalAcceleration = gravitationalAcceleration;
@@ -333,7 +348,7 @@ public final class TerrainImpl implements Terrain {
         /**
          * @param sampling
          *            scale of terrain
-         * @return builder
+         * @return a istance of {@link Builder}
          */
         public Builder setSampling(final int sampling) {
             this.sampling = Optional.of(sampling);
@@ -343,12 +358,14 @@ public final class TerrainImpl implements Terrain {
         /**
          * Build terrain.
          * 
-         * @return a istance of {@code TerrainImpl}
+         * @return a istance of {@link TerrainImpl}
+         * @throws IllegalStateException
+         *             when object are not istanciated
          */
-        public TerrainImpl build() {
+        public TerrainImpl build() throws IllegalStateException {
 
             if (gravitationalAcceleration == null) {
-                throw new IllegalArgumentException();
+                throw new IllegalStateException();
             }
             return this.sampling.isPresent()
                     ? new TerrainImpl(seed, height, width, waveLength, gravitationalAcceleration, sampling.get())
