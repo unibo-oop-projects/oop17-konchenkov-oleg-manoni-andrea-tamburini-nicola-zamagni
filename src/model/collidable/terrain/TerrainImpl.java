@@ -212,12 +212,13 @@ public final class TerrainImpl implements Terrain {
 
         if (!allFallingPoints.isEmpty()) {
             final List<Vector2D> temp = new ArrayList<>();
-            for (final Double x : allFallingPoints.stream().map(v -> v.getX()).distinct()
+            for (final Double x : allFallingPoints.stream().map(v -> v.getX()).distinct().sorted()
                     .collect(Collectors.toList())) {
                 if (allFallingPoints.stream().anyMatch(v -> Double.compare(v.getX(), x + sampling) == 0)) {
                     temp.addAll(consecutivePoints(allFallingPoints, x));
                 } else {
                     temp.addAll(consecutivePoints(allFallingPoints, x));
+                    System.out.println(temp);
                     fall.add(new FallingChunkImpl(temp, gravitationalAcceleration, sampling));
                     temp.clear();
                 }
