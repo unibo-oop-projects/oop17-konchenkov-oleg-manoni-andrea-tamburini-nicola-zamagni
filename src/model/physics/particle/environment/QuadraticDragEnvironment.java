@@ -7,8 +7,6 @@ import org.apache.commons.math3.geometry.euclidean.twod.Vector2D;
  * Represents the environment where the physical phenomenon takes place. In this
  * environment there is a fluid and an uniform gravitational field.
  *
- * Instances of this class are guaranteed to be immutable.
- *
  * @author Nicola Zamagni
  *
  */
@@ -51,6 +49,18 @@ public class QuadraticDragEnvironment extends GravityOnlyEnvironment implements 
      */
     protected QuadraticDragEnvironment(final Builder builder) throws IllegalArgumentException {
         this(builder.gA, builder.fD, builder.fV);
+    }
+
+    /**
+     *
+     * Copy Constructor.
+     *
+     * @param quadraticDragEnvironment
+     *            quadratic drag environment
+     */
+    public QuadraticDragEnvironment(final QuadraticDragEnvironment quadraticDragEnvironment) {
+        this(quadraticDragEnvironment.getGravitationalAcceleration(), quadraticDragEnvironment.getFluidDensity(),
+                quadraticDragEnvironment.getFluidVelocity());
     }
 
     /**
