@@ -1,5 +1,6 @@
 package controller;
 
+import java.io.IOException;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -49,9 +50,13 @@ public final class ControllerImpl implements Controller {
         switch (status) {
 
         case LOAD:
-            locationJSON.load();
-            resolutionsJSON.load();
-            tankShapeJSON.load();
+            try {
+                tankShapeJSON.load();
+                locationJSON.load();
+                resolutionsJSON.load();
+            } catch (final IOException e) {
+                e.printStackTrace();
+            }
             break;
 
         case START_GAME:
