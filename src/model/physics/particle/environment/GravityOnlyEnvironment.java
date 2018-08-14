@@ -7,8 +7,6 @@ import org.apache.commons.math3.geometry.euclidean.twod.Vector2D;
  * Represents the environment where the physical phenomenon takes place. In this
  * environment there is an uniform gravitational field.
  *
- * Instances of this class are guaranteed to be immutable.
- *
  * @author Nicola Zamagni
  *
  */
@@ -38,6 +36,17 @@ public class GravityOnlyEnvironment implements Environment {
      */
     protected GravityOnlyEnvironment(final Builder builder) {
         this(builder.gA);
+    }
+
+    /**
+     *
+     * Copy Constructor.
+     *
+     * @param gravityOnlyEnvironment
+     *            gravity only environment
+     */
+    public GravityOnlyEnvironment(final GravityOnlyEnvironment gravityOnlyEnvironment) {
+        this(gravityOnlyEnvironment.getGravitationalAcceleration());
     }
 
     /**
