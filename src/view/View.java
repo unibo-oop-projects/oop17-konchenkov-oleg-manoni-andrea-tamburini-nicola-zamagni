@@ -10,11 +10,6 @@ import view.scene.SceneMainController;
  *
  */
 public interface View {
-    /**
-     *
-     * @return game renderer
-     */
-    Renderer getRenderer();
 
     /**
      *
@@ -22,6 +17,12 @@ public interface View {
      *            primary stage
      */
     void startSceneMainController(Stage primaryStage);
+
+    /**
+     *
+     * @return game renderer
+     */
+    Renderer getRenderer();
 
     /**
      *

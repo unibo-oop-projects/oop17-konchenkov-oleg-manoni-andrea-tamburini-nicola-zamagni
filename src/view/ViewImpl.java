@@ -27,11 +27,6 @@ public final class ViewImpl implements View {
     }
 
     @Override
-    public Renderer getRenderer() {
-        return sceneMainController.getRenderer();
-    }
-
-    @Override
     public void startSceneMainController(final Stage primaryStage) {
         try {
             sceneMainController.setController(controller);
@@ -40,6 +35,11 @@ public final class ViewImpl implements View {
             // TODO Auto-generated catch block
             e.printStackTrace();
         }
+    }
+
+    @Override
+    public Renderer getRenderer() {
+        return sceneMainController.getRenderer();
     }
 
     @Override

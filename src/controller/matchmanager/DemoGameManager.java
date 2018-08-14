@@ -95,7 +95,7 @@ public final class DemoGameManager implements GameManager {
                     getTank().collide(model.getTerrain().getPolycollider(), TIME_STEP, COR_TANK_VS_TERRAIN);
                 }
                 if (getTank().isStationary()) {
-                    findTanksAllowedAngles();
+                    findAllowedAngles();
                     getTank().setElevationAngle(Math.toRadians(model.getPlayers().get(0).getAllowedAngles()
                             .get(new Random().nextInt(model.getPlayers().get(0).getAllowedAngles().size()))));
                     getTank().setProjectileInitialSpeed(new Random().nextInt(INITIAL_POWER));
@@ -111,19 +111,8 @@ public final class DemoGameManager implements GameManager {
     }
 
     @Override
-    public void randomizeAngleIfProhibited() {
-        findTanksAllowedAngles();
-        if (!model.getPlayers().get(0).getAllowedAngles().stream()
-                .anyMatch(i -> i == (int) Math.round(Math.toDegrees(getTank().getElevationAngle())))) {
-            final Random random = new Random();
-            getTank().setElevationAngle(Math.toRadians(model.getPlayers().get(0).getAllowedAngles()
-                    .get(random.nextInt(model.getPlayers().get(0).getAllowedAngles().size()))));
-        }
-    }
-
-    @Override
-    public void turretAngle() {
-        findTanksAllowedAngles();
+    public void setTurrenAngle() {
+        findAllowedAngles();
         if (model.getPlayers().get(0).getAllowedAngles().stream().anyMatch(
                 i -> Double.compare(i, view.getSceneMainController().getGameController().getAngleValue()) == 0)) {
             model.getPlayers().get(turn).getTank().setElevationAngle(
@@ -136,8 +125,14 @@ public final class DemoGameManager implements GameManager {
     }
 
     @Override
-    public int getTurn() {
-        return turn;
+    public void randomizeAngleIfProhibited() {
+        findAllowedAngles();
+        if (!model.getPlayers().get(0).getAllowedAngles().stream()
+                .anyMatch(i -> i == (int) Math.round(Math.toDegrees(getTank().getElevationAngle())))) {
+            final Random random = new Random();
+            getTank().setElevationAngle(Math.toRadians(model.getPlayers().get(0).getAllowedAngles()
+                    .get(random.nextInt(model.getPlayers().get(0).getAllowedAngles().size()))));
+        }
     }
 
     @Override
@@ -151,8 +146,8 @@ public final class DemoGameManager implements GameManager {
     }
 
     @Override
-    public void stopTurnManager() {
-        turnManager.stop();
+    public int getTurn() {
+        return turn;
     }
 
     @Override
@@ -163,6 +158,11 @@ public final class DemoGameManager implements GameManager {
     @Override
     public TurnManager getTurnManager() {
         return turnManager;
+    }
+
+    @Override
+    public void stopTurnManager() {
+        turnManager.stop();
     }
 
     /**
@@ -187,7 +187,7 @@ public final class DemoGameManager implements GameManager {
     /**
      * finds the angles allowed in order to set tanks' muzzles.
      */
-    private void findTanksAllowedAngles() {
+    private void findAllowedAngles() {
         final List<Integer> allowedAngles = new ArrayList<>();
         final double tankAngle = getTank().getElevationAngle();
         IntStream.rangeClosed(0, 180).forEach(i -> {

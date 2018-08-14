@@ -9,6 +9,16 @@ import org.apache.commons.math3.geometry.euclidean.twod.Vector2D;
  *
  */
 public interface Explosion {
+
+    /**
+     *
+     * @param timeStep
+     *            time step
+     * @throws IllegalArgumentException
+     *             time step must be non negative
+     */
+    void update(double timeStep) throws IllegalArgumentException;
+
     /**
      *
      * @return explosion time.
@@ -53,14 +63,5 @@ public interface Explosion {
      * @return true if the apex of the explosion is reached, false otherwise.
      */
     boolean isApexReached();
-
-    /**
-     *
-     * @param timeStep
-     *            time step
-     * @throws IllegalArgumentException
-     *             time step must be non negative
-     */
-    void update(double timeStep) throws IllegalArgumentException;
 
 }

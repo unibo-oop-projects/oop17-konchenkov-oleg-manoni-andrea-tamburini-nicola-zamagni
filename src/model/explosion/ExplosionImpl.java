@@ -35,37 +35,12 @@ public final class ExplosionImpl implements Explosion {
 
     /**
      * Copy constructor.
-     * 
+     *
      * @param explosion
      *            explosion
      */
     public ExplosionImpl(final Explosion explosion) {
         this(explosion.getPosition(), explosion.getBlastRadius(), explosion.getExplosionTime());
-    }
-
-    @Override
-    public Vector2D getPosition() {
-        return position;
-    }
-
-    @Override
-    public double getBlastRadius() {
-        return blastRadius;
-    }
-
-    @Override
-    public double getCurrentBlastRadius() {
-        return Math.sin(elapsedTime / explosionTime * Math.PI) * blastRadius;
-    }
-
-    @Override
-    public boolean isExploded() {
-        return exploded;
-    }
-
-    @Override
-    public boolean isApexReached() {
-        return elapsedTime >= explosionTime / 2.0;
     }
 
     @Override
@@ -81,8 +56,33 @@ public final class ExplosionImpl implements Explosion {
     }
 
     @Override
+    public double getCurrentBlastRadius() {
+        return Math.sin(elapsedTime / explosionTime * Math.PI) * blastRadius;
+    }
+
+    @Override
+    public Vector2D getPosition() {
+        return position;
+    }
+
+    @Override
+    public double getBlastRadius() {
+        return blastRadius;
+    }
+
+    @Override
     public double getExplosionTime() {
         return explosionTime;
+    }
+
+    @Override
+    public boolean isExploded() {
+        return exploded;
+    }
+
+    @Override
+    public boolean isApexReached() {
+        return elapsedTime >= explosionTime / 2.0;
     }
 
     @Override

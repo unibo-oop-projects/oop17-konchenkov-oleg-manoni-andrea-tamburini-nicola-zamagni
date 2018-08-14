@@ -88,13 +88,9 @@ public final class PlayerImpl implements Player {
     }
 
     @Override
-    public void setAllowedAngles(final List<Integer> allowedAngles) {
-        this.allowedAngles = allowedAngles;
-    }
-
-    @Override
-    public void setAlive(final boolean alive) {
-        this.alive = alive;
+    public List<Pair<ProjectileType, Integer>> getInventory() {
+        return Collections
+                .unmodifiableList(inventory.stream().filter(i -> i.getValue() != 0).collect(Collectors.toList()));
     }
 
     @Override
@@ -103,9 +99,13 @@ public final class PlayerImpl implements Player {
     }
 
     @Override
-    public List<Pair<ProjectileType, Integer>> getInventory() {
-        return Collections
-                .unmodifiableList(inventory.stream().filter(i -> i.getValue() != 0).collect(Collectors.toList()));
+    public void setAllowedAngles(final List<Integer> allowedAngles) {
+        this.allowedAngles = allowedAngles;
+    }
+
+    @Override
+    public void setAlive(final boolean alive) {
+        this.alive = alive;
     }
 
     @Override

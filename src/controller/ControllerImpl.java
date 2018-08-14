@@ -45,11 +45,6 @@ public final class ControllerImpl implements Controller {
     }
 
     @Override
-    public void setView(final View view) {
-        this.view = view;
-    }
-
-    @Override
     public void update(final GameStatus status) {
         switch (status) {
 
@@ -70,8 +65,9 @@ public final class ControllerImpl implements Controller {
             setGameManager(gameManager);
             gameManager.tankDeploy();
             break;
+
         case SET_PROJECTILE_ELEVATION_ANGLE:
-            gameManager.turretAngle();
+            gameManager.setTurrenAngle();
             break;
 
         case SET_COMBO_INVENTORY:
@@ -82,7 +78,8 @@ public final class ControllerImpl implements Controller {
 
         case SET_POWER_AND_ANGLE_OF_SLIDER:
             view.getSceneMainController().setSliders(
-                    gameManager.getModel().getPlayers().get(gameManager.getTurn()).getTank().getProjectileInitialSpeed(),
+                    gameManager.getModel().getPlayers().get(gameManager.getTurn()).getTank()
+                            .getProjectileInitialSpeed(),
                     Math.toDegrees(gameManager.getModel().getPlayers().get(gameManager.getTurn()).getTank()
                             .getElevationAngle()));
             break;
@@ -97,7 +94,6 @@ public final class ControllerImpl implements Controller {
                 players.add(new PlayerImpl(p));
             });
             view.getSceneMainController().sceneVictoryScreen(java.util.Collections.unmodifiableList(players));
-
             break;
 
         case STOP:
@@ -133,4 +129,8 @@ public final class ControllerImpl implements Controller {
         this.gameManager = gameManager;
     }
 
+    @Override
+    public void setView(final View view) {
+        this.view = view;
+    }
 }
