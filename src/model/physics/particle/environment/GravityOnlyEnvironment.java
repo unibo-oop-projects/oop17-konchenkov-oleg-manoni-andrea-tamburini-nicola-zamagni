@@ -29,17 +29,6 @@ public final class GravityOnlyEnvironment implements Environment {
 
     /**
      *
-     * Constructor.
-     *
-     * @param builder
-     *            basic builder
-     */
-    protected GravityOnlyEnvironment(final Builder builder) {
-        this(builder.gA);
-    }
-
-    /**
-     *
      * Returns the gravitational acceleration.
      *
      * @return gravitational acceleration, in metres per second squared
@@ -57,7 +46,7 @@ public final class GravityOnlyEnvironment implements Environment {
      */
     public static class Builder {
 
-        private Vector2D gA;
+        private Vector2D gravitationalAcceleration;
 
         /**
          *
@@ -68,7 +57,7 @@ public final class GravityOnlyEnvironment implements Environment {
          * @return basic builder
          */
         public Builder setGravitationalAcceleration(final Vector2D gravitationalAcceleration) {
-            gA = gravitationalAcceleration;
+            this.gravitationalAcceleration = gravitationalAcceleration;
             return this;
         }
 
@@ -77,10 +66,10 @@ public final class GravityOnlyEnvironment implements Environment {
          * @return environment
          */
         public GravityOnlyEnvironment build() {
-            if (gA == null) {
+            if (gravitationalAcceleration == null) {
                 throw new IllegalStateException();
             }
-            return new GravityOnlyEnvironment(this);
+            return new GravityOnlyEnvironment(gravitationalAcceleration);
         }
 
     }
