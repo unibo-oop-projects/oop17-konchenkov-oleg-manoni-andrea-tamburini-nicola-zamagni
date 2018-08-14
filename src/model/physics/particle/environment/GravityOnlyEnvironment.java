@@ -7,10 +7,12 @@ import org.apache.commons.math3.geometry.euclidean.twod.Vector2D;
  * Represents the environment where the physical phenomenon takes place. In this
  * environment there is an uniform gravitational field.
  *
+ * Instances of this class are guaranteed to be immutable.
+ *
  * @author Nicola Zamagni
  *
  */
-public class GravityOnlyEnvironment implements Environment {
+public final class GravityOnlyEnvironment implements Environment {
 
     private final Vector2D gravitationalAcceleration;
 
@@ -23,30 +25,6 @@ public class GravityOnlyEnvironment implements Environment {
      */
     protected GravityOnlyEnvironment(final Vector2D gravitationalAcceleration) {
         this.gravitationalAcceleration = gravitationalAcceleration;
-    }
-
-    /**
-     *
-     * Constructor.
-     *
-     * @param builder
-     *            basic builder
-     * @throws IllegalArgumentException
-     *             fluid density must be positive
-     */
-    protected GravityOnlyEnvironment(final Builder builder) {
-        this(builder.gA);
-    }
-
-    /**
-     *
-     * Copy Constructor.
-     *
-     * @param gravityOnlyEnvironment
-     *            gravity only environment
-     */
-    public GravityOnlyEnvironment(final GravityOnlyEnvironment gravityOnlyEnvironment) {
-        this(gravityOnlyEnvironment.getGravitationalAcceleration());
     }
 
     /**
@@ -68,7 +46,7 @@ public class GravityOnlyEnvironment implements Environment {
      */
     public static class Builder {
 
-        private Vector2D gA;
+        private Vector2D gravitationalAcceleration;
 
         /**
          *
@@ -79,7 +57,7 @@ public class GravityOnlyEnvironment implements Environment {
          * @return basic builder
          */
         public Builder setGravitationalAcceleration(final Vector2D gravitationalAcceleration) {
-            gA = gravitationalAcceleration;
+            this.gravitationalAcceleration = gravitationalAcceleration;
             return this;
         }
 
@@ -88,10 +66,10 @@ public class GravityOnlyEnvironment implements Environment {
          * @return environment
          */
         public GravityOnlyEnvironment build() {
-            if (gA == null) {
+            if (gravitationalAcceleration == null) {
                 throw new IllegalStateException();
             }
-            return new GravityOnlyEnvironment(this);
+            return new GravityOnlyEnvironment(gravitationalAcceleration);
         }
 
     }
