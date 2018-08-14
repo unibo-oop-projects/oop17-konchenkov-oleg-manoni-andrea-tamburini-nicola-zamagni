@@ -52,18 +52,6 @@ public final class FragmentationParametersImpl implements FragmentationParameter
         }
     }
 
-    /**
-     *
-     * Constructor.
-     *
-     * @param builder
-     *            builder
-     * 
-     */
-    protected FragmentationParametersImpl(final Builder builder) {
-        this(builder.hoe, builder.fdgc, builder.ctmmr, builder.cd, builder.ec);
-    }
-
     @Override
     public double getHeatOfExplosion() {
         return heatOfExplosion;
@@ -104,11 +92,11 @@ public final class FragmentationParametersImpl implements FragmentationParameter
      */
     public static class Builder {
 
-        private double hoe;
-        private double fdgc;
-        private double ctmmr;
-        private double cd;
-        private double ec;
+        private double heatOfExplosion;
+        private double fragmentationDeviceGeometricalConstant;
+        private double chargeToMetalMassRatio;
+        private double chergeDensity;
+        private double explosionCone;
 
         /**
          *
@@ -119,7 +107,7 @@ public final class FragmentationParametersImpl implements FragmentationParameter
          * @return builder
          */
         public Builder setHeatOfExplosion(final double heatOfExplosion) {
-            hoe = heatOfExplosion;
+            this.heatOfExplosion = heatOfExplosion;
             return this;
         }
 
@@ -132,7 +120,7 @@ public final class FragmentationParametersImpl implements FragmentationParameter
          * @return builder
          */
         public Builder setFragmentationDeviceGeometricalConstant(final double fragmentationDeviceGeometricalConstant) {
-            fdgc = fragmentationDeviceGeometricalConstant;
+            this.fragmentationDeviceGeometricalConstant = fragmentationDeviceGeometricalConstant;
             return this;
         }
 
@@ -145,7 +133,7 @@ public final class FragmentationParametersImpl implements FragmentationParameter
          * @return builder
          */
         public Builder setChargeToMetalMassRatio(final double chargeToMetalMassRatio) {
-            ctmmr = chargeToMetalMassRatio;
+            this.chargeToMetalMassRatio = chargeToMetalMassRatio;
             return this;
         }
 
@@ -158,7 +146,7 @@ public final class FragmentationParametersImpl implements FragmentationParameter
          * @return builder
          */
         public Builder setChargeDensity(final double chergeDensity) {
-            cd = chergeDensity;
+            this.chergeDensity = chergeDensity;
             return this;
         }
 
@@ -171,7 +159,7 @@ public final class FragmentationParametersImpl implements FragmentationParameter
          * @return builder
          */
         public Builder setExplosionCone(final double explosionCone) {
-            ec = explosionCone;
+            this.explosionCone = explosionCone;
             return this;
         }
 
@@ -180,7 +168,8 @@ public final class FragmentationParametersImpl implements FragmentationParameter
          * @return FragmentationParameters
          */
         public FragmentationParametersImpl build() {
-            return new FragmentationParametersImpl(this);
+            return new FragmentationParametersImpl(heatOfExplosion, fragmentationDeviceGeometricalConstant,
+                    chargeToMetalMassRatio, chergeDensity, explosionCone);
         }
 
     }

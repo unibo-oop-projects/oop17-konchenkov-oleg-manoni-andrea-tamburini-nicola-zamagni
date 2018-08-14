@@ -7,11 +7,14 @@ import org.apache.commons.math3.geometry.euclidean.twod.Vector2D;
  * Represents the environment where the physical phenomenon takes place. In this
  * environment there is a fluid and an uniform gravitational field.
  *
+ * Instances of this class are guaranteed to be immutable.
+ *
  * @author Nicola Zamagni
  *
  */
-public class QuadraticDragEnvironment extends GravityOnlyEnvironment implements Environment {
+public final class QuadraticDragEnvironment implements Environment {
 
+    private final Vector2D gravitationalAcceleration;
     private final double fluidDensity;
     private final Vector2D fluidVelocity;
 
@@ -30,7 +33,7 @@ public class QuadraticDragEnvironment extends GravityOnlyEnvironment implements 
      */
     protected QuadraticDragEnvironment(final Vector2D gravitationalAcceleration, final double fluidDensity,
             final Vector2D fluidVelocity) throws IllegalArgumentException {
-        super(gravitationalAcceleration);
+        this.gravitationalAcceleration = gravitationalAcceleration;
         this.fluidDensity = fluidDensity;
         this.fluidVelocity = fluidVelocity;
         if (this.fluidDensity <= 0.0) {
@@ -40,27 +43,12 @@ public class QuadraticDragEnvironment extends GravityOnlyEnvironment implements 
 
     /**
      *
-     * Constructor.
+     * Returns the gravitational acceleration.
      *
-     * @param builder
-     *            basic builder
-     * @throws IllegalArgumentException
-     *             fluid density must be positive
+     * @return gravitational acceleration, in metres per second squared
      */
-    protected QuadraticDragEnvironment(final Builder builder) throws IllegalArgumentException {
-        this(builder.gA, builder.fD, builder.fV);
-    }
-
-    /**
-     *
-     * Copy Constructor.
-     *
-     * @param quadraticDragEnvironment
-     *            quadratic drag environment
-     */
-    public QuadraticDragEnvironment(final QuadraticDragEnvironment quadraticDragEnvironment) {
-        this(quadraticDragEnvironment.getGravitationalAcceleration(), quadraticDragEnvironment.getFluidDensity(),
-                quadraticDragEnvironment.getFluidVelocity());
+    public Vector2D getGravitationalAcceleration() {
+        return gravitationalAcceleration;
     }
 
     /**
@@ -92,9 +80,9 @@ public class QuadraticDragEnvironment extends GravityOnlyEnvironment implements 
      */
     public static class Builder {
 
-        private Vector2D gA;
-        private double fD;
-        private Vector2D fV;
+        private Vector2D gravitationalAcceleration;
+        private double fluidDensity;
+        private Vector2D fluidVelocity;
 
         /**
          *
@@ -105,7 +93,7 @@ public class QuadraticDragEnvironment extends GravityOnlyEnvironment implements 
          * @return basic builder
          */
         public Builder setGravitationalAcceleration(final Vector2D gravitationalAcceleration) {
-            gA = gravitationalAcceleration;
+            this.gravitationalAcceleration = gravitationalAcceleration;
             return this;
         }
 
@@ -118,7 +106,7 @@ public class QuadraticDragEnvironment extends GravityOnlyEnvironment implements 
          * @return basic builder
          */
         public Builder setFluidDensity(final double fluidDensity) {
-            fD = fluidDensity;
+            this.fluidDensity = fluidDensity;
             return this;
         }
 
@@ -131,7 +119,7 @@ public class QuadraticDragEnvironment extends GravityOnlyEnvironment implements 
          * @return basic builder
          */
         public Builder setFluidVelocity(final Vector2D fluidVelocity) {
-            fV = fluidVelocity;
+            this.fluidVelocity = fluidVelocity;
             return this;
         }
 
@@ -140,10 +128,10 @@ public class QuadraticDragEnvironment extends GravityOnlyEnvironment implements 
          * @return environment
          */
         public QuadraticDragEnvironment build() {
-            if (gA == null || fV == null) {
+            if (gravitationalAcceleration == null || fluidVelocity == null) {
                 throw new IllegalStateException();
             }
-            return new QuadraticDragEnvironment(this);
+            return new QuadraticDragEnvironment(gravitationalAcceleration, fluidDensity, fluidVelocity);
         }
 
     }
