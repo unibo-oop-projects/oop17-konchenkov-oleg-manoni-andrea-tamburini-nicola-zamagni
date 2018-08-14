@@ -21,29 +21,29 @@
       <Canvas fx:id="canvasGame" height="610.0" layoutX="-6.0" layoutY="50.0" width="1024.0" />
       <Pane fx:id="paneTot" blendMode="SRC_ATOP" layoutY="660.0" maxHeight="108.0" maxWidth="1024.0" minHeight="108.0" minWidth="920.0" prefHeight="108.0" prefWidth="1024.0">
          <children>
-            <Slider fx:id="angleSlider" blockIncrement="1.0" focusTraversable="false" layoutX="14.0" layoutY="22.0" majorTickUnit="30.0" max="180.0" minorTickCount="30" nodeOrientation="RIGHT_TO_LEFT" prefHeight="31.0" prefWidth="413.0" snapToTicks="true" />
-            <Label layoutX="162.0" layoutY="65.0" text="Angle">
+            <Slider fx:id="angleSlider" blockIncrement="1.0" focusTraversable="false" layoutX="14.0" layoutY="3.0" majorTickUnit="30.0" max="180.0" minorTickCount="30" nodeOrientation="RIGHT_TO_LEFT" prefHeight="31.0" prefWidth="413.0" snapToTicks="true" />
+            <Label layoutX="162.0" layoutY="46.0" text="Angle">
                <font>
                   <Font size="15.0" />
                </font>
             </Label>
-            <Label fx:id="lblAngleChange" layoutX="262.0" layoutY="65.0" text="0">
+            <Label fx:id="lblAngleChange" layoutX="262.0" layoutY="46.0" text="0">
                <font>
                   <Font size="15.0" />
                </font>
             </Label>
-            <Slider fx:id="powerSlider" blockIncrement="1.0" focusTraversable="false" layoutX="597.0" layoutY="22.0" majorTickUnit="20.0" minorTickCount="20" prefHeight="31.0" prefWidth="413.0" snapToTicks="true" />
-            <Label layoutX="744.0" layoutY="65.0" text="Power">
+            <Slider fx:id="powerSlider" blockIncrement="1.0" focusTraversable="false" layoutX="597.0" layoutY="3.0" majorTickUnit="20.0" minorTickCount="20" prefHeight="31.0" prefWidth="413.0" snapToTicks="true" />
+            <Label layoutX="744.0" layoutY="46.0" text="Power">
                <font>
                   <Font size="15.0" />
                </font>
             </Label>
-            <Label fx:id="lblPowerChange" layoutX="847.0" layoutY="65.0" text="0">
+            <Label fx:id="lblPowerChange" layoutX="847.0" layoutY="46.0" text="0">
                <font>
                   <Font size="15.0" />
                </font>
             </Label>
-            <Button fx:id="btnShoot" layoutX="456.0" layoutY="21.0" mnemonicParsing="false" prefHeight="62.0" prefWidth="113.0" text="Button">
+            <Button fx:id="btnShoot" layoutX="456.0" layoutY="2.0" mnemonicParsing="false" prefHeight="62.0" prefWidth="113.0" text="Button">
                <effect>
                   <Lighting>
                      <bumpInput>
@@ -55,7 +55,7 @@
                   </Lighting>
                </effect>
             </Button>
-            <ImageView fx:id="shootButton" fitHeight="62.0" fitWidth="113.0" layoutX="456.0" layoutY="21.0" mouseTransparent="true" pickOnBounds="true" preserveRatio="true">
+            <ImageView fx:id="shootButton" fitHeight="62.0" fitWidth="113.0" layoutX="456.0" layoutY="2.0" mouseTransparent="true" pickOnBounds="true" preserveRatio="true">
                <image>
                   <Image url="@../../../scorchalfa/res/buttons/shootoff.png" />
                </image>
