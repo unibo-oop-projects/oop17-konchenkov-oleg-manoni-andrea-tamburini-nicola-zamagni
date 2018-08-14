@@ -1,14 +1,12 @@
 package controller.jsoninput;
 
+import java.io.BufferedReader;
 import java.io.File;
-import java.io.IOException;
-import java.nio.charset.StandardCharsets;
-import java.nio.file.Files;
-import java.nio.file.Paths;
+import java.io.FileInputStream;
+import java.io.InputStreamReader;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
-import java.util.stream.Stream;
 
 import org.json.JSONArray;
 import org.json.JSONException;
@@ -25,7 +23,7 @@ import model.resolution.ResolutionImpl;
  *
  */
 public class ResolutionsJSONImpl implements ResolutionsJSON {
-    private final String fileName = "res" + File.separator + "JSON" + File.separator + "resolution_preset.json";
+    private static final String FILE_NAME = "res" + File.separator + "JSON" + File.separator + "resolution_preset.json";
 
     private final List<Resolution> resolutionList = new ArrayList<>();
     private boolean loadDone;
@@ -40,16 +38,13 @@ public class ResolutionsJSONImpl implements ResolutionsJSON {
     }
 
     @Override
-    public final void load() {
-        final StringBuilder contentBuilder = new StringBuilder();
-        try (Stream<String> stream = Files.lines(Paths.get(fileName), StandardCharsets.UTF_8)) {
-            stream.forEach(s -> contentBuilder.append(s).append("\n"));
-        } catch (final IOException e) {
-            e.printStackTrace();
-        }
+    public final void load() throws Exception {
+        try (BufferedReader r = new BufferedReader(
+                new InputStreamReader(new FileInputStream(ResolutionsJSONImpl.FILE_NAME), "UTF-8"))) {
+            final StringBuilder contentBuilder = new StringBuilder();
+            r.lines().forEach(s -> contentBuilder.append(s).append("\n"));
+            final String str = contentBuilder.toString();
 
-        final String str = contentBuilder.toString();
-        try {
             final JSONObject myjson = new JSONObject(str);
 
             final JSONArray resolutionArray = myjson.getJSONArray("resolutions");

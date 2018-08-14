@@ -1,14 +1,12 @@
 package controller.jsoninput;
 
+import java.io.BufferedReader;
 import java.io.File;
-import java.io.IOException;
-import java.nio.charset.StandardCharsets;
-import java.nio.file.Files;
-import java.nio.file.Paths;
+import java.io.FileInputStream;
+import java.io.InputStreamReader;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
-import java.util.stream.Stream;
 
 import org.apache.commons.math3.geometry.euclidean.twod.Vector2D;
 import org.json.JSONArray;
@@ -29,7 +27,7 @@ import model.battlefield.Location;
  */
 public class LocationJSONImpl implements LocationJSON {
 
-    private final String fileName = "res" + File.separator + "JSON" + File.separator + "location_preset.json";
+    private static final String FILE_NAME = "res" + File.separator + "JSON" + File.separator + "location_preset.json";
     private final List<BattlefieldComponent> locationList = new ArrayList<>();
     private boolean loadDone;
 
@@ -43,65 +41,62 @@ public class LocationJSONImpl implements LocationJSON {
     }
 
     @Override
-    public final void load() {
-        final StringBuilder contentBuilder = new StringBuilder();
-        try (Stream<String> stream = Files.lines(Paths.get(fileName), StandardCharsets.UTF_8)) {
-            stream.forEach(s -> contentBuilder.append(s).append("\n"));
-        } catch (final IOException e) {
-            e.printStackTrace();
-        }
+    public final void load() throws Exception {
 
-        final String str = contentBuilder.toString();
+        try (BufferedReader r = new BufferedReader(
+                new InputStreamReader(new FileInputStream(LocationJSONImpl.FILE_NAME), "UTF-8"))) {
+            final StringBuilder contentBuilder = new StringBuilder();
+            r.lines().forEach(s -> contentBuilder.append(s).append("\n"));
+            final String str = contentBuilder.toString();
 
-        try {
-            final JSONObject myjson = new JSONObject(str);
+                final JSONObject myjson = new JSONObject(str);
 
-            final JSONArray locations = myjson.getJSONArray("locations");
-            final JSONArray fluids = new JSONArray();
+                final JSONArray locations = myjson.getJSONArray("locations");
+                final JSONArray fluids = new JSONArray();
 
-            final int size = locations.length();
+                final int size = locations.length();
 
-            for (int i = 0; i < size; i++) {
-                fluids.put(locations.getJSONObject(i).getJSONArray("fluids"));
-                final JSONArray fluidSearch = fluids.getJSONArray(i);
-                final List<Fluid> fluidList = new ArrayList<>();
-                Color terrainColor = null;
+                for (int i = 0; i < size; i++) {
+                    fluids.put(locations.getJSONObject(i).getJSONArray("fluids"));
+                    final JSONArray fluidSearch = fluids.getJSONArray(i);
+                    final List<Fluid> fluidList = new ArrayList<>();
+                    Color terrainColor = null;
 
-                for (int j = 0; j < fluidSearch.length(); j++) {
-                    switch (fluidSearch.getJSONObject(j).getString("name")) {
-                    case "Air":
-                        terrainColor = Color.FORESTGREEN;
-                        break;
-                    case "Water":
-                        terrainColor = Color.SANDYBROWN;
-                        break;
-                    case "None":
-                        terrainColor = Color.GRAY;
-                        break;
-                    case "CO2":
-                        terrainColor = Color.DARKRED;
-                        break;
-                    default:
-                        break;
+                    for (int j = 0; j < fluidSearch.length(); j++) {
+                        switch (fluidSearch.getJSONObject(j).getString("name")) {
+                        case "Air":
+                            terrainColor = Color.FORESTGREEN;
+                            break;
+                        case "Water":
+                            terrainColor = Color.SANDYBROWN;
+                            break;
+                        case "None":
+                            terrainColor = Color.GRAY;
+                            break;
+                        case "CO2":
+                            terrainColor = Color.DARKRED;
+                            break;
+                        default:
+                            break;
+                        }
+                        fluidList.add(new Fluid(fluidSearch.getJSONObject(j).getString("name"),
+                                fluidSearch.getJSONObject(j).getDouble("density"), terrainColor,
+                                fluidSearch.getJSONObject(j).getDouble("maxFluidSpeed"),
+                                fluidSearch.getJSONObject(j).getInt("maxProjectileInitialSpeed"),
+                                fluidSearch.getJSONObject(j).getString("backgroundImage")));
                     }
-                    fluidList.add(new Fluid(fluidSearch.getJSONObject(j).getString("name"),
-                            fluidSearch.getJSONObject(j).getDouble("density"), terrainColor,
-                            fluidSearch.getJSONObject(j).getDouble("maxFluidSpeed"),
-                            fluidSearch.getJSONObject(j).getInt("maxProjectileInitialSpeed"),
-                            fluidSearch.getJSONObject(j).getString("backgroundImage")));
+                    locationList.add(new Location(locations.getJSONObject(i).getString("name"),
+                            new Vector2D(0, -locations.getJSONObject(i).getDouble("surfaceGravity")),
+                            locations.getJSONObject(i).getInt("battlefieldWidth"),
+                            locations.getJSONObject(i).getInt("battlefieldHeight"),
+                            locations.getJSONObject(i).getInt("battlefieldWaveLength"),
+                            Collections.unmodifiableList(fluidList)));
+
                 }
-                locationList.add(new Location(locations.getJSONObject(i).getString("name"),
-                        new Vector2D(0, -locations.getJSONObject(i).getDouble("surfaceGravity")),
-                        locations.getJSONObject(i).getInt("battlefieldWidth"),
-                        locations.getJSONObject(i).getInt("battlefieldHeight"),
-                        locations.getJSONObject(i).getInt("battlefieldWaveLength"),
-                        Collections.unmodifiableList(fluidList)));
 
+            } catch (final JSONException e) {
+                e.printStackTrace();
             }
-        } catch (final JSONException e) {
-            e.printStackTrace();
+            loadDone = true;
         }
-        loadDone = true;
-    }
-
 }

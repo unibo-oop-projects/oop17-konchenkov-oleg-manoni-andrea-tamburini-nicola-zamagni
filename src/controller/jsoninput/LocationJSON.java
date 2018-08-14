@@ -21,6 +21,7 @@ public interface LocationJSON {
 
     /**
      * Load all the data from the JSON file.
+     * @throws Exception 
      */
-    void load();
+    void load() throws Exception;
 }
