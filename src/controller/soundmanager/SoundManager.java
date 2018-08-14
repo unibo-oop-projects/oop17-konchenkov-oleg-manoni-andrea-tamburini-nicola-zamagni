@@ -7,17 +7,17 @@ import javafx.scene.media.MediaPlayer;
  *
  * Manager of the sound of the game.
  *
- * @author Mano
+ * @author Andrea Manoni
  *
  */
 public class SoundManager {
 
-    private final String themeSongPath = getClass().getResource("/menu_music.mp3").toExternalForm();
-    private final String shootingSoundPath = getClass().getResource("/shoot_sound.mp3.").toExternalForm();
-    private final String reloadingSoundPath = getClass().getResource("/gun_reload.mp3").toExternalForm();
-    private final String explosionSoundPath = getClass().getResource("/explosion.mp3").toExternalForm();
-    private final String fallingRocksSoundPath = getClass().getResource("/falling_rocks.mp3").toExternalForm();
-    private final String gameMusicSoundPath = getClass().getResource("/game_music.mp3").toExternalForm();
+    private final String themeSongPath = SoundManager.class.getResource("/menu_music.mp3").toExternalForm();
+    private final String shootingSoundPath = SoundManager.class.getResource("/shoot_sound.mp3").toExternalForm();
+    private final String reloadingSoundPath = SoundManager.class.getResource("/gun_reload.mp3").toExternalForm();
+    private final String explosionSoundPath = SoundManager.class.getResource("/explosion.mp3").toExternalForm();
+    private final String fallingRocksSoundPath = SoundManager.class.getResource("/falling_rocks.mp3").toExternalForm();
+    private final String gameMusicSoundPath = SoundManager.class.getResource("/game_music.mp3").toExternalForm();
 
     private double musicVolume;
     private double soundVolume;
