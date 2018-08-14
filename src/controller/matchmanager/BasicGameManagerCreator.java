@@ -43,6 +43,7 @@ public final class BasicGameManagerCreator implements GameManagerCreator {
     private static final int SAMPLING = 5;
     private static final int TANK_SCALE_FACTOR = 3;
     private static final int LOCATIONS = 0;
+    private static final int FLUIDS = 0;
 
     private Environment environment;
     private Terrain terrain;
@@ -57,8 +58,8 @@ public final class BasicGameManagerCreator implements GameManagerCreator {
 
         if (gameModeType == GameModeType.DEMO) {
 
-            final Location location = (Location) controller.getLocationsJSON().getLocationList().get(0);
-            final Fluid fluid = (Fluid) location.getChild().get(LOCATIONS);
+            final Location location = (Location) controller.getLocationsJSON().getLocationList().get(LOCATIONS);
+            final Fluid fluid = (Fluid) location.getChild().get(FLUIDS);
             /* environment creation */
             if (Double.compare(fluid.getDensity(), 0.0) == 0) {
                 environment = new GravityOnlyEnvironment.Builder().setGravitationalAcceleration(location.getGravity())
