@@ -218,7 +218,6 @@ public final class TerrainImpl implements Terrain {
                     temp.addAll(consecutivePoints(allFallingPoints, x));
                 } else {
                     temp.addAll(consecutivePoints(allFallingPoints, x));
-                    System.out.println(temp);
                     fall.add(new FallingChunkImpl(temp, gravitationalAcceleration, sampling));
                     temp.clear();
                 }
