@@ -7,11 +7,14 @@ import org.apache.commons.math3.geometry.euclidean.twod.Vector2D;
  * Represents the environment where the physical phenomenon takes place. In this
  * environment there is a fluid and an uniform gravitational field.
  *
+ * Instances of this class are guaranteed to be immutable.
+ *
  * @author Nicola Zamagni
  *
  */
-public class QuadraticDragEnvironment extends GravityOnlyEnvironment implements Environment {
+public final class QuadraticDragEnvironment implements Environment {
 
+    private final Vector2D gravitationalAcceleration;
     private final double fluidDensity;
     private final Vector2D fluidVelocity;
 
@@ -30,7 +33,7 @@ public class QuadraticDragEnvironment extends GravityOnlyEnvironment implements 
      */
     protected QuadraticDragEnvironment(final Vector2D gravitationalAcceleration, final double fluidDensity,
             final Vector2D fluidVelocity) throws IllegalArgumentException {
-        super(gravitationalAcceleration);
+        this.gravitationalAcceleration = gravitationalAcceleration;
         this.fluidDensity = fluidDensity;
         this.fluidVelocity = fluidVelocity;
         if (this.fluidDensity <= 0.0) {
@@ -53,14 +56,12 @@ public class QuadraticDragEnvironment extends GravityOnlyEnvironment implements 
 
     /**
      *
-     * Copy Constructor.
+     * Returns the gravitational acceleration.
      *
-     * @param quadraticDragEnvironment
-     *            quadratic drag environment
+     * @return gravitational acceleration, in metres per second squared
      */
-    public QuadraticDragEnvironment(final QuadraticDragEnvironment quadraticDragEnvironment) {
-        this(quadraticDragEnvironment.getGravitationalAcceleration(), quadraticDragEnvironment.getFluidDensity(),
-                quadraticDragEnvironment.getFluidVelocity());
+    public Vector2D getGravitationalAcceleration() {
+        return gravitationalAcceleration;
     }
 
     /**
