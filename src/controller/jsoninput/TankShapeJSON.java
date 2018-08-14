@@ -1,5 +1,8 @@
 package controller.jsoninput;
 
+import java.io.FileNotFoundException;
+import java.io.IOException;
+import java.io.UnsupportedEncodingException;
 import java.util.List;
 
 import org.apache.commons.math3.geometry.euclidean.twod.Vector2D;
@@ -37,7 +40,13 @@ public interface TankShapeJSON {
 
     /**
      * Load all the data from the JSON file.
-     * @throws Exception 
+     * 
+     * @throws UnsupportedEncodingException
+     *             if the encoding is not supported.
+     * @throws FileNotFoundException
+     *             if the json file is not found.
+     * @throws IOException
+     *             if the json file is not found.
      */
-    void load() throws Exception;
+    void load() throws UnsupportedEncodingException, FileNotFoundException, IOException;
 }

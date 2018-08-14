@@ -1,6 +1,6 @@
 package view.scene;
 
-import java.io.File;
+import java.net.URL;
 import java.util.Collections;
 import java.util.List;
 
@@ -35,6 +35,7 @@ public class VictoryScreenController extends AbstractController {
     private final ObservableList<Player> playersList;
     private Button btnMenu;
     private ImageView menu;
+    private URL imgURL;
     @FXML
     private TableView<Player> tblViewScore;
     @FXML
@@ -79,14 +80,12 @@ public class VictoryScreenController extends AbstractController {
 
         btnMenu.setOnAction(e -> mainController.sceneMenu());
         btnMenu.addEventFilter(MouseEvent.MOUSE_ENTERED, e -> {
-            if (menu != null) {
-                menu.setImage(new Image(File.separator + "victory_back_on.png"));
-            }
+            imgURL = VictoryScreenController.class.getResource("/victory_back_on.png");
+            menu.setImage(new Image(imgURL.toString()));
         });
         btnMenu.addEventFilter(MouseEvent.MOUSE_EXITED, e -> {
-            if (menu != null) {
-                menu.setImage(new Image(File.separator + "victory_back_off.png"));
-            }
+            imgURL = VictoryScreenController.class.getResource("/victory_back_off.png");
+            menu.setImage(new Image(imgURL.toString()));
         });
         mainController.getPrimaryStage().addEventFilter(KeyEvent.KEY_PRESSED, e -> {
             if (e.getCode().equals(KeyCode.ESCAPE)) {
@@ -116,14 +115,14 @@ public class VictoryScreenController extends AbstractController {
     }
 
     private void setImages() {
-        menu.setImage(new Image(File.separator + "victory_back_off.png"));
-
-        ((ImageView) getNodeNested(mainController, "posto1", PANETOT))
-                .setImage(new Image(File.separator + "victory_first.png"));
-        ((ImageView) getNodeNested(mainController, "posto2", PANETOT))
-                .setImage(new Image(File.separator + "victory_second.png"));
-        ((ImageView) getNodeNested(mainController, "posto3", PANETOT))
-                .setImage(new Image(File.separator + "victory_third.png"));
+        imgURL = VictoryScreenController.class.getResource("/victory_back_off.png");
+        menu.setImage(new Image(imgURL.toString()));
+        imgURL = VictoryScreenController.class.getResource("/victory_first.png");
+        ((ImageView) getNodeNested(mainController, "posto1", PANETOT)).setImage(new Image(imgURL.toString()));
+        imgURL = VictoryScreenController.class.getResource("/victory_second.png");
+        ((ImageView) getNodeNested(mainController, "posto2", PANETOT)).setImage(new Image(imgURL.toString()));
+        imgURL = VictoryScreenController.class.getResource("/victory_third.png");
+        ((ImageView) getNodeNested(mainController, "posto3", PANETOT)).setImage(new Image(imgURL.toString()));
     }
 
     /* DIALOG */
@@ -145,21 +144,31 @@ public class VictoryScreenController extends AbstractController {
     }
 
     private void setImagesDialog() {
-        yesButton.setImage(new Image(File.separator + "dialog_yes_off.png"));
-        noButton.setImage(new Image(File.separator + "dialog_no_off.png"));
+        imgURL = VictoryScreenController.class.getResource("/dialog_yes_off.png");
+        yesButton.setImage(new Image(imgURL.toString()));
+        imgURL = VictoryScreenController.class.getResource("/dialog_yes_on.png");
+        noButton.setImage(new Image(imgURL.toString()));
     }
 
     private void setListenerDialog() {
-        btnYes.setOnAction(event -> actionYesDialog());
-        btnNo.setOnAction(event -> actionNoDialog());
-        btnYes.addEventFilter(MouseEvent.MOUSE_ENTERED,
-                event -> yesButton.setImage(new Image(File.separator + "dialog_yes_on.png")));
-        btnYes.addEventFilter(MouseEvent.MOUSE_EXITED,
-                event -> yesButton.setImage(new Image(File.separator + "dialog_yes_off.png")));
-        btnNo.addEventFilter(MouseEvent.MOUSE_ENTERED,
-                event -> noButton.setImage(new Image(File.separator + "dialog_no_on.png")));
-        btnNo.addEventFilter(MouseEvent.MOUSE_EXITED,
-                event -> noButton.setImage(new Image(File.separator + "dialog_no_off.png")));
+        btnYes.setOnAction(e -> actionYesDialog());
+        btnNo.setOnAction(e -> actionNoDialog());
+        btnYes.addEventFilter(MouseEvent.MOUSE_ENTERED, e -> {
+            imgURL = VictoryScreenController.class.getResource("/dialog_yes_on.png");
+            yesButton.setImage(new Image(imgURL.toString()));
+        });
+        btnYes.addEventFilter(MouseEvent.MOUSE_EXITED, e -> {
+            imgURL = VictoryScreenController.class.getResource("/dialog_yes_off.png");
+            yesButton.setImage(new Image(imgURL.toString()));
+        });
+        btnNo.addEventFilter(MouseEvent.MOUSE_ENTERED, e -> {
+            imgURL = VictoryScreenController.class.getResource("/dialog_no_on.png");
+            noButton.setImage(new Image(imgURL.toString()));
+        });
+        btnNo.addEventFilter(MouseEvent.MOUSE_EXITED, e -> {
+            imgURL = VictoryScreenController.class.getResource("/dialog_no_off.png");
+            noButton.setImage(new Image(imgURL.toString()));
+        });
     }
 
     private void initialize() {

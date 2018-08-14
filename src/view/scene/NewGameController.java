@@ -1,6 +1,7 @@
 package view.scene;
 
 import java.io.File;
+import java.net.URL;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
@@ -67,6 +68,7 @@ public class NewGameController extends AbstractController {
     private List<BattlefieldComponent> locationList;
     private final ObservableList<String> comboLocationList = FXCollections.observableArrayList();
     private ObservableList<String> comboFluidList;
+    private URL imgURL;
 
     @FXML
     private ComboBox<ColorType> combo1;
@@ -350,7 +352,8 @@ public class NewGameController extends AbstractController {
     }
 
     private void changeComboFluid(final int locationIndex) {
-        final List<BattlefieldComponent> fluidList = new ArrayList<>(((Location) locationList.get(locationIndex)).getChild());
+        final List<BattlefieldComponent> fluidList = new ArrayList<>(
+                ((Location) locationList.get(locationIndex)).getChild());
         comboFluidList = FXCollections.observableArrayList();
         fluidList.forEach(fluid -> comboFluidList.add(fluid.getName()));
         comboFluid.setItems(comboFluidList);
@@ -358,15 +361,23 @@ public class NewGameController extends AbstractController {
     }
 
     private void setListener() {
-        buttonQuit.addEventFilter(MouseEvent.MOUSE_ENTERED,
-                e -> quitButton.setImage(new Image(File.separator + "newgame_back_on.png")));
-        buttonQuit.addEventFilter(MouseEvent.MOUSE_EXITED,
-                e -> quitButton.setImage(new Image(File.separator + "newgame_back_off.png")));
+        buttonQuit.addEventFilter(MouseEvent.MOUSE_ENTERED, e -> {
+            imgURL = NewGameController.class.getResource("/newgame_back_on.png");
+            quitButton.setImage(new Image(imgURL.toString()));
+        });
+        buttonQuit.addEventFilter(MouseEvent.MOUSE_EXITED, e -> {
+            imgURL = NewGameController.class.getResource("/newgame_back_off.png");
+            quitButton.setImage(new Image(imgURL.toString()));
+        });
         buttonQuit.addEventFilter(MouseEvent.MOUSE_CLICKED, e -> actionBack());
-        buttonStart.addEventFilter(MouseEvent.MOUSE_ENTERED,
-                e -> startButton.setImage(new Image(File.separator + "newgame_start_on.png")));
-        buttonStart.addEventFilter(MouseEvent.MOUSE_EXITED,
-                e -> startButton.setImage(new Image(File.separator + "newgame_start_off.png")));
+        buttonStart.addEventFilter(MouseEvent.MOUSE_ENTERED, e -> {
+            imgURL = NewGameController.class.getResource("/newgame_start_on.png");
+            startButton.setImage(new Image(imgURL.toString()));
+        });
+        buttonStart.addEventFilter(MouseEvent.MOUSE_EXITED, e -> {
+            imgURL = NewGameController.class.getResource("/newgame_start_off.png");
+            startButton.setImage(new Image(imgURL.toString()));
+        });
         buttonStart.addEventFilter(MouseEvent.MOUSE_CLICKED, e -> actionStart());
         recData.addEventFilter(MouseEvent.ANY, e -> {
             checkOk();
@@ -419,17 +430,25 @@ public class NewGameController extends AbstractController {
         // Listener per i bottoni(+) per aggiungere un giocatore
         plusList.forEach(elem -> elem.addEventFilter(MouseEvent.MOUSE_CLICKED,
                 e -> changeVisibilityOn(indexPlus((Button) e.getSource()))));
-        plusList.forEach(elem -> elem.addEventFilter(MouseEvent.MOUSE_ENTERED, e -> plusImageList
-                .get(plusList.indexOf(elem)).setImage(new Image(File.separator + "newgame_plus_on.png"))));
-        plusList.forEach(elem -> elem.addEventFilter(MouseEvent.MOUSE_EXITED, e -> plusImageList
-                .get(plusList.indexOf(elem)).setImage(new Image(File.separator + "newgame_plus_off.png"))));
+        plusList.forEach(elem -> elem.addEventFilter(MouseEvent.MOUSE_ENTERED, e -> {
+            imgURL = NewGameController.class.getResource("/newgame_plus_on.png");
+            plusImageList.get(plusList.indexOf(elem)).setImage(new Image(imgURL.toString()));
+        }));
+        plusList.forEach(elem -> elem.addEventFilter(MouseEvent.MOUSE_EXITED, e -> {
+            imgURL = NewGameController.class.getResource("/newgame_plus_off.png");
+            plusImageList.get(plusList.indexOf(elem)).setImage(new Image(imgURL.toString()));
+        }));
         // Listener per i bottoni(-) per togliere un giocatore
         lessList.forEach(elem -> elem.addEventFilter(MouseEvent.MOUSE_CLICKED,
                 e -> changeVisibilityOff(indexLess((Button) e.getSource()))));
-        lessList.forEach(elem -> elem.addEventFilter(MouseEvent.MOUSE_ENTERED, e -> lessImageList
-                .get(lessList.indexOf(elem)).setImage(new Image(File.separator + "newgame_minus_on.png"))));
-        lessList.forEach(elem -> elem.addEventFilter(MouseEvent.MOUSE_EXITED, e -> lessImageList
-                .get(lessList.indexOf(elem)).setImage(new Image(File.separator + "newgame_minus_off.png"))));
+        lessList.forEach(elem -> elem.addEventFilter(MouseEvent.MOUSE_ENTERED, e -> {
+            imgURL = NewGameController.class.getResource("/newgame_minus_on.png");
+            lessImageList.get(lessList.indexOf(elem)).setImage(new Image(imgURL.toString()));
+        }));
+        lessList.forEach(elem -> elem.addEventFilter(MouseEvent.MOUSE_EXITED, e -> {
+            imgURL = NewGameController.class.getResource("/newgame_minus_off.png");
+            lessImageList.get(lessList.indexOf(elem)).setImage(new Image(imgURL.toString()));
+        }));
 
         textList.forEach(t -> t.setBackground(new Background(new BackgroundFill(Color.BLACK, null, null))));
         textList.forEach(elem -> elem.setOnKeyReleased(e -> checkOk()));
@@ -526,12 +545,18 @@ public class NewGameController extends AbstractController {
     }
 
     private void setImages() {
-        ((ImageView) getNode(mainController, "backgroundImage")).setImage(new Image(File.separator + "background.png"));
-        startButton.setImage(new Image(File.separator + "newgame_start_off.png"));
-        quitButton.setImage(new Image(File.separator + "newgame_back_off.png"));
-        plusImageList.forEach(p -> p.setImage(new Image(File.separator + "newgame_plus_off.png")));
-        lessImageList.forEach(l -> l.setImage(new Image(File.separator + "newgame_minus_off.png")));
-        tickList.forEach(t -> t.setImage(new Image(File.separator + "tick.png")));
+        imgURL = NewGameController.class.getResource("/background.png");
+        ((ImageView) getNode(mainController, "backgroundImage")).setImage(new Image(imgURL.toString()));
+        imgURL = NewGameController.class.getResource("/newgame_start_off.png");
+        startButton.setImage(new Image(imgURL.toString()));
+        imgURL = NewGameController.class.getResource("/newgame_back_off.png");
+        quitButton.setImage(new Image(imgURL.toString()));
+        imgURL = NewGameController.class.getResource("/newgame_plus_off.png");
+        plusImageList.forEach(p -> p.setImage(new Image(imgURL.toString())));
+        imgURL = NewGameController.class.getResource("/newgame_minus_off.png");
+        lessImageList.forEach(l -> l.setImage(new Image(imgURL.toString())));
+        imgURL = NewGameController.class.getResource("/tick.png");
+        tickList.forEach(t -> t.setImage(new Image(imgURL.toString())));
     }
 
     @FXML
@@ -647,16 +672,25 @@ public class NewGameController extends AbstractController {
     }
 
     private void setListenerDialog() {
-        btnYes.setOnAction(event -> actionYesDialog());
-        btnNo.setOnAction(event -> actionNoDialog());
-        btnYes.addEventFilter(MouseEvent.MOUSE_ENTERED,
-                event -> yesButton.setImage(new Image(File.separator + "dialog_yes_on.png")));
-        btnYes.addEventFilter(MouseEvent.MOUSE_EXITED,
-                event -> yesButton.setImage(new Image(File.separator + "dialog_yes_off.png")));
-        btnNo.addEventFilter(MouseEvent.MOUSE_ENTERED,
-                event -> noButton.setImage(new Image(File.separator + "dialog_no_on.png")));
-        btnNo.addEventFilter(MouseEvent.MOUSE_EXITED,
-                event -> noButton.setImage(new Image(File.separator + "dialog_no_off.png")));
+        imgURL = NewGameController.class.getResource("/dialog_no_on.png");
+        btnYes.setOnAction(e -> actionYesDialog());
+        btnNo.setOnAction(e -> actionNoDialog());
+        btnYes.addEventFilter(MouseEvent.MOUSE_ENTERED, e -> {
+            imgURL = NewGameController.class.getResource("/dialog_yes_on.png");
+            yesButton.setImage(new Image(imgURL.toString()));
+        });
+        btnYes.addEventFilter(MouseEvent.MOUSE_EXITED, e -> {
+            imgURL = NewGameController.class.getResource("/dialog_yes_off.png");
+            yesButton.setImage(new Image(imgURL.toString()));
+        });
+        btnNo.addEventFilter(MouseEvent.MOUSE_ENTERED, e -> {
+            imgURL = NewGameController.class.getResource("/dialog_no_on.png");
+            noButton.setImage(new Image(imgURL.toString()));
+        });
+        btnNo.addEventFilter(MouseEvent.MOUSE_EXITED, e -> {
+            imgURL = NewGameController.class.getResource("/dialog_no_off.png");
+            noButton.setImage(new Image(imgURL.toString()));
+        });
     }
 
     private void setDialog() {

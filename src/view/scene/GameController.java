@@ -1,6 +1,6 @@
 package view.scene;
 
-import java.io.File;
+import java.net.URL;
 import java.util.List;
 import java.util.Optional;
 import java.util.stream.Collectors;
@@ -67,6 +67,7 @@ public class GameController extends AbstractController {
     private int angleValue;
     private int powerValue;
     private Controller controller;
+    private URL imgURL;
 
     /* DIALOG */
     @FXML
@@ -305,11 +306,16 @@ public class GameController extends AbstractController {
             changedPowerMouse();
             rectButtons.requestFocus();
         });
+
         btnShoot.addEventFilter(MouseEvent.MOUSE_CLICKED, e -> actionShoot());
-        btnShoot.addEventFilter(MouseEvent.MOUSE_ENTERED,
-                e -> shootButton.setImage(new Image(File.separator + "game_fire_on.png")));
-        btnShoot.addEventFilter(MouseEvent.MOUSE_EXITED,
-                e -> shootButton.setImage(new Image(File.separator + "game_fire_off.png")));
+        btnShoot.addEventFilter(MouseEvent.MOUSE_ENTERED, e -> {
+            imgURL = GameController.class.getResource("/game_fire_on.png");
+            shootButton.setImage(new Image(imgURL.toString()));
+        });
+        btnShoot.addEventFilter(MouseEvent.MOUSE_EXITED, e -> {
+            imgURL = GameController.class.getResource("/game_fire_off.png");
+            shootButton.setImage(new Image(imgURL.toString()));
+        });
         mainController.getPrimaryStage().addEventFilter(KeyEvent.KEY_PRESSED, e -> {
             if (e.getCode().equals(KeyCode.ESCAPE)) {
                 if (!paneDialog.isVisible()) {
@@ -369,7 +375,8 @@ public class GameController extends AbstractController {
     }
 
     private void setImages() {
-        shootButton.setImage(new Image(File.separator + "game_fire_off.png"));
+        imgURL = GameController.class.getResource("/game_fire_off.png");
+        shootButton.setImage(new Image(imgURL.toString()));
     }
 
     /**
@@ -459,10 +466,14 @@ public class GameController extends AbstractController {
     }
 
     private void setImagesDialog() {
-        yesButton.setImage(new Image("/dialog_yes_off.png"));
-        noButton.setImage(new Image("/dialog_no_off.png"));
-        quitButton.setImage(new Image("/dialog_back_off.png"));
-        continueButton.setImage(new Image("/dialog_continue_off.png"));
+        imgURL = GameController.class.getResource("/dialog_yes_off.png");
+        yesButton.setImage(new Image(imgURL.toString()));
+        imgURL = GameController.class.getResource("/dialog_no_off.png");
+        noButton.setImage(new Image(imgURL.toString()));
+        imgURL = GameController.class.getResource("/dialog_back_off.png");
+        quitButton.setImage(new Image(imgURL.toString()));
+        imgURL = GameController.class.getResource("/dialog_continue_off.png");
+        continueButton.setImage(new Image(imgURL.toString()));
     }
 
     private void setListenerDialog() {
@@ -470,16 +481,38 @@ public class GameController extends AbstractController {
         btnNo.addEventFilter(MouseEvent.MOUSE_CLICKED, e -> actionNoDialog());
         btnContinue.addEventFilter(MouseEvent.MOUSE_CLICKED, e -> actionContinueDialog());
         btnQuit.addEventFilter(MouseEvent.MOUSE_CLICKED, e -> actionQuitDialog());
-        btnYes.addEventFilter(MouseEvent.MOUSE_ENTERED, event -> yesButton.setImage(new Image("/dialog_yes_on.png")));
-        btnYes.addEventFilter(MouseEvent.MOUSE_EXITED, event -> yesButton.setImage(new Image("/dialog_yes_off.png")));
-        btnNo.addEventFilter(MouseEvent.MOUSE_ENTERED, event -> noButton.setImage(new Image("/dialog_no_on.png")));
-        btnNo.addEventFilter(MouseEvent.MOUSE_EXITED, event -> noButton.setImage(new Image("/dialog_no_off.png")));
-        btnContinue.addEventFilter(MouseEvent.MOUSE_ENTERED,
-                e -> continueButton.setImage(new Image("/dialog_continue_on.png")));
-        btnContinue.addEventFilter(MouseEvent.MOUSE_EXITED,
-                e -> continueButton.setImage(new Image("/dialog_continue_off.png")));
-        btnQuit.addEventFilter(MouseEvent.MOUSE_ENTERED, e -> quitButton.setImage(new Image("/dialog_back_on.png")));
-        btnQuit.addEventFilter(MouseEvent.MOUSE_EXITED, e -> quitButton.setImage(new Image("/dialog_back_off.png")));
+        btnYes.addEventFilter(MouseEvent.MOUSE_ENTERED, e -> {
+            imgURL = GameController.class.getResource("/dialog_yes_on.png");
+            yesButton.setImage(new Image(imgURL.toString()));
+        });
+        btnYes.addEventFilter(MouseEvent.MOUSE_EXITED, e -> {
+            imgURL = GameController.class.getResource("/dialog_yes_off.png");
+            yesButton.setImage(new Image(imgURL.toString()));
+        });
+        btnNo.addEventFilter(MouseEvent.MOUSE_ENTERED, e -> {
+            imgURL = GameController.class.getResource("/dialog_no_on.png");
+            noButton.setImage(new Image(imgURL.toString()));
+        });
+        btnNo.addEventFilter(MouseEvent.MOUSE_EXITED, e -> {
+            imgURL = GameController.class.getResource("/dialog_no_off.png");
+            noButton.setImage(new Image(imgURL.toString()));
+        });
+        btnContinue.addEventFilter(MouseEvent.MOUSE_ENTERED, e -> {
+            imgURL = GameController.class.getResource("/dialog_continue_on.png");
+            continueButton.setImage(new Image(imgURL.toString()));
+        });
+        btnContinue.addEventFilter(MouseEvent.MOUSE_EXITED, e -> {
+            imgURL = GameController.class.getResource("/dialog_continue_off.png");
+            continueButton.setImage(new Image(imgURL.toString()));
+        });
+        btnQuit.addEventFilter(MouseEvent.MOUSE_ENTERED, e -> {
+            imgURL = GameController.class.getResource("/dialog_back_on.png");
+            quitButton.setImage(new Image(imgURL.toString()));
+        });
+        btnQuit.addEventFilter(MouseEvent.MOUSE_EXITED, e -> {
+            imgURL = GameController.class.getResource("/dialog_back_off.png");
+            quitButton.setImage(new Image(imgURL.toString()));
+        });
         btnYes.setVisible(false);
         btnNo.setVisible(false);
         yesButton.setVisible(false);

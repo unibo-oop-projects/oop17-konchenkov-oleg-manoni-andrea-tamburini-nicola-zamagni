@@ -1,6 +1,6 @@
 package view.scene;
 
-import java.io.File;
+import java.net.URL;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -35,6 +35,7 @@ public class MenuController extends AbstractController {
     private SceneMainController mainController;
     private final ObservableList<String> resList = FXCollections.observableArrayList();
     private final List<Node> visibleList = new ArrayList<>();
+    private URL imgURL;
 
     private Image quiton;
 
@@ -187,25 +188,37 @@ public class MenuController extends AbstractController {
     }
 
     private void setImages() {
-
-        newgameon = new Image("/menu_newgame_on.png");
-        newgameoff = new Image("/menu_newgame_off.png");
-        optionoff = new Image("/menu_options_off.png");
-        optionon = new Image("/menu_options_on.png");
-        quiton = new Image("/menu_quit_on.png");
-        quitoff = new Image("/menu_quit_off.png");
-        demoon = new Image("/menu_demo_on.png");
-        demooff = new Image("/menu_demo_off.png");
-        saveoptionon = new Image("/menu_options_apply_on.png");
-        saveoptionoff = new Image("/menu_options_apply_off.png");
-        quitoptionon = new Image("/menu_options_back_on.png");
-        quitoptionoff = new Image("/menu_options_back_off.png");
+        imgURL = MenuController.class.getResource("/menu_newgame_on.png");
+        newgameon = new Image(imgURL.toString());
+        imgURL = MenuController.class.getResource("/menu_newgame_off.png");
+        newgameoff = new Image(imgURL.toString());
+        imgURL = MenuController.class.getResource("/menu_options_off.png");
+        optionoff = new Image(imgURL.toString());
+        imgURL = MenuController.class.getResource("/menu_options_on.png");
+        optionon = new Image(imgURL.toString());
+        imgURL = MenuController.class.getResource("/menu_quit_on.png");
+        quiton = new Image(imgURL.toString());
+        imgURL = MenuController.class.getResource("/menu_quit_off.png");
+        quitoff = new Image(imgURL.toString());
+        imgURL = MenuController.class.getResource("/menu_demo_on.png");
+        demoon = new Image(imgURL.toString());
+        imgURL = MenuController.class.getResource("/menu_demo_off.png");
+        demooff = new Image(imgURL.toString());
+        imgURL = MenuController.class.getResource("/menu_options_apply_on.png");
+        saveoptionon = new Image(imgURL.toString());
+        imgURL = MenuController.class.getResource("/menu_options_apply_off.png");
+        saveoptionoff = new Image(imgURL.toString());
+        imgURL = MenuController.class.getResource("/menu_options_back_on.png");
+        quitoptionon = new Image(imgURL.toString());
+        imgURL = MenuController.class.getResource("/menu_options_back_off.png");
+        quitoptionoff = new Image(imgURL.toString());
 
         newGameButton.setImage(newgameoff);
         optionButton.setImage(optionoff);
         quitButton.setImage(quitoff);
         demoButton.setImage(demooff);
-        backgroundImage.setImage(new Image(File.separator + "background.png"));
+        imgURL = MenuController.class.getResource("/background.png");
+        backgroundImage.setImage(new Image(imgURL.toString()));
         saveOptionButton.setImage(saveoptionoff);
         quitOptionButton.setImage(quitoptionoff);
     }
@@ -286,6 +299,7 @@ public class MenuController extends AbstractController {
     @FXML
     private void actionOption() {
         mainController.getResolutionList().stream().forEach(r -> resList.add(r.getName()));
+        resList.subList(0, resList.size() / 2).clear();
         visibleList.forEach(elem -> elem.setVisible(true));
         newGame.setDisable(true);
         options.setDisable(true);
@@ -349,21 +363,31 @@ public class MenuController extends AbstractController {
     }
 
     private void setImagesDialog() {
-        yesButton.setImage(new Image(File.separator + "dialog_yes_off.png"));
-        noButton.setImage(new Image(File.separator + "dialog_no_off.png"));
+        imgURL = MenuController.class.getResource("/dialog_yes_off.png");
+        yesButton.setImage(new Image(imgURL.toString()));
+        imgURL = MenuController.class.getResource("/dialog_no_off.png");
+        noButton.setImage(new Image(imgURL.toString()));
     }
 
     private void setListenerDialog() {
         btnYes.setOnAction(event -> actionYesDialog());
         btnNo.setOnAction(event -> actionNoDialog());
-        btnYes.addEventFilter(MouseEvent.MOUSE_ENTERED,
-                event -> yesButton.setImage(new Image(File.separator + "dialog_yes_on.png")));
-        btnYes.addEventFilter(MouseEvent.MOUSE_EXITED,
-                event -> yesButton.setImage(new Image(File.separator + "dialog_yes_off.png")));
-        btnNo.addEventFilter(MouseEvent.MOUSE_ENTERED,
-                event -> noButton.setImage(new Image(File.separator + "dialog_no_on.png")));
-        btnNo.addEventFilter(MouseEvent.MOUSE_EXITED,
-                event -> noButton.setImage(new Image(File.separator + "dialog_no_off.png")));
+        btnYes.addEventFilter(MouseEvent.MOUSE_ENTERED, e -> {
+            imgURL = MenuController.class.getResource("/dialog_yes_on.png");
+            yesButton.setImage(new Image(imgURL.toString()));
+        });
+        btnYes.addEventFilter(MouseEvent.MOUSE_EXITED, e -> {
+            imgURL = MenuController.class.getResource("/dialog_yes_off.png");
+            yesButton.setImage(new Image(imgURL.toString()));
+        });
+        btnNo.addEventFilter(MouseEvent.MOUSE_ENTERED, e -> {
+            imgURL = MenuController.class.getResource("/dialog_no_on.png");
+            noButton.setImage(new Image(imgURL.toString()));
+        });
+        btnNo.addEventFilter(MouseEvent.MOUSE_EXITED, e -> {
+            imgURL = MenuController.class.getResource("/dialog_no_off.png");
+            noButton.setImage(new Image(imgURL.toString()));
+        });
     }
 
     private void setDialog() {
