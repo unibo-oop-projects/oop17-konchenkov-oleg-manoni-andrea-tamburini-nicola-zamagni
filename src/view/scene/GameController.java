@@ -416,7 +416,6 @@ public class GameController extends AbstractController {
                 lblProjectileNumber.setText(projectile.get().getValue().equals(MAX_VALUE) ? "\u221E"
                         : projectile.get().getValue().toString());
             }
-            System.out.println(projectile.get().getValue().toString());
             mainController.getSoundReload().play();
         });
     }
