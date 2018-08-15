@@ -152,6 +152,8 @@ public final class TurnManagerImpl implements TurnManager {
                 if (!model.getPlayers().get(gameManager.getTurn()).getTank().getPosition().equals(tank.getPosition())) {
                     specialProjectile = true;
                     model.getPlayers().get(gameManager.getTurn()).getScoreManager().setKill(1);
+                } else {
+                    model.getPlayers().get(gameManager.getTurn()).getScoreManager().setKill(-1);
                 }
             }
         });

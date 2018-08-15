@@ -81,10 +81,14 @@ public final class ControllerImpl implements Controller {
                     gameManager.getModel().getPlayers().get(gameManager.getTurn()).getLastShotProjectile());
             break;
 
-        case SET_POWER_AND_ANGLE_OF_SLIDER:
-            view.getSceneMainController().setSliders(
+        case SET_POWER_OF_SLIDER:
+            view.getSceneMainController().setSliderPower(
                     gameManager.getModel().getPlayers().get(gameManager.getTurn()).getTank()
-                            .getProjectileInitialSpeed(),
+                            .getProjectileInitialSpeed());
+            break;
+            
+        case SET_ANGLE_OF_SLIDER:
+            view.getSceneMainController().setSliderAngle(
                     Math.toDegrees(gameManager.getModel().getPlayers().get(gameManager.getTurn()).getTank()
                             .getElevationAngle()));
             break;

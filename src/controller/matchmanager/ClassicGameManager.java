@@ -82,7 +82,8 @@ public final class ClassicGameManager implements GameManager {
                 view.getSceneMainController().enableGameNodes();
             }
         } else {
-            controller.update(GameStatus.SET_POWER_AND_ANGLE_OF_SLIDER);
+            controller.update(GameStatus.SET_POWER_OF_SLIDER);
+            controller.update(GameStatus.SET_ANGLE_OF_SLIDER);
         }
     }
 
@@ -109,7 +110,8 @@ public final class ClassicGameManager implements GameManager {
                         nextTurn();
                     });
                     controller.update(GameStatus.SET_COMBO_INVENTORY);
-                    controller.update(GameStatus.SET_POWER_AND_ANGLE_OF_SLIDER);
+                    controller.update(GameStatus.SET_POWER_OF_SLIDER);
+                    controller.update(GameStatus.SET_ANGLE_OF_SLIDER);
                     view.getSceneMainController().enableGameNodes();
                     stop();
                 }
@@ -127,7 +129,8 @@ public final class ClassicGameManager implements GameManager {
                     Math.toRadians(view.getSceneMainController().getGameController().getAngleValue()));
             renderTerrainTanks();
         } else {
-            controller.update(GameStatus.SET_POWER_AND_ANGLE_OF_SLIDER);
+            controller.update(GameStatus.SET_POWER_OF_SLIDER);
+            controller.update(GameStatus.SET_ANGLE_OF_SLIDER);
         }
 
     }
@@ -152,7 +155,8 @@ public final class ClassicGameManager implements GameManager {
         } else {
             nextTurn();
             controller.update(GameStatus.SET_COMBO_INVENTORY);
-            controller.update(GameStatus.SET_POWER_AND_ANGLE_OF_SLIDER);
+            controller.update(GameStatus.SET_POWER_OF_SLIDER);
+            controller.update(GameStatus.SET_ANGLE_OF_SLIDER);
             view.getSceneMainController().setNameTurn(model.getPlayers().get(turn).getName(),
                     new ColorAdapter(model.getPlayers().get(turn).getTank().getColor()).getFxColor());
         }
