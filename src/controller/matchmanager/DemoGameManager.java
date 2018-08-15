@@ -67,15 +67,15 @@ public final class DemoGameManager implements GameManager {
             getTank().setProjectileInitialSpeed(view.getSceneMainController().getGameController().getPowerValue());
             /* Creating a new projectile from user inputs parameters */
             model.addProjectile(createNewProjectile());
-            model.getPlayers().get(turn).removeProjectile(view.getSceneMainController().getInventoryValue(),
-                    GameModeType.DEMO);
             turnManager.start();
             controller.update(GameStatus.SET_COMBO_INVENTORY);
-            controller.update(GameStatus.SET_POWER_AND_ANGLE_OF_SLIDER);
+            controller.update(GameStatus.SET_POWER_OF_SLIDER);
+            controller.update(GameStatus.SET_ANGLE_OF_SLIDER);
         } else {
             view.getSceneMainController().enableGameNodes();
         }
-        controller.update(GameStatus.SET_POWER_AND_ANGLE_OF_SLIDER);
+        controller.update(GameStatus.SET_POWER_OF_SLIDER);
+        controller.update(GameStatus.SET_ANGLE_OF_SLIDER);
     }
 
     @Override
@@ -100,7 +100,8 @@ public final class DemoGameManager implements GameManager {
                             .get(new Random().nextInt(model.getPlayers().get(0).getAllowedAngles().size()))));
                     getTank().setProjectileInitialSpeed(new Random().nextInt(INITIAL_POWER));
                     controller.update(GameStatus.SET_COMBO_INVENTORY);
-                    controller.update(GameStatus.SET_POWER_AND_ANGLE_OF_SLIDER);
+                    controller.update(GameStatus.SET_POWER_OF_SLIDER);
+                    controller.update(GameStatus.SET_ANGLE_OF_SLIDER);
                     view.getSceneMainController().enableGameNodes();
                     stop();
                 }
@@ -119,7 +120,8 @@ public final class DemoGameManager implements GameManager {
                     Math.toRadians(view.getSceneMainController().getGameController().getAngleValue()));
             renderTerrainTanks();
         } else {
-            controller.update(GameStatus.SET_POWER_AND_ANGLE_OF_SLIDER);
+            controller.update(GameStatus.SET_POWER_OF_SLIDER);
+            controller.update(GameStatus.SET_ANGLE_OF_SLIDER);
         }
 
     }

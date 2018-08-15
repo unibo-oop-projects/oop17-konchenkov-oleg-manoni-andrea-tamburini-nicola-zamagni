@@ -33,10 +33,14 @@ public enum GameStatus {
     SET_COMBO_INVENTORY,
 
     /**
-     * set power and angle of the sliders whit data from the previous shoot of the
-     * current player.
+     * sets power of the slider.
      */
-    SET_POWER_AND_ANGLE_OF_SLIDER,
+    SET_POWER_OF_SLIDER,
+    
+    /**
+     *sets angle of the slider.
+     */
+    SET_ANGLE_OF_SLIDER,
 
     /**
      * set current turret angle.

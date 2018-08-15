@@ -131,7 +131,8 @@ public final class BasicGameManagerCreator implements GameManagerCreator {
                             .setScaleFactor(TANK_SCALE_FACTOR)
                             .setPosition(tankSpawnPosition(slots.get(i), slots.size(),
                                     view.getSceneMainController().getLocation()))
-                            .setGravitationalAcceleration(view.getSceneMainController().getLocation().getGravity()).build(),
+                            .setGravitationalAcceleration(view.getSceneMainController().getLocation().getGravity())
+                            .build(),
                     createInventory(gameModeType), new ScoreManagerImpl())).collect(Collectors.toList());
             players.forEach(p -> p.getTank().setElevationAngle(Math.PI / 2.0));
             /* model creation */
@@ -188,17 +189,17 @@ public final class BasicGameManagerCreator implements GameManagerCreator {
             inventory.add(new Pair<>(ProjectileType.BOUNCY, 0));
             inventory.add(new Pair<>(ProjectileType.FRAG, 0));
             inventory.add(new Pair<>(ProjectileType.CLUSTER_EXPLOSIVE, 0));
-            inventory.add(new Pair<>(ProjectileType.CLUSTER_CLUSTER_BOUNCY, 0));
-            inventory.add(new Pair<>(ProjectileType.CLUSTER_CLUSTER_EXPLOSIVE, 0));
             inventory.add(new Pair<>(ProjectileType.CLUSTER_BOUNCY, 0));
+            inventory.add(new Pair<>(ProjectileType.CLUSTER_CLUSTER_BOUNCY, 0));
+            inventory.add(new Pair<>(ProjectileType.CLUSTER_CLUSTER_EXPLOSIVE, 0));            
         } else {
             inventory.add(new Pair<>(ProjectileType.EXPLOSIVE, Integer.MAX_VALUE));
             inventory.add(new Pair<>(ProjectileType.BOUNCY, Integer.MAX_VALUE));
             inventory.add(new Pair<>(ProjectileType.FRAG, Integer.MAX_VALUE));
             inventory.add(new Pair<>(ProjectileType.CLUSTER_EXPLOSIVE, Integer.MAX_VALUE));
+            inventory.add(new Pair<>(ProjectileType.CLUSTER_BOUNCY, Integer.MAX_VALUE));
             inventory.add(new Pair<>(ProjectileType.CLUSTER_CLUSTER_BOUNCY, Integer.MAX_VALUE));
             inventory.add(new Pair<>(ProjectileType.CLUSTER_CLUSTER_EXPLOSIVE, Integer.MAX_VALUE));
-            inventory.add(new Pair<>(ProjectileType.CLUSTER_BOUNCY, Integer.MAX_VALUE));
         }
         return inventory;
     }
