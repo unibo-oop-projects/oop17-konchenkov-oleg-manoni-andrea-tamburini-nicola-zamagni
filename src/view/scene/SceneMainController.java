@@ -26,7 +26,6 @@ import javafx.scene.paint.Color;
 import javafx.scene.shape.Rectangle;
 import javafx.stage.Screen;
 import javafx.stage.Stage;
-import javafx.util.Duration;
 import javafx.util.Pair;
 import model.battlefield.BattlefieldComponent;
 import model.battlefield.Fluid;
@@ -88,8 +87,14 @@ public class SceneMainController extends Application {
         soundManager.setVolumeSound(STARTING_VOLUME);
         themeSong = soundManager.getMusicTheme();
         themeSongGame = soundManager.getMusicGame();
-        themeSong.setOnEndOfMedia(() -> themeSong.seek(Duration.ZERO));
-        themeSongGame.setOnEndOfMedia(() -> themeSongGame.seek(Duration.ZERO));
+        themeSong.setOnEndOfMedia(() -> {
+            themeSong = soundManager.getMusicTheme();
+            themeSong.play();
+        });
+        themeSongGame.setOnEndOfMedia(() -> {
+            themeSongGame = soundManager.getMusicGame();
+            themeSongGame.play();
+        });
         themeSong.setVolume(soundManager.getMusicVolume());
         themeSongGame.setVolume(soundManager.getMusicVolume());
         sceneOn = "Menu.fxml";
@@ -508,15 +513,16 @@ public class SceneMainController extends Application {
         gameController.setSliderAngle(lastAngle);
 
     }
-    /**
-    *
-    * @param lastShootPower
-    *            last shoot power
-    */
-   public void setSliderPower(final double lastShootPower) {
-       gameController.setSliderPower(lastShootPower);
 
-   }
+    /**
+     *
+     * @param lastShootPower
+     *            last shoot power
+     */
+    public void setSliderPower(final double lastShootPower) {
+        gameController.setSliderPower(lastShootPower);
+
+    }
 
     /**
      * Enable certain Nodes.
