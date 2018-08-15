@@ -8,7 +8,6 @@ import model.collidable.Collidable;
 import model.collidable.tank.color.TankColor;
 import model.collidable.tank.shape.TankShape;
 import model.physics.collider.Polycollider2D;
-import model.physics.particle.environment.Environment;
 
 /**
  *
@@ -199,11 +198,12 @@ public interface Tank extends Collidable {
 
     /**
      *
-     * Returns the environment where the physical phenomenon takes place.
+     * Returns the gravitational acceleration where the physical phenomenon takes
+     * place.
      *
-     * @return environment
+     * @return gravitational acceleration
      */
-    Environment getEnvironment();
+    Vector2D getGravitationalAcceleration();
 
     /**
      *

@@ -84,7 +84,7 @@ public final class BasicGameManagerCreator implements GameManagerCreator {
                                     controller.getTankShapeJSON().getExplosionRadius()))
                             .setScaleFactor(TANK_SCALE_FACTOR)
                             .setPosition(tankSpawnPosition(new Random().nextInt(DEMO_SLOTS), DEMO_SLOTS, location))
-                            .setEnvironment(environment).build(),
+                            .setGravitationalAcceleration(location.getGravity()).build(),
                     createInventory(gameModeType), new ScoreManagerImpl()));
             players.get(0).getTank().setElevationAngle(Math.PI / 2.0);
             /* model creation */
@@ -131,7 +131,7 @@ public final class BasicGameManagerCreator implements GameManagerCreator {
                             .setScaleFactor(TANK_SCALE_FACTOR)
                             .setPosition(tankSpawnPosition(slots.get(i), slots.size(),
                                     view.getSceneMainController().getLocation()))
-                            .setEnvironment(environment).build(),
+                            .setGravitationalAcceleration(view.getSceneMainController().getLocation().getGravity()).build(),
                     createInventory(gameModeType), new ScoreManagerImpl())).collect(Collectors.toList());
             players.forEach(p -> p.getTank().setElevationAngle(Math.PI / 2.0));
             /* model creation */
