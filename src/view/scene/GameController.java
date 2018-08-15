@@ -227,17 +227,24 @@ public class GameController extends AbstractController {
     }
 
     /**
-     * Set the sliders with the values in input.
+     * Set the slider angle with the values in input.
      *
-     * @param lastShootPower
-     *            lstShootPower
      * @param lastAngle
      *            lastAngle
      */
-    public void setSliders(final double lastShootPower, final double lastAngle) {
+    public void setSliderAngle(final double lastAngle) {
         angleValue = (int) Math.round(lastAngle);
-        powerValue = (int) Math.round(lastShootPower);
         balanceLabelAngle();
+    }
+
+    /**
+     * Set the slider power with the values in input.
+     *
+     * @param lastShootPower
+     *            lstShootPower
+     */
+    public void setSliderPower(final double lastShootPower) {
+        powerValue = (int) Math.round(lastShootPower);
         balanceLabelPower();
     }
 
@@ -409,6 +416,7 @@ public class GameController extends AbstractController {
                 lblProjectileNumber.setText(projectile.get().getValue().equals(MAX_VALUE) ? "\u221E"
                         : projectile.get().getValue().toString());
             }
+            System.out.println(projectile.get().getValue().toString());
             mainController.getSoundReload().play();
         });
     }

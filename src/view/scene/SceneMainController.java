@@ -501,15 +501,22 @@ public class SceneMainController extends Application {
 
     /**
      *
-     * @param lastShootPower
-     *            last shoot power
      * @param lastAngle
      *            last angle
      */
-    public void setSliders(final double lastShootPower, final double lastAngle) {
-        gameController.setSliders(lastShootPower, lastAngle);
+    public void setSliderAngle(final double lastAngle) {
+        gameController.setSliderAngle(lastAngle);
 
     }
+    /**
+    *
+    * @param lastShootPower
+    *            last shoot power
+    */
+   public void setSliderPower(final double lastShootPower) {
+       gameController.setSliderPower(lastShootPower);
+
+   }
 
     /**
      * Enable certain Nodes.
