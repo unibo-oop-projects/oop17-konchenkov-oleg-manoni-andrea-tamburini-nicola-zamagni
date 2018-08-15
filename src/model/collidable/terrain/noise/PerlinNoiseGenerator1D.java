@@ -1,15 +1,17 @@
 /**
  * 
  */
-package model.collidable.terrain;
+package model.collidable.terrain.noise;
 
 import java.util.Random;
 
 /**
+ * Perlin Noise generator.
+ * 
  * @author Nicola Tamburini
  *
  */
-public final class Perlin1DImpl implements Perlin1D {
+public final class PerlinNoiseGenerator1D implements NoiseGenerator1D {
 
     private static final double EPSILON = 10.0 * Double.MIN_VALUE;
     private final Random generator;
@@ -28,9 +30,16 @@ public final class Perlin1DImpl implements Perlin1D {
      *            amplitude
      * @param waveLength
      *            wave length
+     * @throws IllegalArgumentException
+     *             {@code waveLenght} must be positive
      */
-    public Perlin1DImpl(final long seed, final double amplitude, final double waveLength) {
+    public PerlinNoiseGenerator1D(final long seed, final double amplitude, final double waveLength)
+            throws IllegalArgumentException {
         super();
+        if (waveLength < 0) {
+            throw new IllegalArgumentException();
+        }
+
         generator = new Random(seed);
         a = generator.nextDouble();
         b = generator.nextDouble();

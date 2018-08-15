@@ -11,6 +11,8 @@ import java.util.stream.IntStream;
 
 import org.apache.commons.math3.geometry.euclidean.twod.Vector2D;
 
+import model.collidable.terrain.noise.NoiseGenerator1D;
+import model.collidable.terrain.noise.PerlinNoiseGenerator1D;
 import model.explosion.Explosion;
 import model.physics.collider.Polycollider2D;
 import model.physics.collider.Polycollider2DImpl;
@@ -95,7 +97,7 @@ public final class TerrainImpl implements Terrain {
     }
 
     private void generateTerrain() {
-        final Perlin1D perlin = new Perlin1DImpl(seed, height, waveLength);
+        final NoiseGenerator1D perlin = new PerlinNoiseGenerator1D(seed, height, waveLength);
 
         surface = IntStream.rangeClosed(0, width).filter(i -> predicate.test(i) || i == width)
                 .mapToObj(i -> new Vector2D(i, dtoi(perlin.noise(i)))).collect(Collectors.toList());

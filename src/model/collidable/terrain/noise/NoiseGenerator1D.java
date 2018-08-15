@@ -1,12 +1,12 @@
-package model.collidable.terrain;
+package model.collidable.terrain.noise;
 
 /**
- * Perlin noise 1D.
+ * noise generator.
  * 
  * @author Nicola Tamburini
  *
  */
-public interface Perlin1D {
+public interface NoiseGenerator1D {
 
     /**
      *
