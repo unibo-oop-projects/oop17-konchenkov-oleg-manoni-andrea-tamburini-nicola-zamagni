@@ -273,7 +273,6 @@ public class MenuController extends AbstractController {
             openDialog();
             e.consume();
         });
-
     }
 
     @FXML
@@ -341,7 +340,7 @@ public class MenuController extends AbstractController {
 
     @FXML
     private void actionQuit() {
-        mainController.closePrimaryStage();
+        openDialog();
     }
 
     /* DIALOG */

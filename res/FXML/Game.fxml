@@ -76,7 +76,7 @@
                   <Font size="14.0" />
                </font>
             </Label>
-            <Label fx:id="lblProjectileNumber" layoutX="715.0" layoutY="6.0" prefHeight="40.0" prefWidth="95.0" textFill="WHITE">
+            <Label fx:id="lblProjectileNumber" layoutX="715.0" layoutY="6.0" prefHeight="40.0" prefWidth="163.0" textFill="WHITE">
                <font>
                   <Font size="20.0" />
                </font>

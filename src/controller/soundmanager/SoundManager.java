@@ -7,7 +7,7 @@ import javafx.scene.media.MediaPlayer;
  *
  * Manager of the sound of the game.
  *
- * @author Mano
+ * @author Andrea Manoni
  *
  */
 public class SoundManager {

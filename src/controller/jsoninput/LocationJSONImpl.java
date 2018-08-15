@@ -48,14 +48,15 @@ public class LocationJSONImpl implements LocationJSON {
 
         String line;
         try {
-            while ((line = br.readLine()) != null) { // while loop begins here
+            line = br.readLine();
+            while (line != null) {
                 contentBuilder.append(line);
+                line = br.readLine();
             }
         } catch (final IOException e1) {
 
             e1.printStackTrace();
         }
-
         final String str = contentBuilder.toString();
         try {
             final JSONObject myjson = new JSONObject(str);

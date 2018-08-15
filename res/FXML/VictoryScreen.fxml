@@ -30,8 +30,8 @@
                   <TableColumn fx:id="scoreColumn" editable="false" maxWidth="192.0" prefWidth="150.0" resizable="false" text="Score" />
                </columns>
             </TableView>
-            <Button fx:id="btnMenu" layoutX="880.0" layoutY="646.0" mnemonicParsing="false" prefHeight="46.0" prefWidth="121.0" text="Menu" />
-            <ImageView fx:id="Menu" fitHeight="54.0" fitWidth="121.0" layoutX="880.0" layoutY="646.0" mouseTransparent="true" pickOnBounds="true" preserveRatio="true">
+            <Button fx:id="btnMenu" layoutX="880.0" layoutY="630.0" mnemonicParsing="false" prefHeight="46.0" prefWidth="121.0" text="Menu" />
+            <ImageView fx:id="Menu" fitHeight="54.0" fitWidth="121.0" layoutX="880.0" layoutY="630.0" mouseTransparent="true" pickOnBounds="true" preserveRatio="true">
                <image>
                   <Image url="@../../../scorchalfa/res/buttons/victoryMenuoff.png" />
                </image>
