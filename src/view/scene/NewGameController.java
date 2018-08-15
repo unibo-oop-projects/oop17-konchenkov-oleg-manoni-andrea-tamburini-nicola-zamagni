@@ -1,6 +1,5 @@
 package view.scene;
 
-import java.io.File;
 import java.net.URL;
 import java.util.ArrayList;
 import java.util.Collections;
@@ -667,8 +666,10 @@ public class NewGameController extends AbstractController {
     }
 
     private void setImagesDialog() {
-        yesButton.setImage(new Image(File.separator + "dialog_yes_off.png"));
-        noButton.setImage(new Image(File.separator + "dialog_no_off.png"));
+        imgURL = NewGameController.class.getResource("/dialog_yes_off.png");
+        yesButton.setImage(new Image(imgURL.toString()));
+        imgURL = NewGameController.class.getResource("/dialog_no_off.png");
+        noButton.setImage(new Image(imgURL.toString()));
     }
 
     private void setListenerDialog() {
