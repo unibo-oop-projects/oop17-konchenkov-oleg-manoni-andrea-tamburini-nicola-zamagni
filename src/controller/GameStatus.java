@@ -36,9 +36,9 @@ public enum GameStatus {
      * sets power of the slider.
      */
     SET_POWER_OF_SLIDER,
-    
+
     /**
-     *sets angle of the slider.
+     * sets angle of the slider.
      */
     SET_ANGLE_OF_SLIDER,
 

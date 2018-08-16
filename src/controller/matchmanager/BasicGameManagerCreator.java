@@ -191,7 +191,7 @@ public final class BasicGameManagerCreator implements GameManagerCreator {
             inventory.add(new Pair<>(ProjectileType.CLUSTER_EXPLOSIVE, 0));
             inventory.add(new Pair<>(ProjectileType.CLUSTER_BOUNCY, 0));
             inventory.add(new Pair<>(ProjectileType.CLUSTER_CLUSTER_BOUNCY, 0));
-            inventory.add(new Pair<>(ProjectileType.CLUSTER_CLUSTER_EXPLOSIVE, 0));            
+            inventory.add(new Pair<>(ProjectileType.CLUSTER_CLUSTER_EXPLOSIVE, 0));
         } else {
             inventory.add(new Pair<>(ProjectileType.EXPLOSIVE, Integer.MAX_VALUE));
             inventory.add(new Pair<>(ProjectileType.BOUNCY, Integer.MAX_VALUE));
