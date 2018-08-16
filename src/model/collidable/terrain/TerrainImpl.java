@@ -295,7 +295,7 @@ public final class TerrainImpl implements Terrain {
         private int width;
         private int waveLength;
         private Vector2D gravitationalAcceleration;
-        private Optional<Integer> sampling;
+        private Optional<Integer> sampling = Optional.empty();
 
         /**
          * @param seed
@@ -370,7 +370,7 @@ public final class TerrainImpl implements Terrain {
                 throw new IllegalStateException();
             }
             return this.sampling.isPresent()
-                    ? new TerrainImpl(seed, height, width, waveLength, gravitationalAcceleration, sampling.get())
+                    ? new TerrainImpl(seed, height, width, waveLength, gravitationalAcceleration, sampling.get().intValue())
                     : new TerrainImpl(seed, height, width, waveLength, gravitationalAcceleration);
         }
     }

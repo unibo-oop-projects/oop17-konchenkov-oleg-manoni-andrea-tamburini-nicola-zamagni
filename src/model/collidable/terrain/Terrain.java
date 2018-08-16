@@ -8,10 +8,11 @@ import model.collidable.Collidable;
 import model.explosion.Explosion;
 
 /**
+ * Represents Terrain.
  *
  * @author Nicola Tamburini
  *
- *         Terrain.
+ * 
  */
 public interface Terrain extends Collidable {
 
