@@ -109,24 +109,25 @@ public final class PlayerImpl implements Player {
     }
 
     @Override
-    public void addProjectile(final boolean specialProjectyle) {
+    public void addProjectile(final boolean specialProjectyle, final GameModeType gameMode) {
+        if (gameMode.equals(GameModeType.MATCH)) {
+            final List<ProjectileType> projList = new ArrayList<>();
+            if (specialProjectyle) {
+                /* add special projectile to inventory */
+                projList.add(ProjectileType.CLUSTER_CLUSTER_BOUNCY);
+                projList.add(ProjectileType.CLUSTER_CLUSTER_EXPLOSIVE);
+                projList.add(ProjectileType.CLUSTER_BOUNCY);
+            } else {
+                projList.add(ProjectileType.BOUNCY);
+                projList.add(ProjectileType.CLUSTER_EXPLOSIVE);
+                projList.add(ProjectileType.FRAG);
+            }
+            Collections.shuffle(projList);
 
-        final List<ProjectileType> projList = new ArrayList<>();
-        if (specialProjectyle) {
-            /* add special projectile to inventory */
-            projList.add(ProjectileType.CLUSTER_CLUSTER_BOUNCY);
-            projList.add(ProjectileType.CLUSTER_CLUSTER_EXPLOSIVE);
-            projList.add(ProjectileType.CLUSTER_BOUNCY);
-        } else {
-            projList.add(ProjectileType.BOUNCY);
-            projList.add(ProjectileType.CLUSTER_EXPLOSIVE);
-            projList.add(ProjectileType.FRAG);
+            final List<Pair<ProjectileType, Integer>> list = inventory.stream()
+                    .filter(i -> i.getKey().equals(projList.get(0))).collect(Collectors.toList());
+            inventory.set(inventory.indexOf(list.get(0)), new Pair<>(projList.get(0), list.get(0).getValue() + 1));
         }
-        Collections.shuffle(projList);
-
-        final List<Pair<ProjectileType, Integer>> list = inventory.stream()
-                .filter(i -> i.getKey().equals(projList.get(0))).collect(Collectors.toList());
-        inventory.set(inventory.indexOf(list.get(0)), new Pair<>(projList.get(0), list.get(0).getValue() + 1));
     }
 
     @Override

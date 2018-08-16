@@ -56,7 +56,7 @@ public final class ClassicGameManager implements GameManager {
         this.model = model;
         this.view = view;
         this.controller = controller;
-        turnManager = new TurnManagerImpl(view, model);
+        turnManager = new TurnManagerImpl(view, model, GameModeType.MATCH);
         turnManager.setGameManger(this);
     }
 
@@ -129,7 +129,6 @@ public final class ClassicGameManager implements GameManager {
                     Math.toRadians(view.getSceneMainController().getGameController().getAngleValue()));
             renderTerrainTanks();
         } else {
-            controller.update(GameStatus.SET_POWER_OF_SLIDER);
             controller.update(GameStatus.SET_ANGLE_OF_SLIDER);
         }
 
