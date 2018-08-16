@@ -197,6 +197,7 @@ public final class ClassicGameManager implements GameManager {
      * @return projectile
      */
     private Projectile createNewProjectile() {
+        final double maxInitialSpeed = view.getSceneMainController().getFluid().getMaxProjectileInitialSpeed();
         return new ProjectileCreatorImpl()
                 .createProjectile(
                         model.getPlayers().get(turn).getInventory().get(model.getPlayers().get(turn).getInventory()
@@ -207,7 +208,7 @@ public final class ClassicGameManager implements GameManager {
                         model.getPlayers().get(turn).getTank().getTurretMuzzle(),
                         new Vector2D(Math.cos(model.getPlayers().get(turn).getTank().getElevationAngle()),
                                 Math.sin(model.getPlayers().get(turn).getTank().getElevationAngle())).scalarMultiply(
-                                        view.getSceneMainController().getPowerValuePerc()),
+                                        view.getSceneMainController().getPowerValuePerc() * maxInitialSpeed / 100.0),
                         model.getEnviroment());
     }
 

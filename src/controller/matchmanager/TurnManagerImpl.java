@@ -21,9 +21,9 @@ import view.View;
 public final class TurnManagerImpl implements TurnManager {
     private static final double TIME_STEP = 1.0 / 6.0;
     private static final double COR_PROJECTILE_VS_TANK = 0.0;
-    private static final double COR_PROJECTILE_VS_TERRAIN = 1.0;
+    private static final double COR_PROJECTILE_VS_TERRAIN = 0.75;
     private static final double COR_TANK_VS_TERRAIN = 0.0;
-    private static final double EXPLOSION_TIME = 2.0;
+    private static final double EXPLOSION_TIME = 10.0;
     private static final int PROJECTILE_INDEX = 0;
     private final View view;
     private final Model model;

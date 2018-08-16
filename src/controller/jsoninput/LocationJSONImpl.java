@@ -78,13 +78,13 @@ public class LocationJSONImpl implements LocationJSON {
                         terrainColor = Color.FORESTGREEN;
                         break;
                     case "Water":
-                        terrainColor = Color.SANDYBROWN;
+                        terrainColor = Color.BURLYWOOD;
                         break;
                     case "None":
-                        terrainColor = Color.GRAY;
+                        terrainColor = Color.SILVER;
                         break;
                     case "CO2":
-                        terrainColor = Color.DARKRED;
+                        terrainColor = Color.PERU;
                         break;
                     default:
                         break;
