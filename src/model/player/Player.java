@@ -75,8 +75,10 @@ public interface Player {
      *
      * @param specialProjectyle
      *            special projectyle
+     * @param gameMode
+     *            gameMode
      */
-    void addProjectile(boolean specialProjectyle);
+    void addProjectile(boolean specialProjectyle, GameModeType gameMode);
 
     /**
      *

@@ -56,7 +56,7 @@ public final class DemoGameManager implements GameManager {
         this.model = model;
         this.view = view;
         this.controller = controller;
-        turnManager = new TurnManagerImpl(view, model);
+        turnManager = new TurnManagerImpl(view, model, GameModeType.DEMO);
         turnManager.setGameManger(this);
         suicideCounter = 0;
     }

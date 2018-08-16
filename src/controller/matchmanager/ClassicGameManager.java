@@ -56,7 +56,7 @@ public final class ClassicGameManager implements GameManager {
         this.model = model;
         this.view = view;
         this.controller = controller;
-        turnManager = new TurnManagerImpl(view, model);
+        turnManager = new TurnManagerImpl(view, model, GameModeType.MATCH);
         turnManager.setGameManger(this);
     }
 
