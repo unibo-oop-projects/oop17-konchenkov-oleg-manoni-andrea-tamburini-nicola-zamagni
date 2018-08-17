@@ -72,7 +72,7 @@ public abstract class AbstractParticle implements Particle {
      * @param particle
      *            particle
      */
-    public AbstractParticle(final Particle particle) {
+    protected AbstractParticle(final Particle particle) {
         this(particle.getPosition(), particle.getPreviousVelocity(), particle.getMass(), particle.getEnvironment(),
                 particle.getShape());
     }
