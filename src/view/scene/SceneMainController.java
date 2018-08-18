@@ -65,7 +65,7 @@ public class SceneMainController extends Application {
     private MediaPlayer themeSong;
     private MediaPlayer themeSongGame;
     private URL imgURL;
-    private boolean loadDone = false;
+    private boolean loadDone;
 
     private List<BattlefieldComponent> locationsList;
     private List<Resolution> resList;
@@ -217,7 +217,7 @@ public class SceneMainController extends Application {
             e.printStackTrace();
         }
     }
-    
+
     /**
      * Location selected for the match.
      *
@@ -320,7 +320,7 @@ public class SceneMainController extends Application {
             e.printStackTrace();
         }
     }
-    
+
     /**
      * @param name
      *            name
@@ -398,21 +398,20 @@ public class SceneMainController extends Application {
     }
 
     /**
-    *
-    * @return angle of the turret in degres.
-    */
-   public double getAngleValue() {
-       return gameController.getAngleValue();
-   }
+     *
+     * @return angle of the turret in degres.
+     */
+    public double getAngleValue() {
+        return gameController.getAngleValue();
+    }
 
-   /**
-    *
-    * @return speed of the projectile to shoot.
-    */
-   public double getPowerValuePerc() {
-       return gameController.getPowerValuePerc();
-   }
-
+    /**
+     *
+     * @return speed of the projectile to shoot.
+     */
+    public double getPowerValuePerc() {
+        return gameController.getPowerValuePerc();
+    }
 
     /**
      * Load the VicotryScreen.fxml Scene inside the Stage.
@@ -434,12 +433,12 @@ public class SceneMainController extends Application {
             scene.getStylesheets().add(SceneMainController.class.getResource(CSS).toString());
             if (!loadDone) {
                 loadDone = true;
-            primaryStage.setScene(scene);
-            setLayout(controllerVictoryScreen);
+                primaryStage.setScene(scene);
+                setLayout(controllerVictoryScreen);
+            }
             primaryStage.centerOnScreen();
             primaryStage.show();
             controllerVictoryScreen.setMainApp(this);
-            }
         } catch (final IOException e) {
             e.printStackTrace();
         }
@@ -598,7 +597,6 @@ public class SceneMainController extends Application {
     public String getSceneOn() {
         return sceneOn;
     }
-
 
     /**
      * The bounds of the screen.
