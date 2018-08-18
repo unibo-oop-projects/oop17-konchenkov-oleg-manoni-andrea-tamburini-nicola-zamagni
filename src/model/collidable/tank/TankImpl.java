@@ -46,25 +46,20 @@ public final class TankImpl implements Tank {
      *            scale factor
      * @param position
      *            position of the tank, in metre
-      @param gravitationalAcceleration
+     * @param gravitationalAcceleration
      *            gravitational acceleration present in the battlefield
-     * @throws IllegalArgumentException
-     *             scale factor must be positive
      */
     protected TankImpl(final TankColor tankColor, final TankShape tankShape, final double scaleFactor,
-            final Vector2D position, final Vector2D gravitationalAcceleration) throws IllegalArgumentException {
+            final Vector2D position, final Vector2D gravitationalAcceleration) {
         super();
         this.tankColor = new TankColorImpl(tankColor.getRed(), tankColor.getGreen(), tankColor.getBlue(),
                 tankColor.getOpacity());
         this.tankShape = tankShape;
         this.scaleFactor = scaleFactor;
         particle = new BasicParticleCreator().createParticle(position, new Vector2D(0.0, 0.0),
-                new GravityOnlyEnvironment.Builder().setGravitationalAcceleration(
-                        gravitationalAcceleration).build(),
+                new GravityOnlyEnvironment.Builder().setGravitationalAcceleration(gravitationalAcceleration).build(),
                 MASS, new Sphere(1.0));
-        if (this.scaleFactor <= 0.0) {
-            throw new IllegalArgumentException();
-        }
+
     }
 
     /**
@@ -75,7 +70,8 @@ public final class TankImpl implements Tank {
      *            tank
      */
     public TankImpl(final Tank tank) {
-        this(tank.getColor(), tank.getTankShape(), tank.getScaleFactor(), tank.getPosition(), tank.getGravitationalAcceleration());
+        this(tank.getColor(), tank.getTankShape(), tank.getScaleFactor(), tank.getPosition(),
+                tank.getGravitationalAcceleration());
     }
 
     /**
@@ -364,7 +360,7 @@ public final class TankImpl implements Tank {
         /**
          * 
          * @param gravitationalAcceleration
-         *           gravitational acceleration where the tank is placed
+         *            gravitational acceleration where the tank is placed
          * @return a istance of {@link Builder}
          */
         public Builder setGravitationalAcceleration(final Vector2D gravitationalAcceleration) {
@@ -374,13 +370,18 @@ public final class TankImpl implements Tank {
 
         /**
          * 
-         * @return a istance of {@link Tank}
+         * @return {@link Tank}
          * @throws IllegalStateException
-         *             throw IllegalStateException when objects are null
+         *             when objects are null
+         * @throws IllegalArgumentException
+         *             scale factor must be positive
          */
-        public TankImpl build() throws IllegalStateException {
+        public TankImpl build() throws IllegalStateException, IllegalArgumentException {
             if (tankcolor == null || tankshape == null || position == null || gravitationalAcceleration == null) {
                 throw new IllegalStateException();
+            }
+            if (this.scalefactor <= 0.0) {
+                throw new IllegalArgumentException();
             }
             return new TankImpl(tankcolor, tankshape, scalefactor, position, gravitationalAcceleration);
         }

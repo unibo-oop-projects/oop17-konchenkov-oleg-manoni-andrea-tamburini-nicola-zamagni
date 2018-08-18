@@ -33,12 +33,12 @@ public enum GameStatus {
     SET_COMBO_INVENTORY,
 
     /**
-     * sets power of the slider.
+     * sets power of the slider whit previous shoot power data.
      */
     SET_POWER_OF_SLIDER,
-    
+
     /**
-     *sets angle of the slider.
+     * sets angle of the slider whit previous shoot angle data.
      */
     SET_ANGLE_OF_SLIDER,
 

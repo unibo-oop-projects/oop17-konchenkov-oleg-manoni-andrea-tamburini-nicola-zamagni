@@ -41,7 +41,7 @@ public final class BasicGameManagerCreator implements GameManagerCreator {
     private static final long SEED = (long) (1241334210 * Math.random());
     private static final int DEMO_SLOTS = 10;
     private static final int SAMPLING = 5;
-    private static final int TANK_SCALE_FACTOR = 3;
+    private static final int TANK_SCALE_FACTOR = 2;
     private static final int LOCATIONS = 0;
     private static final int FLUIDS = 0;
 
@@ -190,16 +190,16 @@ public final class BasicGameManagerCreator implements GameManagerCreator {
             inventory.add(new Pair<>(ProjectileType.FRAG, 0));
             inventory.add(new Pair<>(ProjectileType.CLUSTER_EXPLOSIVE, 0));
             inventory.add(new Pair<>(ProjectileType.CLUSTER_BOUNCY, 0));
+            inventory.add(new Pair<>(ProjectileType.CLUSTER_CLUSTER_EXPLOSIVE, 0));
             inventory.add(new Pair<>(ProjectileType.CLUSTER_CLUSTER_BOUNCY, 0));
-            inventory.add(new Pair<>(ProjectileType.CLUSTER_CLUSTER_EXPLOSIVE, 0));            
         } else {
             inventory.add(new Pair<>(ProjectileType.EXPLOSIVE, Integer.MAX_VALUE));
             inventory.add(new Pair<>(ProjectileType.BOUNCY, Integer.MAX_VALUE));
             inventory.add(new Pair<>(ProjectileType.FRAG, Integer.MAX_VALUE));
             inventory.add(new Pair<>(ProjectileType.CLUSTER_EXPLOSIVE, Integer.MAX_VALUE));
             inventory.add(new Pair<>(ProjectileType.CLUSTER_BOUNCY, Integer.MAX_VALUE));
-            inventory.add(new Pair<>(ProjectileType.CLUSTER_CLUSTER_BOUNCY, Integer.MAX_VALUE));
             inventory.add(new Pair<>(ProjectileType.CLUSTER_CLUSTER_EXPLOSIVE, Integer.MAX_VALUE));
+            inventory.add(new Pair<>(ProjectileType.CLUSTER_CLUSTER_BOUNCY, Integer.MAX_VALUE));
         }
         return inventory;
     }

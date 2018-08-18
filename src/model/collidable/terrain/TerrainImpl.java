@@ -79,6 +79,7 @@ public final class TerrainImpl implements Terrain {
     }
 
     /**
+     * 
      *
      * @param seed
      *            terrain generator seed
@@ -295,7 +296,7 @@ public final class TerrainImpl implements Terrain {
         private int width;
         private int waveLength;
         private Vector2D gravitationalAcceleration;
-        private Optional<Integer> sampling;
+        private Optional<Integer> sampling = Optional.empty();
 
         /**
          * @param seed
@@ -362,15 +363,25 @@ public final class TerrainImpl implements Terrain {
          * 
          * @return a istance of {@link TerrainImpl}
          * @throws IllegalStateException
-         *             when object are not istanciated
+         *             when {@code gravitationalAcceleration} is null
+         * @throws IllegalArgumentException
+         *             {@code sampling} must be positive {@code waveLength} must be
+         *             positive, in range {@code 1-width}
          */
-        public TerrainImpl build() throws IllegalStateException {
+        public TerrainImpl build() throws IllegalStateException, IllegalArgumentException {
 
             if (gravitationalAcceleration == null) {
                 throw new IllegalStateException();
             }
+            if (sampling.isPresent() && sampling.get().intValue() <= 0) {
+                throw new IllegalArgumentException();
+            }
+            if (waveLength <= 0 || waveLength > width) {
+                throw new IllegalArgumentException();
+            }
             return this.sampling.isPresent()
-                    ? new TerrainImpl(seed, height, width, waveLength, gravitationalAcceleration, sampling.get())
+                    ? new TerrainImpl(seed, height, width, waveLength, gravitationalAcceleration,
+                            sampling.get().intValue())
                     : new TerrainImpl(seed, height, width, waveLength, gravitationalAcceleration);
         }
     }

@@ -147,7 +147,7 @@ public final class RendererImpl implements Renderer {
             // g.setFill(Color.ORANGE);
             graphics.fillOval(scaleFactor * (explosion.getPosition().getX() - explosion.getCurrentBlastRadius()),
                     canvas.getHeight() - scaleFactor * explosion.getPosition().getY()
-                            - explosion.getCurrentBlastRadius(),
+                            - scaleFactor * explosion.getCurrentBlastRadius(),
                     scaleFactor * 2.0 * explosion.getCurrentBlastRadius(),
                     scaleFactor * 2.0 * explosion.getCurrentBlastRadius());
         }

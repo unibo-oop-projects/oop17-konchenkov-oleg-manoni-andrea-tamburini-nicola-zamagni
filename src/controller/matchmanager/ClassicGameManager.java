@@ -56,7 +56,7 @@ public final class ClassicGameManager implements GameManager {
         this.model = model;
         this.view = view;
         this.controller = controller;
-        turnManager = new TurnManagerImpl(view, model);
+        turnManager = new TurnManagerImpl(view, model, GameModeType.MATCH);
         turnManager.setGameManger(this);
     }
 
@@ -129,7 +129,6 @@ public final class ClassicGameManager implements GameManager {
                     Math.toRadians(view.getSceneMainController().getGameController().getAngleValue()));
             renderTerrainTanks();
         } else {
-            controller.update(GameStatus.SET_POWER_OF_SLIDER);
             controller.update(GameStatus.SET_ANGLE_OF_SLIDER);
         }
 
@@ -198,6 +197,7 @@ public final class ClassicGameManager implements GameManager {
      * @return projectile
      */
     private Projectile createNewProjectile() {
+        final double maxInitialSpeed = view.getSceneMainController().getFluid().getMaxProjectileInitialSpeed();
         return new ProjectileCreatorImpl()
                 .createProjectile(
                         model.getPlayers().get(turn).getInventory().get(model.getPlayers().get(turn).getInventory()
@@ -208,7 +208,7 @@ public final class ClassicGameManager implements GameManager {
                         model.getPlayers().get(turn).getTank().getTurretMuzzle(),
                         new Vector2D(Math.cos(model.getPlayers().get(turn).getTank().getElevationAngle()),
                                 Math.sin(model.getPlayers().get(turn).getTank().getElevationAngle())).scalarMultiply(
-                                        view.getSceneMainController().getPowerValuePerc()),
+                                        view.getSceneMainController().getPowerValuePerc() * maxInitialSpeed / 100.0),
                         model.getEnviroment());
     }
 

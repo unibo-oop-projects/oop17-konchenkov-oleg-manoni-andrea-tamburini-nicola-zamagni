@@ -14,6 +14,8 @@ import controller.GameStatus;
 import controller.coloradapter.ColorAdapter;
 import javafx.animation.AnimationTimer;
 import model.Model;
+import model.battlefield.Fluid;
+import model.battlefield.Location;
 import model.collidable.tank.Tank;
 import model.projectile.Projectile;
 import model.projectile.ProjectileCreatorImpl;
@@ -56,7 +58,7 @@ public final class DemoGameManager implements GameManager {
         this.model = model;
         this.view = view;
         this.controller = controller;
-        turnManager = new TurnManagerImpl(view, model);
+        turnManager = new TurnManagerImpl(view, model, GameModeType.DEMO);
         turnManager.setGameManger(this);
         suicideCounter = 0;
     }
@@ -120,7 +122,6 @@ public final class DemoGameManager implements GameManager {
                     Math.toRadians(view.getSceneMainController().getGameController().getAngleValue()));
             renderTerrainTanks();
         } else {
-            controller.update(GameStatus.SET_POWER_OF_SLIDER);
             controller.update(GameStatus.SET_ANGLE_OF_SLIDER);
         }
 
@@ -173,6 +174,8 @@ public final class DemoGameManager implements GameManager {
      * @return projectile
      */
     private Projectile createNewProjectile() {
+        final Location demoLocation = ((Location) controller.getLocationsJSON().getLocationList().get(0));
+        final double maxInitialSpeedDemo = ((Fluid) demoLocation.getChild().get(0)).getMaxProjectileInitialSpeed();
         return new ProjectileCreatorImpl()
                 .createProjectile(
                         model.getPlayers().get(turn).getInventory().get(model.getPlayers().get(turn).getInventory()
@@ -182,7 +185,7 @@ public final class DemoGameManager implements GameManager {
                                 .getKey(),
                         getTank().getTurretMuzzle(),
                         new Vector2D(Math.cos(getTank().getElevationAngle()), Math.sin(getTank().getElevationAngle()))
-                                .scalarMultiply(view.getSceneMainController().getPowerValuePerc()),
+                                .scalarMultiply(view.getSceneMainController().getPowerValuePerc() * maxInitialSpeedDemo / 100.0),
                         model.getEnviroment());
     }
 

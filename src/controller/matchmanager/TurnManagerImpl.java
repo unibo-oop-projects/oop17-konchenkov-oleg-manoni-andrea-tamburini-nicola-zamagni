@@ -21,9 +21,9 @@ import view.View;
 public final class TurnManagerImpl implements TurnManager {
     private static final double TIME_STEP = 1.0 / 6.0;
     private static final double COR_PROJECTILE_VS_TANK = 0.0;
-    private static final double COR_PROJECTILE_VS_TERRAIN = 1.0;
+    private static final double COR_PROJECTILE_VS_TERRAIN = 0.75;
     private static final double COR_TANK_VS_TERRAIN = 0.0;
-    private static final double EXPLOSION_TIME = 2.0;
+    private static final double EXPLOSION_TIME = 10.0;
     private static final int PROJECTILE_INDEX = 0;
     private final View view;
     private final Model model;
@@ -36,6 +36,7 @@ public final class TurnManagerImpl implements TurnManager {
     private boolean tankExplosionSound;
     private boolean settlmentSound;
     private boolean specialProjectile;
+    private final GameModeType gameModeType;
 
     /**
      *
@@ -43,11 +44,14 @@ public final class TurnManagerImpl implements TurnManager {
      *            view
      * @param model
      *            model
+     * @param gameModeType
+     *            game mode type
      */
-    public TurnManagerImpl(final View view, final Model model) {
+    public TurnManagerImpl(final View view, final Model model, final GameModeType gameModeType) {
         super();
         this.view = view;
         this.model = model;
+        this.gameModeType = gameModeType;
     }
 
     @Override
@@ -308,7 +312,7 @@ public final class TurnManagerImpl implements TurnManager {
      */
     private void addProjectile() {
         if (model.getPlayers().get(gameManager.getTurn()).isAlive()) {
-            model.getPlayers().get(gameManager.getTurn()).addProjectile(specialProjectile);
+            model.getPlayers().get(gameManager.getTurn()).addProjectile(specialProjectile, gameModeType);
         }
         specialProjectile = false;
     }
