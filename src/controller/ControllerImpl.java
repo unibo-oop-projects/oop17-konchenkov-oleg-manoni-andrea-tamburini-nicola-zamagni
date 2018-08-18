@@ -24,7 +24,7 @@ import view.View;
  */
 public final class ControllerImpl implements Controller {
 
-    private static final ControllerImpl C = null;
+    private static final ControllerImpl CONTROLLER = null;
     private View view;
     private GameManager gameManager;
     private final LocationJSON locationJSON;
@@ -42,7 +42,7 @@ public final class ControllerImpl implements Controller {
      * @return instance of controller.
      */
     public static ControllerImpl getInstanceOf() {
-        return ControllerImpl.C == null ? new ControllerImpl() : ControllerImpl.C;
+        return ControllerImpl.CONTROLLER == null ? new ControllerImpl() : ControllerImpl.CONTROLLER;
     }
 
     @Override
