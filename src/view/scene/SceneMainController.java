@@ -65,6 +65,7 @@ public class SceneMainController extends Application {
     private MediaPlayer themeSong;
     private MediaPlayer themeSongGame;
     private URL imgURL;
+    private boolean loadDone = false;
 
     private List<BattlefieldComponent> locationsList;
     private List<Resolution> resList;
@@ -155,7 +156,7 @@ public class SceneMainController extends Application {
             loader.setLocation(SceneMainController.class.getResource("/Menu.fxml"));
             rootAnchorPane = loader.load();
             final Scene scene = new Scene(rootAnchorPane);
-            scene.getStylesheets().add(getClass().getResource(CSS).toExternalForm());
+            scene.getStylesheets().add(SceneMainController.class.getResource(CSS).toString());
             primaryStage.setScene(scene);
             primaryStage.centerOnScreen();
             primaryStage.show();
@@ -204,7 +205,7 @@ public class SceneMainController extends Application {
             loader.setLocation(SceneMainController.class.getResource("/NewGame.fxml"));
             rootAnchorPane = loader.load();
             final Scene scene = new Scene(rootAnchorPane);
-            scene.getStylesheets().add(getClass().getResource(CSS).toExternalForm());
+            scene.getStylesheets().add(SceneMainController.class.getResource(CSS).toString());
             primaryStage.setScene(scene);
             setLayout(controllerNewGame);
             primaryStage.centerOnScreen();
@@ -215,6 +216,55 @@ public class SceneMainController extends Application {
         } catch (final IOException e) {
             e.printStackTrace();
         }
+    }
+    
+    /**
+     * Location selected for the match.
+     *
+     * @return location
+     */
+    public Location getLocation() {
+        return new Location(controllerNewGame.getLocation().getName(), controllerNewGame.getLocation().getGravity(),
+                controllerNewGame.getLocation().getWidth(), controllerNewGame.getLocation().getHeigth(),
+                controllerNewGame.getLocation().getWavelength(), controllerNewGame.getLocation().getChild());
+    }
+
+    /**
+     * Fluid selected for the match.
+     *
+     * @return fluid
+     */
+    public Fluid getFluid() {
+        return new Fluid(controllerNewGame.getFluid().getName(), controllerNewGame.getFluid().getDensity(),
+                controllerNewGame.getFluid().getTerrainColor(), controllerNewGame.getFluid().getMaxFluidSpeed(),
+                controllerNewGame.getFluid().getMaxProjectileInitialSpeed(),
+                controllerNewGame.getFluid().getBackgroundImage());
+    }
+
+    /**
+     * Returns the seed selected or generated.
+     *
+     * @return seed
+     */
+    public long getSeed() {
+        return controllerNewGame.getSeed();
+    }
+
+    /**
+     * Return the fluidStationary decision.
+     *
+     * @return fluidStationary
+     */
+    public boolean isFluidStationary() {
+        return controllerNewGame.isFluidStationary();
+    }
+
+    /**
+     *
+     * @return list of players and colors
+     */
+    public List<Pair<String, Color>> getPlayersList() {
+        return controllerNewGame.getPlayersList();
     }
 
     /**
@@ -231,7 +281,7 @@ public class SceneMainController extends Application {
             loader.setLocation(SceneMainController.class.getResource("/Game.fxml"));
             rootAnchorPane = loader.load();
             final Scene scene = new Scene(rootAnchorPane);
-            scene.getStylesheets().add(getClass().getResource(CSS).toExternalForm());
+            scene.getStylesheets().add(SceneMainController.class.getResource(CSS).toString());
             primaryStage.setScene(scene);
             sceneOn = "Game.fxml";
             setLayoutGame(gameController);
@@ -258,7 +308,7 @@ public class SceneMainController extends Application {
             loader.setLocation(SceneMainController.class.getResource("/Game.fxml"));
             rootAnchorPane = loader.load();
             final Scene scene = new Scene(rootAnchorPane);
-            scene.getStylesheets().add(getClass().getResource(CSS).toExternalForm());
+            scene.getStylesheets().add(SceneMainController.class.getResource(CSS).toString());
             primaryStage.setScene(scene);
             sceneOn = "Demo.fxml";
             setLayoutGame(gameController);
@@ -270,6 +320,99 @@ public class SceneMainController extends Application {
             e.printStackTrace();
         }
     }
+    
+    /**
+     * @param name
+     *            name
+     * @param color
+     *            color
+     */
+    public void setNameTurn(final String name, final Color color) {
+        gameController.setNameTurn(name, color);
+    }
+
+    /**
+     *
+     * @param fluidVelocity
+     *            fluidVelocity
+     */
+    public void setWindTurn(final double fluidVelocity) {
+        gameController.setWindTurn(fluidVelocity);
+    }
+
+    /**
+     * GameController for the game scene.
+     *
+     * @return gameController
+     */
+    public GameController getGameController() {
+        return gameController;
+    }
+
+    /**
+     *
+     * @param inventory
+     *            inventory
+     * @param projectileSelected
+     *            projectileSelected
+     */
+    public void setComboInventory(final List<Pair<ProjectileType, Integer>> inventory,
+            final ProjectileType projectileSelected) {
+        gameController.setComboInventory(inventory, projectileSelected);
+
+    }
+
+    /**
+     *
+     * @return selected type of projectile to shoot.
+     */
+    public ProjectileType getInventoryValue() {
+        return gameController.getInventoryValue();
+    }
+
+    /**
+     *
+     * @param lastAngle
+     *            last angle
+     */
+    public void setSliderAngle(final double lastAngle) {
+        gameController.setSliderAngle(lastAngle);
+
+    }
+
+    /**
+     *
+     * @param lastShootPower
+     *            last shoot power
+     */
+    public void setSliderPower(final double lastShootPower) {
+        gameController.setSliderPower(lastShootPower);
+
+    }
+
+    /**
+     * Enable certain Nodes.
+     */
+    public void enableGameNodes() {
+        gameController.enableNodes();
+    }
+
+    /**
+    *
+    * @return angle of the turret in degres.
+    */
+   public double getAngleValue() {
+       return gameController.getAngleValue();
+   }
+
+   /**
+    *
+    * @return speed of the projectile to shoot.
+    */
+   public double getPowerValuePerc() {
+       return gameController.getPowerValuePerc();
+   }
+
 
     /**
      * Load the VicotryScreen.fxml Scene inside the Stage.
@@ -288,18 +431,19 @@ public class SceneMainController extends Application {
             loader.setLocation(SceneMainController.class.getResource("/VictoryScreen.fxml"));
             rootAnchorPane = loader.load();
             final Scene scene = new Scene(rootAnchorPane);
-            scene.getStylesheets().add(getClass().getResource(CSS).toExternalForm());
+            scene.getStylesheets().add(SceneMainController.class.getResource(CSS).toString());
+            if (!loadDone) {
+                loadDone = true;
             primaryStage.setScene(scene);
-            primaryStage.setWidth(getResolution().getX());
-            primaryStage.setHeight(getResolution().getY());
             setLayout(controllerVictoryScreen);
             primaryStage.centerOnScreen();
             primaryStage.show();
             controllerVictoryScreen.setMainApp(this);
-            sceneOn = "VictoryScreen.fxml";
+            }
         } catch (final IOException e) {
             e.printStackTrace();
         }
+        loadDone = false;
     }
 
     private void setLayout(final SceneController controller) {
@@ -455,81 +599,6 @@ public class SceneMainController extends Application {
         return sceneOn;
     }
 
-    /**
-     * @param name
-     *            name
-     * @param color
-     *            color
-     */
-    public void setNameTurn(final String name, final Color color) {
-        gameController.setNameTurn(name, color);
-    }
-
-    /**
-     *
-     * @param fluidVelocity
-     *            fluidVelocity
-     */
-    public void setWindTurn(final double fluidVelocity) {
-        gameController.setWindTurn(fluidVelocity);
-    }
-
-    /**
-     * GameController for the game scene.
-     *
-     * @return gameController
-     */
-    public GameController getGameController() {
-        return gameController;
-    }
-
-    /**
-     *
-     * @param inventory
-     *            inventory
-     * @param projectileSelected
-     *            projectileSelected
-     */
-    public void setComboInventory(final List<Pair<ProjectileType, Integer>> inventory,
-            final ProjectileType projectileSelected) {
-        gameController.setComboInventory(inventory, projectileSelected);
-
-    }
-
-    /**
-     *
-     * @return selected type of projectile to shoot.
-     */
-    public ProjectileType getInventoryValue() {
-        return gameController.getInventoryValue();
-    }
-
-    /**
-     *
-     * @param lastAngle
-     *            last angle
-     */
-    public void setSliderAngle(final double lastAngle) {
-        gameController.setSliderAngle(lastAngle);
-
-    }
-
-    /**
-     *
-     * @param lastShootPower
-     *            last shoot power
-     */
-    public void setSliderPower(final double lastShootPower) {
-        gameController.setSliderPower(lastShootPower);
-
-    }
-
-    /**
-     * Enable certain Nodes.
-     */
-    public void enableGameNodes() {
-        gameController.enableNodes();
-    }
 
     /**
      * The bounds of the screen.
@@ -547,71 +616,6 @@ public class SceneMainController extends Application {
      */
     public Renderer getRenderer() {
         return renderer;
-    }
-
-    /**
-     * Location selected for the match.
-     *
-     * @return location
-     */
-    public Location getLocation() {
-        return new Location(controllerNewGame.getLocation().getName(), controllerNewGame.getLocation().getGravity(),
-                controllerNewGame.getLocation().getWidth(), controllerNewGame.getLocation().getHeigth(),
-                controllerNewGame.getLocation().getWavelength(), controllerNewGame.getLocation().getChild());
-    }
-
-    /**
-     * Fluid selected for the match.
-     *
-     * @return fluid
-     */
-    public Fluid getFluid() {
-        return new Fluid(controllerNewGame.getFluid().getName(), controllerNewGame.getFluid().getDensity(),
-                controllerNewGame.getFluid().getTerrainColor(), controllerNewGame.getFluid().getMaxFluidSpeed(),
-                controllerNewGame.getFluid().getMaxProjectileInitialSpeed(),
-                controllerNewGame.getFluid().getBackgroundImage());
-    }
-
-    /**
-     * Returns the seed selected or generated.
-     *
-     * @return seed
-     */
-    public long getSeed() {
-        return controllerNewGame.getSeed();
-    }
-
-    /**
-     * Return the fluidStationary decision.
-     *
-     * @return fluidStationary
-     */
-    public boolean isFluidStationary() {
-        return controllerNewGame.isFluidStationary();
-    }
-
-    /**
-     *
-     * @return list of players and colors
-     */
-    public List<Pair<String, Color>> getPlayersList() {
-        return controllerNewGame.getPlayersList();
-    }
-
-    /**
-     *
-     * @return angle of the turret in degres.
-     */
-    public double getAngleValue() {
-        return gameController.getAngleValue();
-    }
-
-    /**
-     *
-     * @return speed of the projectile to shoot.
-     */
-    public double getPowerValuePerc() {
-        return gameController.getPowerValuePerc();
     }
 
     /**
